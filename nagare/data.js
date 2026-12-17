@@ -30,7 +30,7 @@ const SV = {
 };
 /* まだ新しい形になっていない単元（もとのページへリンク）。新しく作ったら units/ に入れ、ここから消す */
 const LEGACY = [
-  [7,"プラスチックの種類と性質","SC07_intro.html"],[8,"リサイクル（3R）","SC08_intro.html"],[9,"天然繊維","SC09_intro.html"],
+  [9,"天然繊維","SC09_intro.html"],
   [10,"化学繊維","SC10_intro.html"],[11,"界面活性剤","SC11_intro.html"],[12,"光の反射","SC12_intro.html"],[13,"光の屈折","SC13_intro.html"],
   [14,"光の分散・電磁波","SC14_intro.html"],[15,"熱とエネルギー","sc15.html"],[16,"太陽と地球①　天体の運動と暦","SC16_intro.html"],
   [17,"太陽と地球②　太陽活動・大気・熱収支","SC17_intro.html"],[18,"火山と地震","SC18_intro.html"],[19,"大気・気象","SC19_intro.html"]

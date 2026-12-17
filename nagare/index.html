@@ -462,6 +462,7 @@ UNITS.push({
      point:"[[還元]]＝酸化物から酸素を取りはずす。酸化と還元は、いつも同時に起こる！",
      exam:"「酸化物から酸素を取りはずす化学変化は？」→ 還元。酸化・中和・燃焼とまちがえない。"},
     {h:"② 鉄の精錬 ～溶鉱炉と転炉～",
+     img:"img/sc02_iron.webp", imgAlt:"鉄鉱石から鋼ができるまで（溶鉱炉→転炉→鋼）",
      p:["鉄の原料は[[鉄鉱石]]です。これを[[コークス]]、[[石灰石]]といっしょに[[溶鉱炉]]に入れ、下から熱風を送ります。",
         "コークスが燃えてできた[[一酸化炭素]]が、鉄鉱石から酸素をうばいます。つまり、鉄鉱石が還元されて鉄が取り出されます。石灰石は不純物と結びつき、[[スラグ]]となって取りのぞかれます。",
         "溶鉱炉から出た鉄を[[銑鉄]]といいます。炭素を約4％ふくみ、かたいけれどもろいのが特徴です。そこで[[転炉]]に入れて酸素をふきこみ、炭素を燃やして減らします。こうしてできるのが、ねばり強い[[鋼]]です。"],
@@ -748,7 +749,7 @@ function flow(u){
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
   `<p class="howto">🔊を押すと、めたんが読み上げます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+
-  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">単元のミニテスト（5問）</button></div>`+nextBtn("quiz","4択テストで仕上げる")+uStatLine(u);
 }

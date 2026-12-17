@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>高認 科学と人間生活 GAMBA</title>
+<meta name="claude:search" content="高卒認定試験「科学と人間生活」の学習ページ。四国めたんの音声解説と図解で重要ポイントをつかみ、赤シートで重要語句を隠して覚え、4択のミニテストですぐに演習。単元ごとの進捗がわかる。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: やさしく励ますめたん（音声）＋素朴な質問をする生徒。短い文、ふりがな多め、ほめる。
+IDEA: 紙の参考書＋赤シート。朱色の文字を半透明の赤い下じきで隠す。理科なので図はさわって動かせる。
+PICTURE: 単元ごとの「流れの帯」＋さわれる図解。
+COLOUR and TYPE: 白い紙、墨色の文字、理科の緑(#1f7a5a)がヘッダー、朱は赤シート語句、Zen Maru Gothic。
+LAYOUT: 単元タブ→学習モードタブ→本文1カラム。スマホ優先、赤シートボタンは右下に固定。
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#fffdf9,#17161a);--paper:light-dark(#ffffff,#211f25);--ink:light-dark(#24232b,#ecebef);--sub:light-dark(#6b6875,#a9a6b2);
+--line:light-dark(#ece6dd,#34313a);--red:light-dark(#d6273a,#ff6b7a);--redbg:light-dark(#fde9ea,#3a2026);--sheet:light-dark(#e2384a,#c42b3c);
+--green:light-dark(#2f7d5b,#6fd1a4);--greenbg:light-dark(#e6f4ec,#1d3329);--gold:light-dark(#b07a12,#e8b84c);--sea:light-dark(#dcecf7,#1d2a36);--land:light-dark(#f4ecd9,#3a3530);--hd:light-dark(#1f7a5a,#1d4a3a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.9 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.wrap{max-width:820px;margin:0 auto;padding:0 16px 120px}
+header{background:var(--hd);color:#fff;padding:18px 16px 0}
+header .in{max-width:820px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:900}
+.lead{margin:0 0 14px;font-size:14px;opacity:.92}
+.units{display:grid;gap:6px;padding-bottom:12px}
+.erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.eratabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
+.units .eratabs button{flex:1 1 0;justify-content:center;max-width:140px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;border-radius:10px;padding:6px 8px;font-weight:900;font-size:15px;min-height:42px;position:relative}
+.units .eratabs button[aria-selected=true]{background:#fff;color:var(--hd);border-color:#fff}
+.eratabs i{font-style:normal;font-size:9px;position:absolute;top:2px;right:4px}
+.erarow>span{flex:none;font-weight:900;font-size:13px;background:rgba(255,255,255,.95);color:var(--red);border-radius:8px;padding:2px 8px;margin-right:2px}
+.units button{flex:none;border:0;border-radius:999px;padding:4px 12px 4px 4px;background:rgba(255,255,255,.18);color:#fff;font-weight:700;font-size:14px;line-height:1.3;min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.units button b{display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.25);font-size:14px}
+.units button[aria-selected=true]{background:var(--bg);color:var(--hd)}.units button[aria-selected=true] b{background:var(--hd);color:#fff}
+.units button em{font-style:normal;font-size:11px;background:#fff;color:var(--hd);border-radius:999px;padding:0 6px;margin-left:2px}
+.units button[aria-selected=true] em{background:var(--greenbg)}
+.utitle{font-size:14px;margin:0 0 10px;opacity:.95}
+.modes{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding:10px 0;border-bottom:1px solid var(--line)}
+.modes button{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px}
+.modes button[aria-selected=true]{border-color:var(--red);background:var(--red);color:#fff}
+h2{font-size:clamp(22px,4.4vw,30px);line-height:1.25;margin:22px 0 4px}
+h3{font-size:19px;line-height:1.4;margin:0 0 8px;color:var(--red)}
+.meta{color:var(--sub);font-size:14px;margin:0 0 10px}
+.catch{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0 18px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;margin:0 0 16px}
+.card p{margin:0 0 10px}
+.point{background:var(--greenbg);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:6px}
+.point::before{content:"ここが大事！";display:block;font-weight:900;color:var(--green);font-size:13px}
+/* 赤シート語句 */
+.rs{color:var(--red);font-weight:700;border-radius:4px;padding:0 2px;cursor:pointer;transition:background .15s,color .15s;-webkit-tap-highlight-color:transparent}
+.gl{border-bottom:2px dotted var(--sub);cursor:pointer}
+body.sheet .rs:not(.open){color:transparent;background:var(--sheet);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+body.sheet .rs:not(.open) rt{color:transparent}
+body.sheet .rs.open{background:var(--redbg)}
+rt{font-size:10px;color:var(--sub);font-weight:500}
+/* イラスト */
+.illus{border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--paper);margin:0 0 18px}
+.illus .img{aspect-ratio:16/9;background:linear-gradient(135deg,var(--redbg),var(--greenbg));display:grid;place-items:center;text-align:center;padding:16px;color:var(--sub);font-size:14px}
+.illus.tall .img{aspect-ratio:3/4;max-height:520px}
+.illus img{width:100%;height:100%;object-fit:contain;display:block}
+.steps{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;padding:12px}
+.steps div{flex:none;scroll-snap-align:start;display:flex;align-items:center;font-size:14px;font-weight:700;line-height:1.35}
+.steps span{background:var(--redbg);color:var(--red);border-radius:10px;padding:6px 10px;max-width:11em}
+.steps div:not(:last-child)::after{content:"→";color:var(--sub);padding:0 6px}
+.illus details{border-top:1px solid var(--line);padding:8px 14px}
+.illus summary{cursor:pointer;font-weight:700;font-size:15px;min-height:36px;display:flex;align-items:center}
+pre{white-space:pre-wrap;font:14px/1.7 inherit;font-family:inherit;background:var(--bg);border-radius:10px;padding:12px;margin:8px 0;max-height:320px;overflow:auto}
+.btn{border:2px solid var(--red);background:var(--paper);color:var(--red);border-radius:12px;padding:8px 14px;font-weight:700;min-height:44px}
+.btn.fill{background:var(--red);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--ink)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* 年表 */
+.tl{list-style:none;margin:0;padding:0;position:relative}
+.tl li{display:grid;grid-template-columns:6.4em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.tl .y{font-weight:900;font-size:18px;color:var(--red);text-align:right;line-height:1.35;overflow-wrap:anywhere}
+.tl .who{display:inline-block;font-size:12px;background:var(--greenbg);color:var(--green);border-radius:6px;padding:0 6px;margin-right:6px;font-weight:700}
+/* 表 */
+table{width:100%;border-collapse:collapse;font-size:15px;line-height:1.6}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left;vertical-align:top}
+th{background:var(--redbg);color:var(--red);font-weight:700}
+.scroll{overflow-x:auto}
+/* 地図 */
+.mapbox{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:var(--sea)}
+.mapbox svg{display:block;width:100%;height:auto;touch-action:manipulation}
+.mapbox .land{fill:var(--land);stroke:light-dark(#b9a98a,#6b6150);stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapbox .lake{fill:var(--sea);stroke:light-dark(#b9a98a,#6b6150);stroke-width:.6;vector-effect:non-scaling-stroke}
+.mapbox text{font-family:inherit;font-weight:700;paint-order:stroke;stroke:var(--land);stroke-width:4px;stroke-linejoin:round;cursor:pointer}
+.mapbox .area{fill:var(--green)}
+.mapbox .pt{fill:var(--red)}
+.mapbox .sea{fill:light-dark(#7a9bb5,#6d8aa3);stroke:var(--sea);font-weight:500}
+.maptabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+/* クイズ */
+.qhead{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--sub);font-size:14px}
+.bar{height:8px;background:var(--line);border-radius:9px;overflow:hidden;margin:6px 0 14px}
+.bar i{display:block;height:100%;background:var(--red);transition:width .3s}
+.q{font-size:20px;font-weight:700;line-height:1.6;margin:0 0 14px}
+.choices{display:grid;gap:10px}
+.choices button{text-align:left;border:2px solid var(--line);background:var(--paper);border-radius:14px;padding:12px 14px;font-size:17px;font-weight:700;min-height:52px;display:flex;gap:10px;align-items:center}
+.choices button b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px;color:var(--sub)}
+.choices button.ok{border-color:var(--green);background:var(--greenbg)}
+.choices button.ng{border-color:var(--red);background:var(--redbg)}
+.fb{margin:14px 0;padding:12px 14px;border-radius:12px;font-size:16px}
+.fb.ok{background:var(--greenbg)}.fb.ng{background:var(--redbg)}
+.score{font-size:clamp(44px,10vw,64px);font-weight:900;color:var(--red);line-height:1.1}
+/* 用語 */
+.terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+.terms button{border:1px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 10px;text-align:left;min-height:44px;font-weight:700;line-height:1.35}
+.terms button small{display:block;color:var(--sub);font-size:12px;font-weight:500}
+.chip{display:inline-block;font-size:12px;border-radius:999px;padding:1px 9px;font-weight:700;background:var(--greenbg);color:var(--green)}
+.chip.人物{background:light-dark(#e9efff,#1f2740);color:light-dark(#2d50b5,#8fa8ff)}
+.chip.出来事{background:var(--redbg);color:var(--red)}
+.chip.文化財{background:light-dark(#fbf1dc,#3a301c);color:var(--gold)}
+.chip.場所{background:light-dark(#e2f2f7,#18303a);color:light-dark(#1b7390,#7fd0ea)}
+/* ポップアップ */
+.pop{position:fixed;inset:0;z-index:20;display:none;background:rgba(20,10,15,.35);align-items:flex-end;justify-content:center}
+.pop.on{display:flex}
+.pop .sheetbox{background:var(--paper);width:100%;max-width:560px;border-radius:20px 20px 0 0;padding:18px 20px calc(22px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(0,0,0,.2);animation:up .2s ease-out}
+@media(min-width:700px){.pop{align-items:center}.pop .sheetbox{border-radius:20px}}
+@keyframes up{from{transform:translateY(30px);opacity:0}}
+@media(prefers-reduced-motion:reduce){.pop .sheetbox{animation:none}.rs{transition:none}}
+.pop h4{font-size:26px;margin:4px 0 0;line-height:1.3}
+.pop .rd{color:var(--sub);font-size:14px;margin:0 0 8px}
+.pop p{margin:8px 0 14px}
+.pop .sheetbox{max-height:86vh;overflow-y:auto}
+.yy{display:inline-block;background:var(--bg);border-radius:6px;padding:0 6px;color:var(--ink)}
+.dl{margin:10px 0}.dl b{display:block;font-size:14px;color:var(--sub)}.dl ul{margin:4px 0 0;padding-left:1.2em;font-size:15.5px;line-height:1.7}.dl p{margin:4px 0;font-size:15.5px}
+.more{background:var(--greenbg);border-radius:12px;padding:8px 12px}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}.relb{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 12px;font-weight:700;font-size:14px;min-height:38px}
+.exam{background:light-dark(#fbf1dc,#3a301c);border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.7;margin-top:8px}
+.exam::before{content:"テストに出る！";display:block;font-weight:900;color:var(--gold);font-size:13px}
+.qtype{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;background:light-dark(#fbf1dc,#3a301c);color:var(--gold);margin-bottom:6px}
+.q{white-space:pre-line}
+.qsticky{position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 1px}
+.fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
+.sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
+/* 赤シートボタン */
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
+.fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
+.fab .main{background:var(--sheet);color:#fff;font-size:16px}
+.secmini{border-color:var(--gold);color:var(--gold);min-height:40px;padding:4px 14px;font-size:15px}
+.fab .mini{background:var(--gold);color:#fff;font-size:16px}
+.mtq{border-top:1px dashed var(--line);padding:12px 0 4px}.mtq .q{font-size:17px;margin:0 0 8px}.mtq .choices button{font-size:15.5px;min-height:46px;padding:8px 12px}
+.burst{position:fixed;z-index:40;pointer-events:none;font-size:22px;animation:burst .9s ease-out forwards}@keyframes burst{to{transform:translate(var(--dx),var(--dy)) rotate(200deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.burst{display:none}}
+.fab .sub{background:var(--paper);color:var(--ink);font-size:14px;border:1px solid var(--line)}
+.hide{display:none!important}
+/* さわれる図解 */
+.sim{margin:10px 0 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+.sim h5{margin:0 0 6px;font-size:15px;color:var(--green)}.sim h5::before{content:"👆 さわってみよう　";font-size:12px}
+.sim svg{display:block;width:100%;height:auto;max-height:340px}
+.sim .simctl{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.sim .simctl button{border:2px solid var(--green);background:var(--paper);color:var(--green);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;min-height:40px}
+.sim .simctl button.on{background:var(--green);color:#fff}
+.sim .simmsg{text-align:center;font-weight:700;font-size:15.5px;line-height:1.6;margin:6px 0 0;min-height:3.2em}
+.sim text{font-family:inherit;font-weight:700}
+.donebtn{border-color:var(--line);color:var(--sub);min-height:40px;padding:4px 14px;font-size:15px}
+.donebtn.on{border-color:var(--green);background:var(--greenbg);color:var(--green)}
+/* 進捗 */
+.prog td,.prog th{text-align:center;vertical-align:middle}.prog td:first-child,.prog th:first-child{text-align:left}
+.prog .ubtn{border:0;background:none;font-weight:700;text-align:left;padding:0;color:var(--ink);text-decoration:underline dotted;min-height:36px}
+.pbar{display:inline-block;width:64px;height:8px;background:var(--line);border-radius:9px;overflow:hidden;vertical-align:middle;margin-right:4px}.pbar i{display:block;height:100%;background:var(--green)}
+.abc{display:inline-flex;gap:3px}.abc button{border:2px solid var(--line);background:var(--paper);border-radius:8px;width:34px;height:34px;font-weight:900;font-size:14px;padding:0}
+.abc button.a.on{background:#2e7d32;border-color:#2e7d32;color:#fff}.abc button.b.on{background:#f9a825;border-color:#f9a825;color:#fff}.abc button.c.on{background:#e53935;border-color:#e53935;color:#fff}
+.ustat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;color:var(--sub);font-weight:700}
+.sumtotal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}.sumtotal div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--sub);font-weight:700}.sumtotal b{display:block;font-size:26px;color:var(--green);line-height:1.3}
+/* 音声解説 */
+.vo{position:fixed;inset:0;z-index:25;display:none;background:var(--bg);overflow-y:auto}
+.vo.on{display:block}
+.voin{max-width:820px;margin:0 auto;padding:14px 16px 40px}
+.vohead{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.vohead h4{margin:0;font-size:19px;color:var(--red);line-height:1.35}
+.vohead .btn{white-space:nowrap;flex:none}
+.credit{font-size:12px;color:var(--sub);text-align:center;margin:10px 0 0}
+.vobar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin:10px 0}.vobar i{display:block;height:100%;background:var(--gold);transition:width .3s}
+.vosub{background:var(--paper);border:2px solid var(--line);border-radius:16px;padding:14px 16px;font-size:19px;line-height:1.9;min-height:6.5em}
+.vosub .rs{cursor:default}
+.voctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}
+.voctl .btn{min-width:64px}
+.vopops{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin:6px 0 12px}
+.vopop{background:var(--redbg);border-radius:14px;padding:10px 14px;animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+.vopop b{display:block;font-size:22px;color:var(--red);line-height:1.3}.vopop small{color:var(--sub);font-size:13px}.vopop p{margin:4px 0 0;font-size:14.5px;line-height:1.6}
+@keyframes pop{from{transform:scale(.4);opacity:0}}
+.votbl tr{animation:pop .4s ease-out}
+.votbl td:first-child{font-weight:900;color:var(--red);white-space:nowrap}
+.vosum{margin-top:10px}
+.vosum h5{font-size:17px;margin:12px 0 6px}
+@media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
+.secbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.vobtn{border-color:var(--green);color:var(--green);min-height:40px;padding:4px 14px;font-size:15px}
+.kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
+.kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
+.kp table{margin:4px 0 10px}
+
+/* 会話 */
+.talk{display:grid;gap:8px;margin:2px 0 12px}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say .who2{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:12px;font-weight:900;color:#fff;background:var(--green)}
+.say.s .who2{background:light-dark(#3d6fd6,#6f97ff)}
+.say p{margin:0!important;background:var(--bg);border:1px solid var(--line);border-radius:4px 14px 14px 14px;padding:8px 12px;font-size:15.5px;line-height:1.75}
+.say.s{flex-direction:row-reverse}.say.s p{border-radius:14px 4px 14px 14px;background:light-dark(#eef3ff,#1f2740)}
+.txtlink{color:#fff;font-weight:900;white-space:nowrap}
+.howto{font-size:14px;color:var(--sub);margin:6px 0 16px}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:8px 16px;border-radius:999px;font-size:14px;z-index:30;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+@media(max-width:600px){body{font-size:16.5px}.card{padding:14px}.tl li{grid-template-columns:5.6em minmax(0,1fr);gap:8px}.tl .y{font-size:15px}table{font-size:13.5px}th,td{padding:6px}}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <h1>高認 科学と人間生活 GAMBA</h1>
+  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="../index.html">もとの単元一覧</a></p>
+  <nav class="units" id="units" role="tablist"></nav>
+</div></header>
+<div class="wrap">
+  <nav class="modes" id="modes" role="tablist"></nav>
+  <main id="main"></main>
+</div>
+<div class="fab" id="fab">
+  <button class="sub hide" id="openAll">ぜんぶめくる</button>
+  <button class="main" id="sheetBtn">赤シート OFF</button>
+  <button class="mini" data-act="mini">ミニテスト</button>
+</div>
+<div class="pop" id="pop" role="dialog" aria-modal="true"><div class="sheetbox" id="popBox"></div></div>
+<div class="toast" id="toast"></div>
+<div class="vo" id="vo" role="dialog" aria-modal="true" aria-label="音声解説"><div class="voin" id="voin"></div></div>
+
+<script>
+const AUDIO=["SC01_0_0.mp3","SC01_0_1.mp3","SC01_0_2.mp3","SC01_0_3.mp3","SC01_0_4.mp3","SC01_0_5.mp3","SC01_0_6.mp3","SC01_0_7.mp3","SC01_1_0.mp3","SC01_1_1.mp3","SC01_1_2.mp3","SC01_1_3.mp3","SC01_1_4.mp3","SC01_1_5.mp3","SC01_1_6.mp3","SC01_1_7.mp3","SC01_1_8.mp3","SC01_1_9.mp3","SC01_2_0.mp3","SC01_2_1.mp3","SC01_2_2.mp3","SC01_2_3.mp3","SC01_2_4.mp3","SC01_2_5.mp3","SC01_2_6.mp3","SC01_2_7.mp3","SC01_2_8.mp3","SC01_2_9.mp3","SC01_2_10.mp3","SC01_2_11.mp3","SC01_2_12.mp3","SC01_2_13.mp3","SC01_3_0.mp3","SC01_3_1.mp3","SC01_3_2.mp3","SC01_3_3.mp3","SC01_3_4.mp3","SC01_3_5.mp3","SC01_3_6.mp3","SC01_3_7.mp3","SC01_3_8.mp3","SC02_0_0.mp3","SC02_0_1.mp3","SC02_0_2.mp3","SC02_0_3.mp3","SC02_0_4.mp3","SC02_0_5.mp3","SC02_0_6.mp3","SC02_0_7.mp3","SC02_0_8.mp3","SC02_0_9.mp3","SC02_0_10.mp3","SC02_0_11.mp3","SC02_1_0.mp3","SC02_1_1.mp3","SC02_1_2.mp3","SC02_1_3.mp3","SC02_1_4.mp3","SC02_1_5.mp3","SC02_1_6.mp3","SC02_1_7.mp3","SC02_1_8.mp3","SC02_1_9.mp3","SC02_1_10.mp3","SC02_1_11.mp3","SC02_2_0.mp3","SC02_2_1.mp3","SC02_2_2.mp3","SC02_2_3.mp3","SC02_2_4.mp3","SC02_2_5.mp3","SC02_2_6.mp3","SC02_2_7.mp3","SC02_2_8.mp3","SC02_2_9.mp3","SC02_2_10.mp3","SC02_3_0.mp3","SC02_3_1.mp3","SC02_3_2.mp3","SC02_3_3.mp3","SC02_3_4.mp3","SC02_3_5.mp3","SC02_3_6.mp3","SC02_3_7.mp3","SC02_3_8.mp3","SC02_3_9.mp3","SC03_0_0.mp3","SC03_0_1.mp3","SC03_0_2.mp3","SC03_0_3.mp3","SC03_0_4.mp3","SC03_0_5.mp3","SC03_0_6.mp3","SC03_0_7.mp3","SC03_0_8.mp3","SC03_0_9.mp3","SC03_0_10.mp3","SC03_0_11.mp3","SC03_0_12.mp3","SC03_0_13.mp3","SC03_1_0.mp3","SC03_1_1.mp3","SC03_1_2.mp3","SC03_1_3.mp3","SC03_1_4.mp3","SC03_1_5.mp3","SC03_1_6.mp3","SC03_1_7.mp3","SC03_1_8.mp3","SC03_1_9.mp3","SC03_1_10.mp3","SC03_2_0.mp3","SC03_2_1.mp3","SC03_2_2.mp3","SC03_2_3.mp3","SC03_2_4.mp3","SC03_2_5.mp3","SC03_2_6.mp3","SC03_2_7.mp3","SC03_2_8.mp3","SC03_3_0.mp3","SC03_3_1.mp3","SC03_3_2.mp3","SC03_3_3.mp3","SC03_3_4.mp3","SC03_3_5.mp3","SC03_3_6.mp3","SC03_3_7.mp3","SC03_3_8.mp3"];
+/* =========================================================
+   高認 科学と人間生活 GAMBA ― データ部分
+   単元は units/scNN.js に1ファイルずつ。node build.js で index.html ができます。
+   書き方：
+     [[語句]]         … 赤シートで隠れる重要語句（タップで説明）
+     [[表示=見出し語]] … 表示と、説明の見出し語がちがうとき
+     ((語句))         … 隠さないが、タップで説明が出る語句
+     {漢字:よみ}       … ふりがな
+     **太字**
+   各カード：h 見出し / p 説明文 / sim さわれる図解の名前（SIMS） / point ここが大事 / exam テストに出る
+   4択：c の最初が正解（表示時にシャッフル）。t:"n" は高認形式。
+   音声：VOICEVOX:四国めたん（tools/gen-audio.js）
+   ========================================================= */
+
+const TERMS = {};
+const UNITS = [];
+const SIMS = {};
+const GROUPS = [
+  ["物質の科学", u => u.no <= 11],
+  ["光と熱", u => u.no >= 12 && u.no <= 15],
+  ["宇宙・地球", u => u.no >= 16]
+];
+/* さわれる図解の小道具 */
+const SV = {
+  q: (el, s) => el.querySelector(s),
+  qa: (el, s) => [...el.querySelectorAll(s)],
+  msg: (el, t) => { const m = el.querySelector(".simmsg"); if (m) m.innerHTML = t; },
+  ns: "http://www.w3.org/2000/svg",
+  reduce: () => window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches
+};
+/* まだ新しい形になっていない単元（もとのページへリンク）。新しく作ったら units/ に入れ、ここから消す */
+const LEGACY = [
+  [4,"栄養素と炭水化物","SC04_intro.html"],[5,"タンパク質","SC05_intro.html"],[6,"油脂・無機質・ビタミン","SC06_intro.html"],
+  [7,"プラスチックの種類と性質","SC07_intro.html"],[8,"リサイクル（3R）","SC08_intro.html"],[9,"天然繊維","SC09_intro.html"],
+  [10,"化学繊維","SC10_intro.html"],[11,"界面活性剤","SC11_intro.html"],[12,"光の反射","SC12_intro.html"],[13,"光の屈折","SC13_intro.html"],
+  [14,"光の分散・電磁波","SC14_intro.html"],[15,"熱とエネルギー","sc15.html"],[16,"太陽と地球①　天体の運動と暦","SC16_intro.html"],
+  [17,"太陽と地球②　太陽活動・大気・熱収支","SC17_intro.html"],[18,"火山と地震","SC18_intro.html"],[19,"大気・気象","SC19_intro.html"]
+].map(([no,title,href])=>({id:"SC"+String(no).padStart(2,"0"),no,title,href:"../"+href}));
+
+/* ================= SC01 金属の分類と性質 ================= */
+Object.assign(TERMS,{
+  "金属": {r:"きんぞく", c:"語句", d:"みがくと光り、電気や熱をよく通し、たたくと広がる性質をもつ物質。鉄・銅・アルミニウム・金・銀など。常温で液体の水銀以外は固体。", rel:["自由電子","金属光沢"]},
+  "原子": {r:"げんし", c:"語句", d:"物質をつくっている、とても小さな粒。金属では原子がぎっしり規則正しく並んでいる。"},
+  "自由電子": {r:"じゆうでんし", c:"しくみ", d:"金属の原子と原子の間を自由に動き回っている電子。金属の光沢・電気や熱の伝えやすさ・展性・延性は、すべて自由電子のはたらきによる。", tip:"「金属の性質は何のはたらき？」→答えはいつも「自由電子」。", rel:["金属結合","電気伝導性"]},
+  "金属結合": {r:"きんぞくけつごう", c:"しくみ", d:"金属の原子どうしを、自由電子が共有してつなぎとめる結びつき。原子の位置が少しずれても結びつきが切れないので、金属はたたいても割れずに広がる。", rel:["自由電子"]},
+  "金属光沢": {r:"きんぞくこうたく", c:"語句", d:"金属をみがいたときに出る、ピカッとした独特の輝き。自由電子が光をはね返すために生まれる。", rel:["自由電子"]},
+  "展性": {r:"てんせい", c:"語句", d:"たたくと、うすく広がる性質。金は展性がとくに大きく、1万分の1mmほどの金箔にできる。", tip:"展性＝「展（ひろ）げる」＝たたいてうすく広がる。延性とセットで出る。", rel:["延性","金箔"]},
+  "延性": {r:"えんせい", c:"語句", d:"引っぱると、細く長くのびる性質。針金や電線はこの性質を利用している。", tip:"延性＝「延（の）ばす」＝引っぱって細くのびる。", rel:["展性"]},
+  "金箔": {r:"きんぱく", c:"物質", d:"金をたたいて、向こうがすけて見えるほどうすく広げたもの。金の展性が大きいことの代表例。"},
+  "熱伝導性": {r:"ねつでんどうせい", c:"語句", d:"熱をよく伝える性質。なべやフライパンに金属が使われるのはこのため。"},
+  "電気伝導性": {r:"でんきでんどうせい", c:"語句", d:"電気をよく通す性質。自由電子が流れることで電流が流れる。銀がもっとも電気を通しやすく、次が銅。電線にはおもに銅が使われる。", tip:"電気を通しやすい順：銀＞銅＞金＞アルミニウム。電線は値段とのバランスで銅。", rel:["自由電子","銅"]},
+  "水銀": {r:"すいぎん", c:"物質", d:"常温（ふつうの温度）で液体の、ただ1つの金属。以前は温度計に使われていた。毒性があるので、今は使われることが少ない。"},
+  "密度": {r:"みつど", c:"語句", d:"1cm³あたりの質量（g/cm³）。同じ体積で比べた「重さ」のこと。水は約1、アルミニウムは約2.7、鉄は約7.9、金は約19.3。"},
+  "軽金属": {r:"けいきんぞく", c:"語句", d:"密度がおよそ4〜5g/cm³より小さい、軽い金属。アルミニウム・マグネシウム・チタンなど。乗り物を軽くするのに役立つ。", rel:["重金属","アルミニウム"]},
+  "重金属": {r:"じゅうきんぞく", c:"語句", d:"密度がおよそ4〜5g/cm³より大きい、重い金属。鉄・銅・鉛・金・銀など。", rel:["軽金属"]},
+  "貴金属": {r:"ききんぞく", c:"語句", d:"空気中で変化しにくく（さびにくく）、美しい輝きを長く保つ金属。金・銀・白金（プラチナ）など。量が少なく高価。", tip:"貴金属＝さびにくい・輝きが続く・高価。金・銀・白金の3つを覚えよう。", rel:["卑金属"]},
+  "卑金属": {r:"ひきんぞく", c:"語句", d:"空気中の酸素や水と反応しやすい（さびやすい）金属。鉄・アルミニウム・亜鉛など、貴金属以外の多くの金属。", rel:["貴金属"]},
+  "アルミニウム": {r:"あるみにうむ", c:"物質", d:"密度約2.7g/cm³の軽金属。1円玉・アルミ缶・飛行機の機体（合金）などに使われる。表面にできる酸化被膜のおかげで、さびが内部まで進みにくい。"},
+  "銅": {r:"どう", c:"物質", d:"赤っぽい色の金属。銀の次に電気をよく通し、電線や10円玉（青銅）に使われる。"},
+  "イオン化傾向": {r:"いおんかけいこう", c:"しくみ", d:"金属が水や酸の中で、電子を失って陽イオンになろうとする性質の強さ。大きい金属ほど反応しやすく、さびやすい。小さい金属ほど変化しにくい。", tip:"「貸そうかな まああてにすな ひどすぎる借金」＝K Ca Na Mg Al Zn Fe Ni Sn Pb（H₂）Cu Hg Ag Pt Au。", rel:["貴金属","卑金属"]},
+  "陽イオン": {r:"ようイオン", c:"語句", d:"電子を失って、＋（プラス）の電気をおびた粒。金属は陽イオンになりやすい。"}
+});
+
+UNITS.push({
+  id:"SC01", no:1, short:"金属の性質", title:"金属の分類と性質", field:"物質の科学（金属）", lv:1,
+  catch:"スプーン、なべ、1円玉、電車のレール、スマホの配線……。身のまわりは[[金属]]であふれています。「金属はなぜ光るの？」「なぜ電気を通すの？」――答えはぜんぶ、目に見えない小さな粒にあります。",
+  flowSteps:["金属の正体＝自由電子","5つの共通の性質","2つの分け方","イオン化傾向"],
+  flow:[
+    {h:"① 金属の正体 ～自由電子のはたらき～",
+     talk:[["S","金属って、どうしてピカピカ光るの？"],["T","金属の中を動き回っている、小さな粒のおかげなの。いっしょに見てみよう！"]],
+     p:["金属を細かく見ていくと、たくさんの[[原子]]がぎっしり並んでいます。原子と原子のすき間を、とても小さな電子が自由に動き回っています。この電子を[[自由電子]]といいます。",
+        "自由電子が原子どうしをつなぎとめる結びつきを[[金属結合]]といいます。これから学ぶ金属の性質は、**すべて自由電子のはたらき**で生まれます。"],
+     sim:"sc01_electron",
+     point:"金属の性質（光る・電気や熱を通す・たたくと広がる）は、すべて[[自由電子]]のはたらき！",
+     exam:"「金属が電気をよく通すのは何のはたらきか」→ 自由電子。原子核や中性子ではない。"},
+    {h:"② 金属に共通する5つの性質",
+     p:["自由電子のおかげで、金属には共通の性質があります。みがくとピカッと光る[[金属光沢]]、たたくとうすく広がる[[展性]]、引っぱると細くのびる[[延性]]です。",
+        "さらに、熱をよく伝える[[熱伝導性]]、電気をよく通す[[電気伝導性]]もあります。電気をいちばん通しやすいのは銀で、次が[[銅]]です。電線には、値段が手ごろな銅が使われます。",
+        "金属はふつう固体ですが、[[水銀]]だけは常温で液体です。"],
+     sim:"sc01_props",
+     point:"展性＝たたいて「広げる」（[[金箔]]）／延性＝引っぱって「延ばす」（針金・電線）。漢字で区別しよう。",
+     exam:"展性と延性の入れかえ問題がよく出る。金箔は展性、電線・針金は延性。"},
+    {h:"③ 金属の分類 ～2つの分け方～",
+     p:["金属は、見方によって2通りに分けられます。1つめは重さ（[[密度]]）で分ける方法です。密度がおよそ4〜5g/cm³より小さいものを[[軽金属]]、大きいものを[[重金属]]といいます。",
+        "[[アルミニウム]]やマグネシウム、チタンは軽金属です。鉄・銅・鉛・金は重金属です。",
+        "2つめは、さびやすさで分ける方法です。金・銀・白金のように、さびにくく輝きが続く金属を[[貴金属]]、鉄やアルミニウムのように、さびやすい金属を[[卑金属]]といいます。"],
+     sim:"sc01_sort",
+     point:"重さで分ける→軽金属／重金属。さびやすさで分ける→卑金属／貴金属。アルミニウムは「軽金属」で「卑金属」。",
+     exam:"「1円玉や飛行機に使われる軽金属は？」→ アルミニウム。「金・銀・白金をまとめて何という？」→ 貴金属。"},
+    {h:"④ イオン化傾向 ～反応しやすさの順番～",
+     p:["金属が水や酸の中で、電子を手放して[[陽イオン]]になろうとする性質の強さを、[[イオン化傾向]]といいます。",
+        "イオン化傾向が大きい金属ほど反応しやすく、さびやすいです。ナトリウムやカリウムは、冷たい水とも激しく反応します。",
+        "反対に、イオン化傾向が小さい金や白金は、ほとんど変化しません。だから、何百年たっても輝きを失わない貴金属になるのです。"],
+     sim:"sc01_ion",
+     point:"イオン化傾向が大きい＝反応しやすい・さびやすい（卑金属）。小さい＝変化しにくい（貴金属）。",
+     exam:"覚え方「貸そうかな まああてにすな ひどすぎる借金」。カリウム・カルシウム・ナトリウムは水と反応し、金・白金はほとんど反応しない。"}
+  ],
+  quiz:[
+    {q:"金属の中を自由に動き回り、原子どうしを結びつけている粒子を何というか。",c:["自由電子","原子核","中性子","陽子"],e:"自由電子が、金属のいろいろな性質を生み出している。"},
+    {q:"金属が電気や熱をよく伝えるのは、何のはたらきによるか。",c:["自由電子のはたらき","磁石の力","重力","原子核の回転"],e:"自由電子が移動することで、電気や熱が伝わる。"},
+    {q:"たたくとうすく広がる金属の性質を何というか。",c:["展性","延性","金属光沢","熱伝導性"],e:"展性＝「展げる」。金箔は展性の代表例。"},
+    {q:"引っぱると細く長くのびる金属の性質を何というか。",c:["延性","展性","電気伝導性","磁性"],e:"延性＝「延ばす」。針金・電線に利用。"},
+    {q:"常温（ふつうの温度）で液体の金属はどれか。",c:["水銀","鉛","スズ","亜鉛"],e:"水銀はただ1つの液体の金属。"},
+    {q:"電気をもっともよく通す金属はどれか。",c:["銀","銅","アルミニウム","鉄"],e:"銀＞銅＞金＞アルミニウムの順。電線は値段とのバランスで銅。"},
+    {q:"1円玉や飛行機の機体（合金）に使われる、軽金属に分類される金属はどれか。",c:["アルミニウム","鉄","銅","鉛"],e:"アルミニウムの密度は約2.7g/cm³。"},
+    {q:"金・銀・白金のように、さびにくく輝きを長く保つ金属をまとめて何というか。",c:["貴金属","卑金属","軽金属","重金属"],e:"貴金属は空気中で変化しにくい。"},
+    {q:"軽金属と重金属を分ける目安は、密度がおよそ何g/cm³か。",c:["4〜5g/cm³","1g/cm³","10g/cm³","20g/cm³"],e:"およそ4〜5g/cm³より小さいものが軽金属。"},
+    {q:"イオン化傾向が大きい金属の性質として正しいものはどれか。",c:["反応しやすく、さびやすい","反応しにくく、さびにくい","電気を通さない","常温で液体である"],e:"イオン化傾向が大きいほど陽イオンになりやすく、反応しやすい。"},
+    {q:"金属についての説明として正しいものはどれか。",c:["金属光沢・展性・延性は、自由電子のはたらきによる","金属はすべて常温で固体である","金属は熱を伝えにくいのでなべに使われる","貴金属は空気中でさびやすい金属のことである"],e:"水銀は液体。金属は熱をよく伝える。貴金属はさびにくい。",t:"n"},
+    {q:"次の組み合わせのうち、正しいものはどれか。",c:["展性 ― 金箔","延性 ― 金箔","展性 ― 電線","金属光沢 ― 電線"],e:"金箔はたたいて広げる＝展性。電線は引きのばす＝延性。",t:"n"},
+    {q:"アルミニウムの分類として正しいものはどれか。",c:["軽金属で、卑金属","軽金属で、貴金属","重金属で、卑金属","重金属で、貴金属"],e:"アルミニウムは軽く（約2.7g/cm³）、酸素と結びつきやすい卑金属。",t:"n"},
+    {q:"金が何百年たっても輝きを失わない理由として、もっとも適当なものはどれか。",c:["イオン化傾向が小さく、ほとんど反応しないから","イオン化傾向が大きく、すぐに反応するから","密度が小さく、軽いから","電気を通さないから"],e:"金や白金はイオン化傾向が小さく、空気や水とほとんど反応しない。",t:"n"}
+  ]
+});
+
+/* ---------- さわれる図解 ---------- */
+SIMS.sc01_electron = {
+  title:"自由電子の動きを見てみよう",
+  html:`<svg viewBox="0 0 360 170" role="img" aria-label="金属の原子と自由電子のモデル図">
+    <rect x="2" y="2" width="356" height="166" rx="14" fill="var(--paper)" stroke="var(--line)"/>
+    <g class="ions"></g><g class="els"></g>
+    <g class="batt" opacity="0"><text x="16" y="96" font-size="22" fill="var(--red)">－</text><text x="332" y="96" font-size="22" fill="var(--red)">＋</text></g>
+  </svg>
+  <div class="simctl"><button data-s="free" class="on">ふだんの金属</button><button data-s="volt">電池をつなぐ</button></div>
+  <p class="simmsg">オレンジ＝金属の原子（＋）。青い粒＝自由電子。ふだんは、あちこち自由に動き回っています。</p>`,
+  init(el){
+    const ions=SV.q(el,".ions"), els=SV.q(el,".els"), ns=SV.ns; let mode="free";
+    for(let r=0;r<3;r++)for(let c=0;c<6;c++){const g=document.createElementNS(ns,"g");g.innerHTML=`<circle cx="${45+c*54}" cy="${40+r*45}" r="15" fill="#f4a340"/><text x="${45+c*54}" y="${46+r*45}" font-size="16" text-anchor="middle" fill="#fff">＋</text>`;ions.appendChild(g)}
+    const E=[];for(let i=0;i<16;i++){const c=document.createElementNS(ns,"circle");c.setAttribute("r","5");c.setAttribute("fill","#3d6fd6");els.appendChild(c);E.push({c,x:20+Math.random()*320,y:20+Math.random()*130,vx:(Math.random()-.5)*2,vy:(Math.random()-.5)*2})}
+    const step=()=>{if(!el.isConnected)return;E.forEach(e=>{if(mode==="volt"){e.vx=e.vx*.9+0.35;e.vy*=.9}else if(Math.random()<.05){e.vx=(Math.random()-.5)*2.4;e.vy=(Math.random()-.5)*2.4}
+      e.x+=e.vx;e.y+=e.vy;if(e.y<16||e.y>154)e.vy*=-1;if(e.x>344)e.x=16;if(e.x<16)e.x=344;e.c.setAttribute("cx",e.x.toFixed(1));e.c.setAttribute("cy",e.y.toFixed(1))});requestAnimationFrame(step)};
+    if(!SV.reduce())step();else E.forEach(e=>{e.c.setAttribute("cx",e.x);e.c.setAttribute("cy",e.y)});
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-s]");if(!b)return;mode=b.dataset.s;SV.qa(el,"[data-s]").forEach(x=>x.classList.toggle("on",x===b));
+      SV.q(el,".batt").setAttribute("opacity",mode==="volt"?"1":"0");
+      SV.msg(el,mode==="volt"?"電池をつなぐと、自由電子がいっせいに＋の方へ流れます。<br>これが<b>電流</b>＝金属が電気を通すしくみです。":"オレンジ＝金属の原子（＋）。青い粒＝自由電子。ふだんは、あちこち自由に動き回っています。")});
+  }
+};
+SIMS.sc01_props = {
+  title:"5つの性質をタップ",
+  html:`<svg viewBox="0 0 360 150" role="img" aria-label="金属の性質の図"><g class="fig"></g></svg>
+  <div class="simctl"><button data-p="0">✨光沢</button><button data-p="1">🔨展性</button><button data-p="2">🧵延性</button><button data-p="3">🔥熱</button><button data-p="4">⚡電気</button></div>
+  <p class="simmsg">ボタンを押すと、性質のイメージが動きます。</p>`,
+  init(el){
+    const F=[
+      [`<rect x="120" y="40" width="120" height="70" rx="10" fill="#d9a520"/><polygon class="shine" points="140,50 160,50 130,100 110,100" fill="#fff" opacity=".7"><animateTransform attributeName="transform" type="translate" from="0 0" to="120 0" dur="1.4s" repeatCount="indefinite"/></polygon>`,"<b>金属光沢</b>：自由電子が光をはね返して、ピカッと光る。（金・銀のアクセサリー）"],
+      [`<rect x="150" y="45" width="60" height="60" rx="4" fill="#d9a520"><animate attributeName="width" values="60;200;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="x" values="150;80;150" dur="2.4s" repeatCount="indefinite"/><animate attributeName="height" values="60;14;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="45;90;45" dur="2.4s" repeatCount="indefinite"/></rect><text x="180" y="30" font-size="24" text-anchor="middle">🔨</text>`,"<b>展性</b>：たたくと、うすく<b>広がる</b>。（金箔）"],
+      [`<rect x="150" y="60" width="60" height="30" rx="4" fill="#c46a3c"><animate attributeName="width" values="60;300;60" dur="2.4s" repeatCount="indefinite"/><animate attributeName="x" values="150;30;150" dur="2.4s" repeatCount="indefinite"/><animate attributeName="height" values="30;4;30" dur="2.4s" repeatCount="indefinite"/><animate attributeName="y" values="60;73;60" dur="2.4s" repeatCount="indefinite"/></rect><text x="20" y="80" font-size="20">✋</text><text x="318" y="80" font-size="20">✋</text>`,"<b>延性</b>：引っぱると、細く長く<b>のびる</b>。（針金・電線）"],
+      [`<rect x="60" y="80" width="240" height="18" rx="6" fill="#9aa3ad"/><rect x="60" y="80" width="0" height="18" rx="6" fill="#e5533c"><animate attributeName="width" values="0;240" dur="2s" repeatCount="indefinite"/></rect><text x="45" y="125" font-size="26">🔥</text>`,"<b>熱伝導性</b>：熱がすぐに伝わる。（なべ・フライパン）"],
+      [`<line x1="40" y1="75" x2="320" y2="75" stroke="#c46a3c" stroke-width="10" stroke-linecap="round"/><circle r="6" fill="#3d6fd6"><animateMotion path="M40 75 L320 75" dur="1.2s" repeatCount="indefinite"/></circle><circle r="6" fill="#3d6fd6"><animateMotion path="M40 75 L320 75" dur="1.2s" begin=".4s" repeatCount="indefinite"/></circle><circle r="6" fill="#3d6fd6"><animateMotion path="M40 75 L320 75" dur="1.2s" begin=".8s" repeatCount="indefinite"/></circle><text x="330" y="60" font-size="24">💡</text>`,"<b>電気伝導性</b>：自由電子が流れて電気を通す。銀がいちばん、次が銅。（電線）"]];
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-p]");if(!b)return;const f=F[+b.dataset.p];SV.q(el,".fig").innerHTML=f[0];SV.msg(el,f[1]);SV.qa(el,"[data-p]").forEach(x=>x.classList.toggle("on",x===b))});
+    SV.qa(el,"[data-p]")[0].click();
+  }
+};
+SIMS.sc01_sort = {
+  title:"金属を2つの見方で分けよう",
+  html:`<svg viewBox="0 0 360 230" role="img" aria-label="密度とさびやすさで金属を分ける図">
+    <rect x="40" y="10" width="150" height="95" fill="var(--greenbg)"/><rect x="190" y="10" width="150" height="95" fill="var(--sea)"/>
+    <rect x="40" y="105" width="150" height="95" fill="light-dark(#fbf1dc,#3a301c)"/><rect x="190" y="105" width="150" height="95" fill="var(--redbg)"/>
+    <text x="115" y="28" font-size="12" text-anchor="middle" fill="var(--sub)">軽金属・卑金属</text><text x="265" y="28" font-size="12" text-anchor="middle" fill="var(--sub)">重金属・卑金属</text>
+    <text x="115" y="196" font-size="12" text-anchor="middle" fill="var(--sub)">（軽い貴金属はない）</text><text x="265" y="196" font-size="12" text-anchor="middle" fill="var(--sub)">重金属・貴金属</text>
+    <text x="190" y="222" font-size="13" text-anchor="middle">← 軽い　　密度　　重い →</text>
+    <text x="14" y="58" font-size="12" writing-mode="tb">さびやすい</text><text x="14" y="150" font-size="12" writing-mode="tb">さびにくい</text>
+    <g class="pins"></g></svg>
+  <div class="simctl"><button data-mm="Al">アルミ</button><button data-mm="Mg">マグネシウム</button><button data-mm="Ti">チタン</button><button data-mm="Fe">鉄</button><button data-mm="Cu">銅</button><button data-mm="Ag">銀</button><button data-mm="Au">金</button><button data-mm="Pt">白金</button></div>
+  <p class="simmsg">金属のボタンを押すと、表のどこに入るかがわかります。</p>`,
+  init(el){
+    const M={Al:["アルミニウム",2.7,0,"軽金属・卑金属。1円玉・アルミ缶。"],Mg:["マグネシウム",1.7,0,"軽金属・卑金属。花火の白い光にも使われる。"],Ti:["チタン",4.5,0,"軽金属。軽くて強く、さびに強い。めがねのフレームなど。"],
+      Fe:["鉄",7.9,0,"重金属・卑金属。いちばん多く使われる金属。"],Cu:["銅",9.0,0,"重金属。電線・10円玉。"],Ag:["銀",10.5,1,"重金属・貴金属。電気をいちばんよく通す。"],Au:["金",19.3,1,"重金属・貴金属。展性が大きく金箔になる。"],Pt:["白金",21.4,1,"重金属・貴金属（プラチナ）。"]};
+    const X=d=>d<4.5?40+d/4.5*150:190+Math.min(1,(d-4.5)/17)*150, pins=SV.q(el,".pins"); const placed={};
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-mm]");if(!b)return;const k=b.dataset.mm,m=M[k];b.classList.add("on");
+      if(!placed[k]){placed[k]=1;const x=Math.max(60,Math.min(318,X(m[1]))),n=Object.keys(placed).length,y=m[2]?120+(n%3)*22:42+(n%3)*20;
+        const g=document.createElementNS(SV.ns,"g");g.innerHTML=`<rect x="${x-26}" y="${y}" width="52" height="20" rx="10" fill="var(--paper)" stroke="var(--green)"/><text x="${x}" y="${y+15}" font-size="11.5" text-anchor="middle">${m[0].slice(0,5)}</text>`;pins.appendChild(g)}
+      SV.msg(el,`<b>${m[0]}</b>（密度 ${m[1]} g/cm³）<br>${m[3]}`)});
+  }
+};
+SIMS.sc01_ion = {
+  title:"イオン化傾向の順に並べると…",
+  html:`<div class="scroll"><svg viewBox="0 0 640 120" style="min-width:560px" role="img" aria-label="イオン化傾向の順に並んだ金属"><g class="irow"></g>
+    <text x="10" y="112" font-size="12" fill="var(--red)">← 大きい（反応しやすい・さびやすい）</text><text x="630" y="112" font-size="12" text-anchor="end" fill="var(--green)">小さい（変化しにくい） →</text></svg></div>
+  <p class="simmsg">記号をタップすると、その金属の反応のようすが出ます。</p>`,
+  init(el){
+    const L=[["K","カリウム","冷たい水と激しく反応する。"],["Ca","カルシウム","冷たい水と反応する。"],["Na","ナトリウム","冷たい水と激しく反応する。石油の中に保存する。"],["Mg","マグネシウム","熱い水と反応する。"],["Al","アルミニウム","高温の水蒸気と反応。うすい酸にとける。表面の酸化被膜で守られる。"],["Zn","亜鉛","うすい酸にとけて水素を出す。トタンのメッキ。"],["Fe","鉄","うすい酸にとけて水素を出す。さびやすい。"],["Ni","ニッケル","うすい酸にゆっくりとける。"],["Sn","スズ","うすい酸にゆっくりとける。ブリキのメッキ。"],["Pb","鉛","うすい塩酸とはほとんど反応しない。"],["H₂","（水素）","ここより右の金属は、うすい酸にとけない。"],["Cu","銅","うすい酸にとけない。硝酸などにはとける。"],["Hg","水銀","硝酸などにとける。常温で液体。"],["Ag","銀","硝酸などにとける。"],["Pt","白金","王水（濃塩酸＋濃硝酸）にしかとけない。貴金属。"],["Au","金","王水にしかとけない。貴金属。"]];
+    const row=SV.q(el,".irow");L.forEach((m,i)=>{const x=24+i*38.5,c=i<10?`hsl(${355+i*3},70%,${55+i*2}%)`:i===10?"#9aa3ad":`hsl(150,45%,${60-(i-11)*4}%)`;
+      row.insertAdjacentHTML("beforeend",`<g data-i="${i}" style="cursor:pointer"><circle cx="${x}" cy="50" r="17" fill="${c}"/><text x="${x}" y="56" font-size="14" text-anchor="middle" fill="#fff">${m[0]}</text><text x="${x}" y="88" font-size="10" text-anchor="middle" fill="var(--sub)">${m[1].length>5?m[1].slice(0,4):m[1]}</text></g>`)});
+    el.addEventListener("click",ev=>{const g=ev.target.closest("[data-i]");if(!g)return;const m=L[+g.dataset.i];SV.msg(el,`<b>${m[0]}　${m[1]}</b><br>${m[2]}`)});
+  }
+};
+
+/* ================= SC02 金属の精錬 ================= */
+Object.assign(TERMS,{
+  "鉱石": {r:"こうせき", c:"物質", d:"金属を取り出す原料になる岩石。多くの金属は、酸素や硫黄と結びついた酸化物や硫化物として鉱石の中にある。"},
+  "酸化物": {r:"さんかぶつ", c:"物質", d:"物質が酸素と結びついてできたもの。鉄鉱石（酸化鉄）や、ボーキサイトからとれるアルミナ（酸化アルミニウム）など。"},
+  "製錬": {r:"せいれん", c:"語句", d:"鉱石から金属を取り出すこと。さらに純度を高めることを精錬という。高認では「精錬」とまとめて出ることも多い。", tip:"製錬＝鉱石から取り出す／精錬＝純度を上げる。どちらも「せいれん」。", rel:["還元"]},
+  "還元": {r:"かんげん", c:"しくみ", d:"酸化物から酸素を取りはずす化学変化。「元に還す」と書くとおり、金属を元の姿にもどす。酸化と還元は同時に起こる。", tip:"還元＝酸素をうばわれる。酸化＝酸素と結びつく。セットで覚えよう。", rel:["酸化","製錬"]},
+  "酸化": {r:"さんか", c:"しくみ", d:"物質が酸素と結びつく化学変化。鉄がさびる、物が燃えるのも酸化。", rel:["還元"]},
+  "鉄鉱石": {r:"てっこうせき", c:"物質", d:"鉄の原料になる鉱石。赤鉄鉱（おもに酸化鉄Fe₂O₃）や磁鉄鉱（Fe₃O₄）など。"},
+  "溶鉱炉": {r:"ようこうろ", c:"装置", d:"鉄鉱石・コークス・石灰石を入れ、下から熱風を送って鉄を取り出す高い炉。高炉ともいう。コークスからできる一酸化炭素が鉄鉱石を還元する。", rel:["コークス","銑鉄"]},
+  "コークス": {r:"こーくす", c:"物質", d:"石炭をむし焼きにしてつくる、ほぼ炭素のかたまり。溶鉱炉で燃えて高温をつくり、一酸化炭素になって鉄鉱石から酸素をうばう。"},
+  "一酸化炭素": {r:"いっさんかたんそ", c:"物質", d:"炭素が不完全に燃えるとできる気体（CO）。溶鉱炉の中で鉄鉱石の酸素をうばい、二酸化炭素になる。人には有毒。"},
+  "石灰石": {r:"せっかいせき", c:"物質", d:"炭酸カルシウムが主成分の岩石。溶鉱炉では、鉱石の中の不純物（岩石の成分）と結びついてスラグとして取りのぞく。"},
+  "スラグ": {r:"すらぐ", c:"物質", d:"溶鉱炉で、石灰石と不純物が結びついてできるかす。鉄より軽いので上にうく。セメントの原料などに利用される。"},
+  "銑鉄": {r:"せんてつ", c:"物質", d:"溶鉱炉から出たばかりの鉄。炭素を約4％ふくみ、かたいがもろい。鋳物（いもの）に使われるほか、転炉で鋼にする。", tip:"銑鉄＝炭素が多い・かたいがもろい。鋼＝炭素が少ない・ねばり強い。", rel:["鋼","転炉"]},
+  "転炉": {r:"てんろ", c:"装置", d:"銑鉄に酸素をふきこみ、ふくまれる炭素を燃やして減らし、鋼にする炉。", rel:["銑鉄","鋼"]},
+  "鋼": {r:"こう", c:"物質", d:"炭素を約0.02〜2％にへらした鉄。かたくてねばり強く、建物の骨組み・レール・自動車などに使われる。スチールともいう。", rel:["銑鉄"]},
+  "黄銅鉱": {r:"おうどうこう", c:"物質", d:"銅・鉄・硫黄をふくむ、銅の代表的な鉱石。"},
+  "粗銅": {r:"そどう", c:"物質", d:"黄銅鉱を溶鉱炉や転炉で処理してできる、純度約99％の銅。電解精錬で純銅にする。", rel:["電解精錬","純銅"]},
+  "電解精錬": {r:"でんかいせいれん", c:"しくみ", d:"電気分解を使って金属の純度を高める方法。銅では、陽極に粗銅、陰極に純銅の板を使い、硫酸銅水溶液に電流を流す。陰極に純度99.99％の銅がつく。", tip:"陽極＝粗銅（とける）、陰極＝純銅（ふえる）。陽極の下には金や銀を含む陽極泥がたまる。", rel:["粗銅","純銅","陽極泥"]},
+  "純銅": {r:"じゅんどう", c:"物質", d:"電解精錬で得られる、純度99.99％以上の銅。電気をよく通すので電線に使われる。"},
+  "陽極泥": {r:"ようきょくでい", c:"物質", d:"銅の電解精錬で、陽極の下にたまる泥。銅よりイオン化傾向の小さい金や銀などがふくまれ、回収して利用する。"},
+  "ボーキサイト": {r:"ぼーきさいと", c:"物質", d:"アルミニウムの原料となる鉱石。熱帯の地域で多くとれる。精製すると酸化アルミニウム（アルミナ）が得られる。", rel:["アルミナ","融解塩電解"]},
+  "アルミナ": {r:"あるみな", c:"物質", d:"酸化アルミニウムのこと。ボーキサイトから不純物を取りのぞいてつくる白い粉。融解塩電解でアルミニウムにする。"},
+  "融解塩電解": {r:"ゆうかいえんでんかい", c:"しくみ", d:"物質を高温でとかした液体に電流を流して金属を取り出す方法。アルミニウムは、アルミナを氷晶石といっしょにとかして電気分解する。溶融塩電解ともいう。大量の電気を使う。", tip:"アルミニウムは「電気の缶詰」。リサイクルすれば、新しくつくるときの約3％のエネルギーですむ。", rel:["アルミナ","電気の缶詰"]},
+  "電気の缶詰": {r:"でんきのかんづめ", c:"語句", d:"アルミニウムのよび名。つくるときに大量の電気を使うことから。だからリサイクルがとても大切。"}
+});
+
+UNITS.push({
+  id:"SC02", no:2, short:"金属の精錬", title:"金属の精錬", field:"物質の科学（金属）", lv:2,
+  catch:"金や白金のように、そのままの姿で見つかる金属はごくわずか。鉄も銅もアルミニウムも、自然の中では酸素や硫黄と結びついた[[鉱石]]として眠っています。そこから金属を取り出すのがこの単元のテーマです。",
+  flowSteps:["還元で酸素を取る","鉄：溶鉱炉→転炉","銅：電解精錬","アルミ：融解塩電解"],
+  flow:[
+    {h:"① 還元 ～鉱石から酸素をうばう～",
+     talk:[["S","鉄って、地面からそのまま掘り出せないの？"],["T","鉄は酸素とくっついた形で眠っているの。その酸素を取りはずすのがポイントよ！"]],
+     p:["自然の中の金属の多くは、酸素と結びついた[[酸化物]]や、硫黄と結びついた硫化物の形で[[鉱石]]にふくまれています。鉱石から金属を取り出すことを[[製錬]]といいます。",
+        "そのカギが[[還元]]です。還元とは、酸化物から酸素を取りはずすことです。反対に、物質が酸素と結びつくことを[[酸化]]といいます。",
+        "たとえば、黒い酸化銅に炭素をまぜて加熱すると、炭素が酸素をうばって二酸化炭素になり、赤い銅が残ります。このとき、酸化銅は還元され、炭素は酸化されています。"],
+     sim:"sc02_reduce",
+     point:"[[還元]]＝酸化物から酸素を取りはずす。酸化と還元は、いつも同時に起こる！",
+     exam:"「酸化物から酸素を取りはずす化学変化は？」→ 還元。酸化・中和・燃焼とまちがえない。"},
+    {h:"② 鉄の精錬 ～溶鉱炉と転炉～",
+     p:["鉄の原料は[[鉄鉱石]]です。これを[[コークス]]、[[石灰石]]といっしょに[[溶鉱炉]]に入れ、下から熱風を送ります。",
+        "コークスが燃えてできた[[一酸化炭素]]が、鉄鉱石から酸素をうばいます。つまり、鉄鉱石が還元されて鉄が取り出されます。石灰石は不純物と結びつき、[[スラグ]]となって取りのぞかれます。",
+        "溶鉱炉から出た鉄を[[銑鉄]]といいます。炭素を約4％ふくみ、かたいけれどもろいのが特徴です。そこで[[転炉]]に入れて酸素をふきこみ、炭素を燃やして減らします。こうしてできるのが、ねばり強い[[鋼]]です。"],
+     sim:"sc02_iron",
+     point:"鉄鉱石 →（溶鉱炉で還元）→ [[銑鉄]]（炭素が多くもろい）→（転炉で炭素を減らす）→ [[鋼]]（ねばり強い）",
+     exam:"溶鉱炉で鉄鉱石を還元するのは「一酸化炭素」。転炉でふきこむのは「酸素」。"},
+    {h:"③ 銅の精錬 ～電解精錬～",
+     p:["銅の原料は[[黄銅鉱]]です。溶鉱炉や転炉で処理すると、純度約99％の[[粗銅]]ができます。電線に使うには、もっと純度を上げなければなりません。",
+        "そこで[[電解精錬]]を行います。硫酸銅水溶液の中で、粗銅の板を陽極、純銅のうすい板を陰極にして電流を流します。",
+        "すると、陽極の粗銅がとけて銅イオンになり、陰極に純度99.99％の[[純銅]]がつきます。陽極の下には、金や銀をふくむ[[陽極泥]]がたまります。"],
+     sim:"sc02_cu",
+     point:"電解精錬：陽極＝粗銅（へる）、陰極＝純銅（ふえる）。陽極泥には金・銀がふくまれる。",
+     exam:"「粗銅から純銅を得る方法は？」→ 電解精錬（電気分解）。"},
+    {h:"④ アルミニウムの精錬 ～電気の缶詰～",
+     p:["アルミニウムの原料は[[ボーキサイト]]です。不純物を取りのぞいて、白い粉の[[アルミナ]]にします。",
+        "アルミナは、炭素で還元することができません。そこで、高温でとかして電流を流す[[融解塩電解]]で、アルミニウムを取り出します。",
+        "このとき大量の電気を使うため、アルミニウムは[[電気の缶詰]]とよばれます。使い終わったアルミ缶をリサイクルすれば、新しくつくるときの約3％のエネルギーですみます。"],
+     sim:"sc02_al",
+     point:"アルミニウム：ボーキサイト → アルミナ →（[[融解塩電解]]）→ アルミニウム。大量の電気が必要＝リサイクルが大事！",
+     exam:"アルミニウムの原料は「ボーキサイト」。鉄鉱石・黄銅鉱と入れかえる問題に注意。"}
+  ],
+  quiz:[
+    {q:"酸化物から酸素を取りはずす化学変化を何というか。",c:["還元","酸化","中和","燃焼"],e:"還元＝酸素をうばわれる変化。"},
+    {q:"鉱石から金属を取り出すことを何というか。",c:["製錬","蒸留","ろ過","中和"],e:"製錬（精錬）という。"},
+    {q:"溶鉱炉の中で、鉄鉱石から酸素をうばう気体はどれか。",c:["一酸化炭素","二酸化炭素","酸素","窒素"],e:"コークスからできた一酸化炭素が鉄鉱石を還元する。"},
+    {q:"溶鉱炉から出たばかりの、炭素を多くふくみもろい鉄を何というか。",c:["銑鉄","鋼","粗銅","純銅"],e:"銑鉄は炭素を約4％ふくむ。"},
+    {q:"銑鉄に酸素をふきこみ、炭素を減らして鋼にする炉はどれか。",c:["転炉","溶鉱炉","電気炉","焼却炉"],e:"転炉で炭素を燃やして減らす。"},
+    {q:"溶鉱炉で、不純物を取りのぞくために入れるものはどれか。",c:["石灰石","食塩","硫酸","アルミナ"],e:"石灰石が不純物と結びついてスラグになる。"},
+    {q:"不純物の多い粗銅から、純度の高い純銅を得る方法はどれか。",c:["電解精錬","融解塩電解","ろ過","蒸留"],e:"硫酸銅水溶液中で電気分解する。"},
+    {q:"銅の電解精錬で、陽極の下にたまり、金や銀をふくむものを何というか。",c:["陽極泥","スラグ","アルミナ","コークス"],e:"銅よりイオン化傾向の小さい金・銀などがたまる。"},
+    {q:"アルミニウムの原料となる鉱石はどれか。",c:["ボーキサイト","鉄鉱石","黄銅鉱","石灰石"],e:"ボーキサイト→アルミナ→アルミニウム。"},
+    {q:"アルミニウムが「電気の缶詰」とよばれる理由はどれか。",c:["つくるときに大量の電気を使うから","電気を通さないから","電池の材料だから","缶詰にしか使われないから"],e:"融解塩電解で大量の電気を使う。"},
+    {q:"鉄の精錬の流れとして正しいものはどれか。",c:["鉄鉱石 → 溶鉱炉 → 銑鉄 → 転炉 → 鋼","鉄鉱石 → 転炉 → 鋼 → 溶鉱炉 → 銑鉄","鉄鉱石 → 電解精錬 → 純鉄","鉄鉱石 → 融解塩電解 → 鋼"],e:"溶鉱炉で銑鉄、転炉で鋼。",t:"n"},
+    {q:"銅の電解精錬についての説明として正しいものはどれか。",c:["陽極に粗銅、陰極に純銅を使い、陰極に純度の高い銅がつく","陽極に純銅、陰極に粗銅を使い、陽極に銅がつく","ボーキサイトをとかして電流を流す","溶鉱炉で一酸化炭素により還元する"],e:"陽極の粗銅がとけ、陰極に純銅がつく。",t:"n"},
+    {q:"金属と原料・取り出し方の組み合わせとして正しいものはどれか。",c:["アルミニウム ― ボーキサイト ― 融解塩電解","鉄 ― 黄銅鉱 ― 電解精錬","銅 ― ボーキサイト ― 溶鉱炉","アルミニウム ― 鉄鉱石 ― 転炉"],e:"鉄＝鉄鉱石・溶鉱炉、銅＝黄銅鉱・電解精錬、アルミ＝ボーキサイト・融解塩電解。",t:"n"},
+    {q:"アルミ缶をリサイクルすると、新しくつくるときに比べて、エネルギーはおよそどれくらいですむか。",c:["約3％","約30％","約60％","約90％"],e:"約3％ですむので、リサイクルの効果がとても大きい。",t:"n"}
+  ]
+});
+
+/* ---------- さわれる図解 ---------- */
+SIMS.sc02_reduce = {
+  title:"酸化銅＋炭素を加熱すると…",
+  html:`<svg viewBox="0 0 360 150" role="img" aria-label="酸化銅が炭素に還元されるモデル図">
+    <g class="cu1"><circle cx="70" cy="70" r="20" fill="#c46a3c"/><text x="70" y="76" font-size="14" text-anchor="middle" fill="#fff">Cu</text></g>
+    <g class="o1"><circle cx="98" cy="70" r="14" fill="#e5533c"/><text x="98" y="75" font-size="12" text-anchor="middle" fill="#fff">O</text></g>
+    <g class="c1"><circle cx="250" cy="70" r="18" fill="#444"/><text x="250" y="76" font-size="14" text-anchor="middle" fill="#fff">C</text></g>
+    <text class="lab1" x="84" y="122" font-size="13" text-anchor="middle">酸化銅（黒）</text><text class="lab2" x="250" y="122" font-size="13" text-anchor="middle">炭素</text>
+    <text class="fire" x="180" y="145" font-size="20" text-anchor="middle" opacity="0">🔥🔥🔥</text>
+  </svg>
+  <div class="simctl"><button data-st="go">🔥 加熱する</button><button data-st="back">もとにもどす</button></div>
+  <p class="simmsg">「加熱する」を押してみよう。</p>`,
+  init(el){
+    const o=SV.q(el,".o1");o.style.transition="transform 1.2s";const f=SV.q(el,".fire");
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(!b)return;
+      if(b.dataset.st==="go"){f.setAttribute("opacity","1");o.style.transform="translate(124px,0)";SV.q(el,".lab1").textContent="銅（赤）";SV.q(el,".lab2").textContent="二酸化炭素";SV.q(el,".cu1 circle").setAttribute("fill","#d9572b");
+        SV.msg(el,"炭素が酸化銅から<b>酸素をうばった！</b><br>酸化銅は<b>還元</b>されて銅に、炭素は<b>酸化</b>されて二酸化炭素に。")}
+      else{f.setAttribute("opacity","0");o.style.transform="";SV.q(el,".lab1").textContent="酸化銅（黒）";SV.q(el,".lab2").textContent="炭素";SV.q(el,".cu1 circle").setAttribute("fill","#c46a3c");SV.msg(el,"「加熱する」を押してみよう。")}});
+  }
+};
+SIMS.sc02_iron = {
+  title:"鉄ができるまでを順に見よう",
+  html:`<svg viewBox="0 0 360 200" role="img" aria-label="溶鉱炉と転炉の図">
+    <g class="s0"><path d="M60 20 L120 20 L135 150 L45 150 Z" fill="#8a8f98" stroke="#555"/><text x="90" y="15" font-size="11" text-anchor="middle">鉄鉱石・コークス・石灰石</text>
+      <path d="M50 120 L135 120 L135 150 L45 150 Z" fill="#e5533c" class="melt" opacity=".3"/><text x="90" y="175" font-size="13" text-anchor="middle" font-weight="700">溶鉱炉</text><text x="20" y="140" font-size="11">熱風→</text></g>
+    <g class="s1" opacity=".25"><text x="175" y="95" font-size="22" text-anchor="middle">→</text><rect x="150" y="105" width="50" height="22" rx="6" fill="#6b6f76"/><text x="175" y="121" font-size="12" text-anchor="middle" fill="#fff">銑鉄</text></g>
+    <g class="s2" opacity=".25"><ellipse cx="270" cy="105" rx="45" ry="55" fill="#8a8f98" stroke="#555"/><text x="270" y="40" font-size="11" text-anchor="middle">酸素をふきこむ↓</text><text x="270" y="175" font-size="13" text-anchor="middle" font-weight="700">転炉</text></g>
+    <g class="s3" opacity=".25"><rect x="240" y="95" width="60" height="22" rx="6" fill="#3d6fd6"/><text x="270" y="111" font-size="12" text-anchor="middle" fill="#fff">鋼</text></g>
+    <g><text x="10" y="196" font-size="11" fill="var(--sub)">炭素の量</text><rect x="70" y="186" width="200" height="10" rx="5" fill="var(--line)"/><rect class="cbar" x="70" y="186" width="0" height="10" rx="5" fill="#444"/></g>
+  </svg>
+  <div class="simctl"><button data-st="prev">◀ もどる</button><button data-st="next" class="on">次へ ▶</button></div>
+  <p class="simmsg">「次へ」を押して、鉄ができるまでを1つずつ見よう。</p>`,
+  init(el){
+    let i=0;const M=["「次へ」を押して、鉄ができるまでを1つずつ見よう。",
+      "<b>溶鉱炉</b>：コークスが燃えてできた<b>一酸化炭素</b>が、鉄鉱石の酸素をうばう（還元）。石灰石は不純物と結びついてスラグに。",
+      "出てきたのは<b>銑鉄</b>。炭素が約4％と多く、かたいけれど<b>もろい</b>。",
+      "<b>転炉</b>で<b>酸素</b>をふきこみ、炭素を燃やして減らす。",
+      "炭素が少ない<b>鋼</b>のできあがり！ ねばり強く、ビルの骨組みやレールに。"];
+    const C=[0,0,180,60,25];
+    const draw=()=>{SV.q(el,".melt").setAttribute("opacity",i>=1?".9":".3");SV.q(el,".s1").setAttribute("opacity",i>=2?"1":".25");SV.q(el,".s2").setAttribute("opacity",i>=3?"1":".25");SV.q(el,".s3").setAttribute("opacity",i>=4?"1":".25");
+      const cb=SV.q(el,".cbar");cb.style.transition="width .6s";cb.setAttribute("width",C[i]);SV.msg(el,M[i])};
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(!b)return;i=Math.max(0,Math.min(4,i+(b.dataset.st==="next"?1:-1)));draw()});draw();
+  }
+};
+SIMS.sc02_cu = {
+  title:"電解精錬：電流を流してみよう",
+  html:`<svg viewBox="0 0 360 200" role="img" aria-label="銅の電解精錬の図">
+    <rect x="40" y="60" width="280" height="120" rx="8" fill="#cfe3f7" stroke="#7a9bb5"/><text x="300" y="175" font-size="10" text-anchor="end" fill="#4a6a85">硫酸銅水溶液</text>
+    <rect class="an" x="80" y="40" width="34" height="120" fill="#a8643a"/><text x="97" y="32" font-size="12" text-anchor="middle">陽極（粗銅）</text>
+    <rect class="ca" x="246" y="40" width="10" height="120" fill="#e07a46"/><text x="251" y="32" font-size="12" text-anchor="middle">陰極（純銅）</text>
+    <g class="ions"></g><g class="mud"></g>
+  </svg>
+  <div class="simctl"><button data-st="on">⚡ 電流を流す</button><button data-st="reset">もとにもどす</button></div>
+  <p class="simmsg">左の粗銅と右の純銅に注目して、電流を流してみよう。</p>`,
+  init(el){
+    let w=34,cw=10,timer=null,t=0;const an=SV.q(el,".an"),ca=SV.q(el,".ca"),ions=SV.q(el,".ions"),mud=SV.q(el,".mud");
+    const reset=()=>{clearInterval(timer);timer=null;w=34;cw=10;t=0;an.setAttribute("width",w);ca.setAttribute("width",cw);ca.setAttribute("x",246);ions.innerHTML="";mud.innerHTML="";SV.msg(el,"左の粗銅と右の純銅に注目して、電流を流してみよう。")};
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(!b)return;if(b.dataset.st==="reset")return reset();if(timer)return;
+      SV.msg(el,"粗銅がとけて<b>銅イオン（Cu²⁺）</b>になり、陰極へ移動して<b>純銅</b>としてつく……");
+      timer=setInterval(()=>{if(!el.isConnected)return clearInterval(timer);t++;
+        if(t%3===0&&w>12){w-=1;an.setAttribute("width",w);cw+=1;ca.setAttribute("width",cw);ca.setAttribute("x",246-(cw-10)/2)}
+        if(t%4===0){const c=document.createElementNS(SV.ns,"g");const y=70+Math.random()*80;c.innerHTML=`<circle cx="0" cy="0" r="7" fill="#3d6fd6"/><text x="0" y="3" font-size="7" text-anchor="middle" fill="#fff">Cu²⁺</text>`;c.setAttribute("transform",`translate(${80+w+6},${y})`);c.style.transition="transform 1.6s linear";ions.appendChild(c);requestAnimationFrame(()=>requestAnimationFrame(()=>c.setAttribute("transform",`translate(238,${y})`)));setTimeout(()=>c.remove(),1700)}
+        if(t%10===0&&mud.children.length<8){mud.insertAdjacentHTML("beforeend",`<circle cx="${84+Math.random()*30}" cy="${170+Math.random()*6}" r="3" fill="#d9a520"/>`)}
+        if(w<=12){clearInterval(timer);timer=null;SV.msg(el,"陽極（粗銅）は<b>へり</b>、陰極（純銅）は<b>ふえた</b>！<br>下にたまった粒が<b>陽極泥</b>（金・銀などをふくむ）。")}},80)});
+  }
+};
+SIMS.sc02_al = {
+  title:"アルミ缶1個分のエネルギーを比べよう",
+  html:`<svg viewBox="0 0 360 150" role="img" aria-label="アルミニウムを新しくつくる場合とリサイクルの場合のエネルギー比較">
+    <text x="10" y="45" font-size="13">ボーキサイトから</text><rect x="120" y="30" width="0" height="24" rx="6" fill="#e5533c" class="b1"/><text class="t1" x="126" y="47" font-size="12" fill="#fff"></text>
+    <text x="10" y="105" font-size="13">リサイクルで</text><rect x="120" y="90" width="0" height="24" rx="6" fill="var(--green)" class="b2"/><text class="t2" x="130" y="107" font-size="12"></text>
+  </svg>
+  <div class="simctl"><button data-st="go">くらべる</button></div>
+  <p class="simmsg">新しくつくる場合と、リサイクルする場合をくらべてみよう。</p>`,
+  init(el){
+    el.addEventListener("click",ev=>{if(!ev.target.closest("[data-st]"))return;const b1=SV.q(el,".b1"),b2=SV.q(el,".b2");b1.style.transition=b2.style.transition="width 1.2s";
+      b1.setAttribute("width",220);b2.setAttribute("width",7);SV.q(el,".t1").textContent="100（大量の電気）";SV.q(el,".t2").textContent="約3";
+      SV.msg(el,"リサイクルなら<b>約3％</b>のエネルギーですむ！<br>だからアルミニウムは「<b>電気の缶詰</b>」とよばれ、リサイクルが大切。")});
+  }
+};
+
+/* ================= SC03 さび・腐食・合金 ================= */
+Object.assign(TERMS,{
+  "さび": {r:"さび", c:"語句", d:"金属の表面が、空気中の酸素や水と反応してできる酸化物などの皮膜。鉄の赤さびのように中まで進むものと、銅の緑青やアルミニウムの酸化被膜のように中を守るものがある。", rel:["腐食","赤さび"]},
+  "腐食": {r:"ふしょく", c:"語句", d:"金属が、まわりの水・酸素・酸などと反応して、表面からいたんでいくこと。"},
+  "赤さび": {r:"あかさび", c:"物質", d:"鉄が水と酸素にふれてできる、赤茶色のさび（おもに酸化鉄）。すき間が多く、中までさびが進んでしまう。", tip:"鉄がさびるには「水」と「酸素」の両方が必要。食塩水があると、さらに早くさびる。"},
+  "使い捨てカイロ": {r:"つかいすてかいろ", c:"語句", d:"鉄粉が空気中の酸素と結びつく（酸化する）ときに出る熱を利用した製品。食塩水や活性炭が、反応を早めるはたらきをする。", tip:"カイロ＝鉄の酸化（さびる反応）で発熱。「燃焼」ではない点に注意。"},
+  "緑青": {r:"ろくしょう", c:"物質", d:"銅が長い間、空気中の水分や二酸化炭素と反応してできる青緑色のさび。内部を守るはたらきがある。神社やお寺の銅の屋根、自由の女神像が青緑色なのはこのため。"},
+  "酸化被膜": {r:"さんかひまく", c:"物質", d:"金属の表面にできる、うすい酸化物の膜。アルミニウムの表面には、すぐに酸化アルミニウムの膜ができて、中を守る。", rel:["アルマイト"]},
+  "アルマイト": {r:"あるまいと", c:"物質", d:"アルミニウムの表面に、電気分解を使って人工的に厚い酸化被膜をつけたもの。さびにくく、なべ・やかん・弁当箱などに使われる。日本で発明された。"},
+  "メッキ": {r:"めっき", c:"しくみ", d:"金属の表面を、別の金属のうすい膜でおおうこと。さびを防いだり、見た目を美しくしたりする。", rel:["ブリキ","トタン"]},
+  "ブリキ": {r:"ぶりき", c:"物質", d:"鉄の表面をスズでメッキしたもの。缶詰の缶やおもちゃに使われる。傷がつくと、中の鉄がかえって早くさびる。", tip:"ブリキ＝スズ（缶詰）、トタン＝亜鉛（屋根・バケツ）。", rel:["トタン","スズ"]},
+  "トタン": {r:"とたん", c:"物質", d:"鉄の表面を亜鉛でメッキしたもの。屋根・外壁・バケツなどに使われる。傷がついても、亜鉛が先にとけて鉄を守る。", rel:["ブリキ","亜鉛"]},
+  "スズ": {r:"すず", c:"物質", d:"やわらかく、さびにくい銀白色の金属。ブリキのメッキ、青銅やはんだの材料になる。"},
+  "亜鉛": {r:"あえん", c:"物質", d:"青みがかった銀白色の金属。鉄よりイオン化傾向が大きい。トタンのメッキ、黄銅の材料になる。"},
+  "合金": {r:"ごうきん", c:"語句", d:"2種類以上の金属（または金属と炭素など）をとかしてまぜ合わせたもの。もとの金属にはない、すぐれた性質をもたせられる。", rel:["ステンレス鋼","ジュラルミン","黄銅","青銅","白銅"]},
+  "ステンレス鋼": {r:"すてんれすこう", c:"物質", d:"鉄にクロムやニッケルを加えた合金。とてもさびにくい。流し台・なべ・スプーンなどに使われる。"},
+  "ジュラルミン": {r:"じゅらるみん", c:"物質", d:"アルミニウムに銅・マグネシウムなどを加えた合金。軽くて強いので、飛行機の機体やアタッシュケースに使われる。"},
+  "黄銅": {r:"おうどう", c:"物質", d:"銅と亜鉛の合金。真ちゅうともいう。黄色っぽく、加工しやすい。5円玉・金管楽器に使われる。"},
+  "青銅": {r:"せいどう", c:"物質", d:"銅とスズの合金。ブロンズともいう。銅像・10円玉（銅にスズと亜鉛を少し加えたもの）に使われる。"},
+  "白銅": {r:"はくどう", c:"物質", d:"銅とニッケルの合金。銀白色で、さびにくい。50円玉・100円玉に使われる。"},
+  "はんだ": {r:"はんだ", c:"物質", d:"低い温度でとける合金。金属どうしをくっつけるのに使う。以前はスズと鉛、今は鉛を使わないスズ・銀・銅などのものが多い。"},
+  "形状記憶合金": {r:"けいじょうきおくごうきん", c:"物質", d:"変形させても、温めるともとの形にもどる合金。ニッケルとチタンの合金が代表。めがねのフレームや医療器具に使われる。"},
+  "水素吸蔵合金": {r:"すいそきゅうぞうごうきん", c:"物質", d:"水素をたくさん取りこんだり、出したりできる合金。電池や水素の貯蔵に利用される。"}
+});
+
+UNITS.push({
+  id:"SC03", no:3, short:"さび・合金", title:"さび・腐食・合金", field:"物質の科学（金属）", lv:2,
+  catch:"自転車のチェーンが赤茶色になる、お寺の屋根が青緑色になる、カイロが温かくなる……。どれも金属が変化している証拠です。さびのしくみと、さびを防ぐ工夫、合金のすごさを見ていきましょう。",
+  flowSteps:["さびと腐食","さびを防ぐ：メッキ","合金","新しい合金"],
+  flow:[
+    {h:"① さびと腐食 ～金属が変化するとき～",
+     talk:[["S","さびって、ぜんぶ悪いものなの？"],["T","じつは、金属を守ってくれるさびもあるのよ。金属ごとに見てみよう！"]],
+     p:["金属の表面が、空気中の酸素や水と反応してできる膜を[[さび]]といいます。金属がまわりの物質と反応して、表面からいたんでいくことを[[腐食]]といいます。",
+        "鉄は、水と酸素の両方にふれると、赤茶色の[[赤さび]]ができます。赤さびはすき間が多いので、中までさびが進んでしまいます。この鉄が酸素と結びつくときの熱を利用したのが[[使い捨てカイロ]]です。",
+        "銅は、長い年月をかけて青緑色の[[緑青]]ができます。アルミニウムは、表面にすぐ[[酸化被膜]]ができます。この2つのさびは、中の金属を守るはたらきをします。アルミニウムの酸化被膜を人工的に厚くしたものが[[アルマイト]]です。"],
+     sim:"sc03_rust",
+     point:"鉄がさびる条件＝「水」と「酸素」の両方。緑青（銅）や酸化被膜（アルミ）は中を守るさび！",
+     exam:"カイロは鉄の「酸化」で発熱する。銅の青緑色のさび＝緑青。アルミの人工の酸化被膜＝アルマイト。"},
+    {h:"② さびを防ぐ ～メッキ～",
+     p:["金属の表面を、別の金属のうすい膜でおおうことを[[メッキ]]といいます。ペンキをぬる、油をぬるのと同じく、鉄が水や酸素にふれないようにして、さびを防ぎます。",
+        "鉄を[[スズ]]でメッキしたものが[[ブリキ]]、[[亜鉛]]でメッキしたものが[[トタン]]です。ブリキは缶詰の缶に、トタンは屋根やバケツに使われます。",
+        "傷がついたときにちがいが出ます。トタンは、鉄よりイオン化傾向が大きい亜鉛が先にとけて、鉄を守ります。ブリキは、傷から中の鉄がかえって早くさびてしまいます。"],
+     sim:"sc03_plate",
+     point:"ブリキ＝鉄＋スズ（缶詰）／トタン＝鉄＋亜鉛（屋根・バケツ）。傷に強いのはトタン！",
+     exam:"「ブリキ＝スズ、トタン＝亜鉛」の組み合わせは定番。入れかえ問題に注意。"},
+    {h:"③ 合金 ～まぜて新しい性質を生む～",
+     p:["2種類以上の金属をとかしてまぜたものを[[合金]]といいます。もとの金属にはない、すぐれた性質をもたせることができます。",
+        "鉄にクロムやニッケルを加えた[[ステンレス鋼]]は、とてもさびにくく、流し台やなべに使われます。アルミニウムに銅やマグネシウムを加えた[[ジュラルミン]]は、軽くて強いので飛行機の機体に使われます。",
+        "おさいふの中の硬貨も合金です。5円玉は銅と亜鉛の[[黄銅]]、10円玉は銅とスズの[[青銅]]、50円玉と100円玉は銅とニッケルの[[白銅]]です。"],
+     sim:"sc03_coin",
+     point:"ステンレス鋼＝さびにくい（鉄＋クロム＋ニッケル）／ジュラルミン＝軽くて強い（アルミ＋銅＋マグネシウム）",
+     exam:"硬貨と合金：5円＝黄銅（銅＋亜鉛）、10円＝青銅（銅＋スズ）、50円・100円＝白銅（銅＋ニッケル）。1円玉は合金ではなくアルミニウム。"},
+    {h:"④ 新しいはたらきをもつ合金",
+     p:["合金には、ふしぎなはたらきをもつものもあります。曲げても温めるともとの形にもどる[[形状記憶合金]]は、ニッケルとチタンの合金が代表で、めがねのフレームや医療器具に使われます。",
+        "水素をたくさん取りこんだり出したりできる[[水素吸蔵合金]]は、電池や水素の貯蔵に使われます。",
+        "金属どうしをくっつける[[はんだ]]も、低い温度でとける合金です。以前はスズと鉛でしたが、今は体や環境に害のある鉛を使わないものが多くなっています。"],
+     point:"形状記憶合金＝温めると形がもどる（ニッケル＋チタン）。水素吸蔵合金＝水素をためる。",
+     exam:"「温めるともとの形にもどる合金は？」→ 形状記憶合金。"}
+  ],
+  quiz:[
+    {q:"鉄がさびるために必要なものの組み合わせはどれか。",c:["水と酸素","水と窒素","酸素と二酸化炭素","窒素と二酸化炭素"],e:"水と酸素の両方がそろうとさびる。"},
+    {q:"銅が長い年月の間にできる、青緑色のさびを何というか。",c:["緑青","赤さび","アルマイト","スラグ"],e:"緑青は中の銅を守る。神社やお寺の屋根。"},
+    {q:"アルミニウムの表面に、人工的に厚い酸化被膜をつけたものを何というか。",c:["アルマイト","ジュラルミン","ステンレス鋼","トタン"],e:"なべ・やかんなどに使われる。"},
+    {q:"使い捨てカイロが温かくなるのは、何の反応を利用しているからか。",c:["鉄の酸化","鉄の還元","アルミニウムの融解","水の蒸発"],e:"鉄粉が酸素と結びつくときの熱を利用。"},
+    {q:"鉄の表面をスズでメッキしたものを何というか。",c:["ブリキ","トタン","アルマイト","黄銅"],e:"ブリキ＝スズ。缶詰の缶。"},
+    {q:"鉄の表面を亜鉛でメッキしたものを何というか。",c:["トタン","ブリキ","白銅","はんだ"],e:"トタン＝亜鉛。屋根やバケツ。"},
+    {q:"鉄にクロムやニッケルを加えた、さびにくい合金はどれか。",c:["ステンレス鋼","ジュラルミン","黄銅","青銅"],e:"流し台やなべに使われる。"},
+    {q:"アルミニウムを主成分とし、軽くて強いので飛行機に使われる合金はどれか。",c:["ジュラルミン","ステンレス鋼","白銅","青銅"],e:"アルミニウム＋銅＋マグネシウムなど。"},
+    {q:"5円玉に使われている黄銅（真ちゅう）の成分はどれか。",c:["銅と亜鉛","銅とスズ","銅とニッケル","鉄とクロム"],e:"黄銅＝銅＋亜鉛。"},
+    {q:"50円玉・100円玉に使われている合金はどれか。",c:["白銅","黄銅","青銅","ジュラルミン"],e:"白銅＝銅＋ニッケル。"},
+    {q:"温めると、もとの形にもどる性質をもつ合金はどれか。",c:["形状記憶合金","水素吸蔵合金","はんだ","黄銅"],e:"ニッケルとチタンの合金が代表。"},
+    {q:"トタンに傷がついても中の鉄がさびにくい理由として、もっとも適当なものはどれか。",c:["鉄よりイオン化傾向の大きい亜鉛が先にとけて、鉄を守るから","鉄よりイオン化傾向の小さいスズが鉄を守るから","亜鉛が電気を通さないから","亜鉛が水をはじく油だから"],e:"亜鉛が鉄の身代わりになってとける。ブリキはスズのほうがイオン化傾向が小さいので、傷から鉄がさびる。",t:"n"},
+    {q:"さびについての説明として、正しいものはどれか。",c:["銅の緑青やアルミニウムの酸化被膜は、中の金属を守るはたらきがある","鉄の赤さびは、中の鉄を守るはたらきがある","鉄は、酸素がなくても水だけでさびる","アルミニウムは、さびないので酸化被膜はできない"],e:"赤さびはすき間が多く中まで進む。鉄は水と酸素の両方でさびる。",t:"n"},
+    {q:"硬貨と合金の組み合わせとして正しいものはどれか。",c:["10円玉 ― 青銅","5円玉 ― 白銅","100円玉 ― 黄銅","1円玉 ― ジュラルミン"],e:"5円＝黄銅、10円＝青銅、50円・100円＝白銅、1円＝アルミニウム。",t:"n"}
+  ]
+});
+
+/* ---------- さわれる図解 ---------- */
+SIMS.sc03_rust = {
+  title:"鉄くぎがさびる条件を調べよう",
+  html:`<svg viewBox="0 0 360 170" role="img" aria-label="試験管の中の鉄くぎ">
+    <g class="tube"><rect x="140" y="15" width="80" height="140" rx="30" fill="var(--paper)" stroke="var(--sub)" stroke-width="2"/>
+    <rect class="water" x="142" y="90" width="76" height="63" rx="28" fill="#9cc7ef" opacity="0"/>
+    <rect class="nail" x="174" y="35" width="12" height="105" rx="3" fill="#8a8f98"/><rect x="166" y="30" width="28" height="8" rx="3" fill="#8a8f98" class="nailhead"/></g>
+    <text class="air" x="250" y="60" font-size="13" fill="var(--sub)">空気（酸素）あり</text><text class="noair" x="250" y="60" font-size="13" fill="var(--sub)" opacity="0">酸素なし</text>
+  </svg>
+  <div class="simctl"><button data-c="w">💧 水</button><button data-c="o" class="on">🌬️ 酸素</button><button data-c="s">🧂 食塩</button></div>
+  <p class="simmsg">ボタンで条件を変えて、くぎがさびるか見てみよう。</p>`,
+  init(el){
+    const c={w:false,o:true,s:false};
+    const draw=()=>{SV.qa(el,"[data-c]").forEach(b=>b.classList.toggle("on",c[b.dataset.c]));SV.q(el,".water").setAttribute("opacity",c.w?".8":"0");
+      SV.q(el,".air").setAttribute("opacity",c.o?"1":"0");SV.q(el,".noair").setAttribute("opacity",c.o?"0":"1");
+      const rust=c.w&&c.o, col=rust?(c.s?"#8a3a12":"#b5652e"):"#8a8f98";["nail","nailhead"].forEach(k=>SV.q(el,"."+k).setAttribute("fill",col));
+      SV.msg(el,rust?(c.s?"<b>どんどんさびる！</b> 食塩水があると、さびがさらに早く進む。":"<b>赤さびができた！</b> 水と酸素の両方にふれると鉄はさびる。"):!c.w&&!c.o?"水も酸素もない → さびない。":!c.w?"酸素だけ（水がない） → さびない。":"水だけ（酸素がない） → さびない。")};
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-c]");if(!b)return;c[b.dataset.c]=!c[b.dataset.c];draw()});draw();
+  }
+};
+SIMS.sc03_plate = {
+  title:"メッキに傷がついたら？",
+  html:`<svg viewBox="0 0 360 160" role="img" aria-label="ブリキとトタンの断面図">
+    <text x="90" y="20" font-size="14" text-anchor="middle" font-weight="700">ブリキ（スズ）</text><text x="270" y="20" font-size="14" text-anchor="middle" font-weight="700">トタン（亜鉛）</text>
+    <rect x="20" y="70" width="140" height="50" fill="#8a8f98" class="fe1"/><rect x="20" y="58" width="140" height="12" fill="#d8dde3"/>
+    <rect x="200" y="70" width="140" height="50" fill="#8a8f98"/><rect x="200" y="58" width="140" height="12" fill="#a9c2d6" class="zn"/>
+    <g class="sc" opacity="0"><rect x="80" y="56" width="20" height="16" fill="var(--paper)"/><rect x="260" y="56" width="20" height="16" fill="var(--paper)"/></g>
+    <g class="r1" opacity="0"><ellipse cx="90" cy="82" rx="26" ry="16" fill="#b5652e"/></g>
+    <g class="z1" opacity="0"><circle cx="248" cy="52" r="4" fill="#a9c2d6"/><circle cx="292" cy="48" r="4" fill="#a9c2d6"/><text x="270" y="40" font-size="11" text-anchor="middle">Zn²⁺ がとける</text></g>
+    <text x="90" y="140" font-size="11" text-anchor="middle" fill="var(--sub)">缶詰の缶</text><text x="270" y="140" font-size="11" text-anchor="middle" fill="var(--sub)">屋根・バケツ</text>
+  </svg>
+  <div class="simctl"><button data-st="go">🔪 傷をつけて雨にあてる</button><button data-st="back">もとにもどす</button></div>
+  <p class="simmsg">どちらも鉄（灰色）の表面を、別の金属でおおっています。</p>`,
+  init(el){
+    el.addEventListener("click",ev=>{const b=ev.target.closest("[data-st]");if(!b)return;const go=b.dataset.st==="go";
+      ["sc","r1","z1"].forEach(k=>SV.q(el,"."+k).setAttribute("opacity",go?"1":"0"));
+      SV.msg(el,go?"ブリキは傷から<b>鉄がさびる</b>。トタンは<b>亜鉛が先にとけて</b>鉄を守る！<br>（亜鉛は鉄よりイオン化傾向が大きいから）":"どちらも鉄（灰色）の表面を、別の金属でおおっています。")});
+  }
+};
+SIMS.sc03_coin = {
+  title:"硬貨をタップして成分を見よう",
+  html:`<svg viewBox="0 0 360 110" role="img" aria-label="日本の硬貨"><g class="coins"></g></svg>
+  <p class="simmsg">硬貨をタップしてみよう。</p>`,
+  init(el){
+    const C=[["1","#d7dbe0","アルミニウム 100％","合金ではない。軽金属のアルミニウムだけでできている。"],["5","#d9b44a","黄銅（銅60〜70％＋亜鉛）","黄色っぽい＝<b>黄銅</b>（真ちゅう）。"],["10","#b8733d","青銅（銅95％＋亜鉛・スズ）","茶色＝<b>青銅</b>（ブロンズ）。"],["50","#cfd4da","白銅（銅75％＋ニッケル25％）","銀色＝<b>白銅</b>。"],["100","#cfd4da","白銅（銅75％＋ニッケル25％）","銀色＝<b>白銅</b>。"],["500","#d6c27a","ニッケル黄銅・白銅・銅の3層","今の500円玉は、色のちがう合金を組み合わせた2色の硬貨。"]];
+    const g=SV.q(el,".coins");C.forEach((c,i)=>{const x=34+i*58,r=[17,19,21,19,20,24][i];g.insertAdjacentHTML("beforeend",`<g data-coin="${i}" style="cursor:pointer"><circle cx="${x}" cy="50" r="${r}" fill="${c[1]}" stroke="rgba(0,0,0,.25)"/>${i===1||i===3?`<circle cx="${x}" cy="50" r="5" fill="var(--bg)"/>`:""}<text x="${x}" y="${i===1||i===3?42:56}" font-size="${i===1||i===3?9:13}" text-anchor="middle">${c[0]}</text><text x="${x}" y="95" font-size="11" text-anchor="middle" fill="var(--sub)">${c[0]}円</text></g>`)});
+    el.addEventListener("click",ev=>{const t=ev.target.closest("[data-coin]");if(!t)return;const c=C[+t.dataset.coin];SV.msg(el,`<b>${c[0]}円玉：${c[2]}</b><br>${c[3]}`)});
+  }
+};
+
+UNITS.sort((a,b)=>a.no-b.no);
+
+</script>
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
+const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
+function fmt(s){
+  s=s.replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>");
+  s=s.replace(/\[\[(.+?)\]\]/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="rs" data-k="${esc(k||strip(t))}" tabindex="0">${ruby(t)}</span>`});
+  s=s.replace(/\(\((.+?)\)\)/g,(m,x)=>{const [t,k]=x.split("=");return `<span class="gl" data-k="${esc(k||strip(t))}" tabindex="0">${ruby(t)}</span>`});
+  return ruby(s);
+}
+const store={get(k,d){try{const v=localStorage.getItem("kagaku:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("kagaku:"+k,JSON.stringify(v));return true}catch(e){return false}}};
+function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
+
+const MODES=[["flow","解説"],["quiz","4択テスト"],["terms","用語"],["prog","進捗"]];
+let st={u:0,m:"flow",sheet:false,era:null};
+const h=(location.hash||"").slice(1).match(/^(?:sc|SC)(\d+)(?:-(\w+))?$|^(prog)$/);
+if(h){if(h[3])st.m="prog";else{const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}}
+
+function renderTabs(){
+  const btn=(u,i)=>{const p=uProg(u);return `<button role="tab" aria-selected="${i==st.u&&st.m!=="prog"}" data-u="${i}" title="SC-${u.id.slice(2)} ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}${p.pct>=100?"<em>✓</em>":p.pct>0?`<em>${p.pct}%</em>`:""}</button>`};
+  const gs=GROUPS.filter(([n,f])=>UNITS.some(f)), cur=gs.findIndex(([n,f])=>f(UNITS[st.u])), sel=st.era!=null&&st.era<gs.length?st.era:cur;
+  $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="分野">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
+    `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
+  $("#modes").innerHTML=MODES.map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
+}
+function head(u){return `<h2><small style="font-size:.6em;color:var(--green)">SC-${esc(u.id.slice(2))}</small>　${esc(u.title)}</h2><p class="meta">${esc(u.field)}　${"★".repeat(u.lv||1)}${"☆".repeat(3-(u.lv||1))}</p>`}
+
+/* ----- 流れで覚える ----- */
+function band(u){return u.flowSteps&&u.flowSteps.length?`<section class="illus"><div class="steps">${u.flowSteps.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div></section>`:""}
+function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];return S?`<div class="sim" data-sim="${esc(s.sim)}"><h5>${esc(S.title)}</h5>${S.html}</div>`:""}
+function flow(u){
+  const rd=store.get("read:"+u.id,[]);
+  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
+  `<p class="howto">🔊を押すと、めたんが読み上げます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
+  `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">単元のミニテスト（5問）</button></div>`+nextBtn("quiz","4択テストで仕上げる")+uStatLine(u);
+}
+function talk(a){return a?`<div class="talk">${a.map(([w,t])=>`<div class="say ${w==="T"?"t":"s"}"><span class="who2">${w==="T"?"めたん":"ソラ"}</span><p>${fmt(t)}</p></div>`).join("")}</div>`:""}
+/* ----- ミニテスト（単元の問題から5問をいっぺんに） ----- */
+let mt=null;
+/* 段（カード）の重要語句から、説明文→語句を選ぶ4択をつくる */
+const keysIn=o=>{const strs=[];(function w(x){if(typeof x==="string")strs.push(x);else if(x&&typeof x==="object")Object.values(x).forEach(w)})(o);
+  return [...new Set((strs.join("\n").match(/\[\[(.+?)\]\]/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k])};
+function termQ(k,u,secKeys){
+  const t=TERMS[k], re=new RegExp([k,t.r].filter(Boolean).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")).join("|"),"g");
+  const def=t.d.replace(re,"〇〇");
+  const ok=x=>x!==k&&!x.includes(k)&&!k.includes(x);
+  let pool=shuffle((secKeys||[]).filter(x=>ok(x)&&TERMS[x].c===t.c));
+  const add=list=>{pool=pool.concat(shuffle(list.filter(x=>ok(x)&&!pool.includes(x))))};
+  if(pool.length<3)add(keysIn(u).filter(x=>TERMS[x].c===t.c));
+  if(pool.length<3)add((secKeys||[]));
+  if(pool.length<3)pool=pool.concat(shuffle(Object.keys(TERMS).filter(x=>ok(x)&&TERMS[x].c===t.c&&!pool.includes(x))));
+  if(pool.length<3)pool=pool.concat(shuffle(Object.keys(TERMS).filter(x=>ok(x)&&!pool.includes(x))));
+  const lead={物質:"この説明にあてはまる物質は？",装置:"この説明にあてはまるものは？",人物:"この説明にあてはまる人物は？"}[t.c]||"この説明にあてはまる語句は？";
+  return {q:lead+"\n「"+def+"」",c:[k].concat(pool.slice(0,3)),e:k+"（"+t.r+"）"+(t.tip?"　"+t.tip:"")};
+}
+function secText(s){return strip([].concat(s.p,s.point||"",s.exam||"").join(" ").replace(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g,(m,a,b)=>(a||b).split("=")[0]))}
+function secQs(u,s){
+  const ks=keysIn(s), qs=shuffle(ks).slice(0,5).map(k=>termQ(k,u,ks));
+  if(qs.length<5){const tx=secText(s);qs.push(...shuffle(u.quiz.filter(q=>!q.fixed&&tx.includes(ansOf(q))&&!ks.includes(ansOf(q)))).slice(0,5-qs.length))}
+  return shuffle(qs);
+}
+function miniOpen(u,sec){
+  let qs,title;
+  if(sec!=null){const s=u.flow[sec];title=s.h;qs=secQs(u,s)}
+  else{title="単元"+u.no+"　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
+  mt={u:u.id,sec,title,items:qs.map(q=>({q,ch:q.fixed?q.c.slice():shuffle(q.c),ans:null}))};
+  miniRender(u);$("#pop").classList.add("on");$("#popBox").scrollTop=0;
+}
+function miniRender(u){
+  const done=mt.items.filter(x=>x.ans!=null),ok=done.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
+  $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしよう。</p>`+
+   mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
+    return `<div class="mtq"><p class="q">${k+1}. ${q.t==="n"?`<span class="qtype">高認形式</span> `:""}${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>
+    ${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
+   (done.length===n?(saveMini(u,mt.sec,ok,n),"")+`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみよう。"}</p></div>`:"")+
+   `<div class="row" style="justify-content:flex-end;margin-top:10px">${done.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
+}
+
+/* ----- 重要ポイントの整理（カードの語句の表） ----- */
+const short=d=>{const i=d.indexOf("。");return i>0?d.slice(0,i+1):d};
+function kpRows(s){return keysIn(s).map(k=>[k,TERMS[k]])}
+function kpTable(s){const r=kpRows(s);if(!r.length)return "";
+  return `<details class="kp"><summary>📋 重要ポイントの整理（${r.length}語）</summary><div class="scroll"><table><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${r.map(([k,t])=>`<tr><td>${esc(k)}<br><small>${esc(t.r)}</small></td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>${s.point?`<div class="point">${fmt(s.point)}</div>`:""}</details>`}
+
+/* ----- 音声解説：文を読み上げ、出てきた語句をポップで表に追加 ----- */
+let vo=null;
+const SYN=window.speechSynthesis;
+function sayText(x){ /* 読み上げ用：[[語句]]は語句の読み、{漢字:よみ}はよみに */
+  return x.replace(/\[\[(.+?)\]\]/g,(m,a)=>{const [t,k]=a.split("=");const key=k||strip(t);return TERMS[key]&&!k&&strip(t)===key?TERMS[key].r:t})
+   .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0]).replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"").replace(/→/g,"、").replace(/[＝=]/g,"は、").replace(/[「」『』（）()]/g," ").replace(/g\/cm³/g,"グラム毎立方センチメートル").replace(/〜/g,"から")}
+function sentences(s){const out=[];
+  const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
+  s.p.forEach(p=>push(p,""));if(s.point)push(s.point,"ここが大事");if(s.exam)push(s.exam,"テストに出る");return out}
+function voOpen(u,si){
+  const s=u.flow[si];vo={u,si,s,list:sentences(s),i:0,playing:false,shown:[],rate:store.get("rate",1),timers:[]};
+  $("#vo").classList.add("on");document.body.style.overflow="hidden";voRender();voPlay();
+}
+function voClose(){voStop();vo=null;$("#vo").classList.remove("on");document.body.style.overflow=""}
+function voStop(){if(!vo)return;vo.playing=false;vo.timers.forEach(clearTimeout);vo.timers=[];if(vo.au){vo.au.onended=null;vo.au.pause();vo.au=null}if(SYN)SYN.cancel()}
+function voRender(){
+  const {s,list,i}=vo, end=i>=list.length, cur=list[Math.min(i,list.length-1)];
+  const rows=vo.shown.map(k=>[k,TERMS[k]]);
+  $("#voin").innerHTML=`<div class="vohead"><h4>🔊 ${esc(s.h)}</h4><button class="btn ghost" data-vo="close">とじる</button></div>
+   <div class="vobar"><i style="width:${Math.min(i,list.length)/list.length*100}%"></i></div>
+   ${end?"":`<div class="vosub">${cur.label?`<span class="chip">${esc(cur.label)}</span><br>`:""}${fmt(cur.t)}</div>`}
+   <div class="voctl">${end?`<button class="btn fill" data-vo="again">▶ もう一度聞く</button>`:`<button class="btn" data-vo="prev" aria-label="前の文">⏮</button><button class="btn fill" data-vo="toggle">${vo.playing?"⏸ 一時停止":"▶ 再生"}</button><button class="btn" data-vo="next" aria-label="次の文">⏭</button>`}
+    <button class="btn ghost" data-vo="rate">速さ ${vo.rate===1?"ふつう":vo.rate<1?"ゆっくり":"はやい"}</button></div>
+   ${!SYN&&typeof AUDIO==="undefined"?`<p class="howto">このブラウザでは音声が出ません。文字だけ自動で進みます。</p>`:""}
+   ${end?voSummary():`<div class="vopops" id="vopops">${vo.shown.slice(-4).map(k=>popCard(k,false)).join("")}</div>
+   ${rows.length?`<h5 style="margin:6px 0">【表】重要語句</h5><div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody id="votb">${rows.map(([k,t])=>`<tr style="animation:none"><td>${esc(k)}</td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:`<div class="scroll"><table class="votbl hide"><tbody id="votb"></tbody></table></div>`}`}`;
+}
+function popCard(k,anim){const t=TERMS[k];return `<div class="vopop" ${anim?"":'style="animation:none"'}><b>${esc(k)}</b><small>${esc(t.r)}${t.y?"　"+esc(t.y):""}</small><p>${esc(short(t.d))}</p></div>`}
+function voSummary(){const rows=kpRows(vo.s);
+  return `<div class="vosum card"><h3>📋 重要ポイントの整理</h3>${rows.length?`<div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${rows.map(([k,t],n)=>`<tr style="animation-delay:${n*.12}s"><td>${esc(k)}<br><small>${esc(t.r)}</small></td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:""}
+   ${vo.s.point?`<div class="point">${fmt(vo.s.point)}</div>`:""}${vo.s.exam?`<div class="exam">${fmt(vo.s.exam)}</div>`:""}
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn secmini" data-vo="mini">このカードのミニテスト</button><button class="btn ghost" data-vo="close">とじる</button></div></div><p class="credit">音声：VOICEVOX:四国めたん</p>`}
+function voShowTerm(k){
+  if(!vo||vo.shown.includes(k))return;vo.shown.push(k);
+  const box=$("#vopops");if(box){box.insertAdjacentHTML("beforeend",popCard(k,true));while(box.children.length>4)box.firstElementChild.remove()}
+  const tb=$("#votb");if(tb){tb.closest("table").classList.remove("hide");if(!tb.closest("table").querySelector("thead"))tb.insertAdjacentHTML("beforebegin",`<thead><tr><th>重要語句</th><th>ポイント</th></tr></thead>`);tb.insertAdjacentHTML("beforeend",`<tr><td>${esc(k)}</td><td>${esc(short(TERMS[k].d))}</td></tr>`)}
+}
+function voSpeak(){
+  if(!vo||!vo.playing)return;
+  if(vo.i>=vo.list.length){vo.playing=false;markRead(vo.u,vo.si,true);voRender();return}
+  voRender();
+  const cur=vo.list[vo.i], keys=keysIn({t:cur.t}).filter(k=>!vo.shown.includes(k));
+  const txt=(cur.label?cur.label+"。":"")+sayText(cur.t);
+  const dur=Math.max(1500,txt.length*150/vo.rate);
+  keys.forEach((k,n)=>vo.timers.push(setTimeout(()=>voShowTerm(k),400+n*Math.min(1400,dur/(keys.length+1)))));
+  const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},350))};
+  const af=`${vo.u.id}_${vo.si}_${vo.i}.mp3`;
+  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio("audio/"+af);au.playbackRate=vo.rate;au.onended=next;au.onerror=()=>vo.timers.push(setTimeout(next,dur));vo.au=au;au.play().catch(()=>vo.timers.push(setTimeout(next,dur)));return}
+  if(SYN){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=vo.rate;const v=SYN.getVoices().find(v=>/^ja/i.test(v.lang));if(v)ut.voice=v;
+    ut.onend=next;ut.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")next()};vo.ut=ut;SYN.speak(ut)}
+  else vo.timers.push(setTimeout(next,dur));
+}
+function voPlay(){if(!vo)return;if(vo.i>=vo.list.length){vo.i=0;vo.shown=[]}voStop();vo.playing=true;voSpeak()}
+function voGo(d){if(!vo)return;const was=vo.playing;voStop();vo.i=Math.max(0,Math.min(vo.list.length-1,vo.i+d));
+  keysIn({t:vo.list.slice(0,vo.i).map(x=>x.t).join("")}).forEach(k=>{if(!vo.shown.includes(k))vo.shown.push(k)});
+  if(was){vo.playing=true;voSpeak()}else voRender()}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-vo]");if(!b||!vo)return;e.stopPropagation();
+  const a=b.dataset.vo;
+  if(a==="close")voClose();
+  else if(a==="toggle"){if(vo.playing){voStop();voRender()}else voPlay()}
+  else if(a==="prev")voGo(-1);else if(a==="next")voGo(1);
+  else if(a==="again"){vo.i=0;vo.shown=[];voPlay()}
+  else if(a==="rate"){vo.rate=vo.rate===1?1.25:vo.rate>1?0.8:1;store.set("rate",vo.rate);const was=vo.playing;voStop();if(was){vo.playing=true;voSpeak()}else voRender()}
+  else if(a==="mini"){const u=vo.u,si=vo.si;voClose();miniOpen(u,si)}
+},true);
+if(SYN&&SYN.onvoiceschanged!==undefined)SYN.onvoiceschanged=()=>{};
+
+function burst(x,y){for(let i=0;i<14;i++){const e=document.createElement("span");e.className="burst";e.textContent=["🌸","✨","🎉","⭐"][i%4];e.style.left=x+"px";e.style.top=y+"px";const a=Math.random()*Math.PI*2,r=60+Math.random()*90;e.style.setProperty("--dx",Math.cos(a)*r+"px");e.style.setProperty("--dy",Math.sin(a)*r-40+"px");document.body.appendChild(e);setTimeout(()=>e.remove(),950)}}
+function nextBtn(m,t){return `<div class="row" style="justify-content:center;margin:20px 0"><button class="btn fill" data-m="${m}">${t} →</button></div>`}
+
+/* ----- 4択テスト ----- */
+let qz=null;
+const ansOf=q=>q.a!=null?q.c[q.a]:q.c[0];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const QM=[["all","ぜんぶ"],["b","基本の一問一答"],["n","高認形式"]];
+/* 全問を1ページに並べる。タップするとその場で○×と解説が出る */
+function startQuiz(u,list,mode){
+  mode=mode||(qz&&qz.u===u.id&&qz.mode)||"all";
+  const src=list||u.quiz.map((q,i)=>i).filter(i=>mode==="all"||(mode==="n")===(u.quiz[i].t==="n"));
+  const ch={};src.forEach(i=>{const q=u.quiz[i];ch[i]=q.fixed?q.c.slice():shuffle(q.c)});
+  qz={u:u.id,mode,full:!list,order:src,ch,ans:{}};
+}
+function qItem(u,i,n){
+  const q=u.quiz[i],A=ansOf(q),my=qz.ans[i],done=my!=null;
+  return `<section class="card" id="q${i}"><div class="qhead"><span>第${n}問</span>${done?`<span>${my===A?"⭕":"✖"}</span>`:""}</div>
+   ${q.t==="n"?`<span class="qtype">高認形式</span>`:""}<p class="q">${esc(q.q)}</p>
+   <div class="choices">${qz.ch[i].map((c,k)=>{let cl="";if(done){if(c===A)cl="ok";else if(c===my)cl="ng"}return `<button class="${cl}" data-ans="${i}:${k}" ${done?"disabled":""}><b>${"アイウエ"[k]}</b>${esc(c)}</button>`}).join("")}</div>
+   ${done?`<div class="fb ${my===A?"ok":"ng"}"><strong>${my===A?"⭕ 正解！":"✖ ざんねん。正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}${TERMS[A]?` <span class="gl" data-k="${esc(A)}" tabindex="0">くわしく</span>`:""}</div>`:""}
+  </section>`;
+}
+function qStat(u){
+  const n=qz.order.length, done=qz.order.filter(i=>qz.ans[i]!=null), ok=done.filter(i=>qz.ans[i]===ansOf(u.quiz[i])).length;
+  return {n,done:done.length,ok,wrong:done.filter(i=>qz.ans[i]!==ansOf(u.quiz[i]))};
+}
+function qHead(u){const s=qStat(u),best=store.get("best:"+u.id,null);
+  return `<div class="qhead"><span>答えた数 ${s.done} / ${s.n}問</span><span>正解 ${s.ok}${best!=null?`　ベスト ${best}%`:""}</span></div><div class="bar"><i style="width:${s.done/s.n*100}%"></i></div>`}
+function qResult(u){
+  const s=qStat(u); if(s.done<s.n)return `<p class="howto" style="text-align:center">全部答えると、ここに結果が出ます。</p>`;
+  const pct=Math.round(s.ok/s.n*100), best=store.get("best:"+u.id,null);
+  if(qz.full&&qz.mode==="all"&&(best==null||pct>best))store.set("best:"+u.id,pct);
+  const msg=pct==100?"全問正解！すばらしい！":pct>=80?"よくできました！あと少しで満点！":pct>=50?"いい調子！まちがえた所を見直そう。":"大丈夫。説明文を読んでからもう一度やってみよう。";
+  return `<section class="card" style="text-align:center"><div class="score">${s.ok} / ${s.n}</div><p>${msg}</p>
+   <div class="row" style="justify-content:center">${s.wrong.length?`<button class="btn fill" data-act="retryWrong">まちがえた${s.wrong.length}問をやり直す</button>`:""}<button class="btn" data-act="restart">はじめから</button><button class="btn ghost" data-m="flow">説明を読む</button></div></section>`+uStatLine(u);
+}
+function quiz(u){
+  if(!qz||qz.u!==u.id)startQuiz(u);
+  return head(u)+`<div class="maptabs">${QM.map(([k,n])=>`<button class="btn ${qz.mode===k&&qz.full?"fill":"ghost"}" data-qm="${k}">${n}</button>`).join("")}</div>
+   <div class="qsticky" id="qhead">${qHead(u)}</div>`+qz.order.map((i,n)=>qItem(u,i,n+1)).join("")+`<div id="qres">${qResult(u)}</div>`;
+}
+
+/* ----- 用語 ----- */
+function terms(u){
+  const strs=[];(function w(o){if(typeof o==="string")strs.push(o);else if(o&&typeof o==="object")Object.values(o).forEach(w)})(u);
+  const keys=[...new Set((strs.join("\n").match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).map(m=>{const x=m.slice(2,-2).split("=");return x[1]||strip(x[0])}))].filter(k=>TERMS[k]);
+  const cats=[...new Set(keys.map(k=>TERMS[k].c))];
+  return head(u)+`<p class="howto">この単元に出てくる言葉の一覧です。タップすると説明が出ます。</p>`+cats.map(c=>{const ks=keys.filter(k=>TERMS[k].c===c);return ks.length?`<section class="card"><h3><span class="chip ${c}">${c}</span>（${ks.length}）</h3><div class="terms">${ks.map(k=>`<button data-k="${esc(k)}">${esc(k)}<small>${esc(TERMS[k].r)}</small></button>`).join("")}</div></section>`:""}).join("");
+}
+
+/* ----- 描画 ----- */
+/* ----- 進捗 ----- */
+const ABC_KEY="gamba_sc_status_v1";
+const abcAll=()=>{try{return JSON.parse(localStorage.getItem(ABC_KEY)||"{}")}catch(e){return {}}};
+function setABC(id,g){const a=abcAll();if(a[id]===g)delete a[id];else a[id]=g;try{localStorage.setItem(ABC_KEY,JSON.stringify(a))}catch(e){}}
+function markRead(u,si,on){const r=store.get("read:"+u.id,[]);const i=r.indexOf(si);if(on&&i<0)r.push(si);else if(!on&&i>=0)r.splice(i,1);store.set("read:"+u.id,r)}
+function saveMini(u,sec,ok,n){const k="mini:"+u.id;const m=store.get(k,{});const key=sec==null?"u":String(sec);const pct=Math.round(ok/n*100);if(m[key]==null||pct>m[key]){m[key]=pct;store.set(k,m)}}
+function uProg(u){const r=store.get("read:"+u.id,[]).filter(i=>i<u.flow.length).length, nf=u.flow.length;
+  const m=store.get("mini:"+u.id,{}), mv=Object.values(m), mini=mv.length?Math.max(...mv):null, best=store.get("best:"+u.id,null);
+  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,abc:abcAll()[u.id]||""}}
+function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span><span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
+function prog(){
+  const ps=UNITS.map(uProg), done=ps.filter(p=>p.pct>=100).length, started=ps.filter(p=>p.pct>0).length, a=ps.filter(p=>p.abc==="a").length;
+  return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです（もとの単元一覧の A/B/C とつながっています）。</p>
+  <div class="sumtotal"><div><b>${done}</b>完了した単元</div><div><b>${started}</b>始めた単元</div><div><b>${a}</b>A（OK）の単元</div><div><b>${UNITS.length}</b>新しい形の単元（全19）</div></div>`+
+  GROUPS.map(([n,f])=>{const us=UNITS.map((u,i)=>[u,i]).filter(([u])=>f(u));
+   const lg=(typeof LEGACY!=="undefined"?LEGACY:[]).filter(u=>f(u)&&!UNITS.some(x=>x.id===u.id)), ab=abcAll();
+   const rows=[...us.map(x=>[x[0].no,x]),...lg.map(u=>[u.no,u])].sort((a,b)=>a[0]-b[0]).map(r=>r[1]);
+   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">SC-${u.id.slice(2)} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="4" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
+    return `<tr><td><button class="ubtn" data-u="${i}">SC-${u.id.slice(2)} ${esc(u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
+  `<p class="howto">A＝OK　B＝要復習　C＝何度も。まだ新しい形になっていない単元は、もとの単元一覧から学習できます。</p>`;
+}
+const VIEWS={flow,quiz,terms,prog};
+function render(scroll){
+  const u=UNITS[st.u];
+  renderTabs();
+  $("#main").innerHTML=VIEWS[st.m](u);
+  document.querySelectorAll("[data-sim]").forEach(el=>{try{SIMS[el.dataset.sim].init(el)}catch(e){console.error(e)}});
+  const sheetOK=st.m==="flow";
+  $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
+  document.body.classList.toggle("sheet",st.sheet&&sheetOK);
+  const hs=st.m==="prog"?"prog":u.id.toLowerCase()+"-"+st.m; if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs);
+  store.set("last",{u:st.u,m:st.m});
+  if(scroll)window.scrollTo({top:0});
+  const sel=document.querySelector(".units [aria-selected=true]");if(sel)sel.scrollIntoView({block:"nearest",inline:"nearest"});
+}
+function setSheet(on){st.sheet=on;document.querySelectorAll(".rs.open").forEach(e=>e.classList.remove("open"));
+  $("#sheetBtn").textContent=on?"赤シート ON":"赤シート OFF";$("#openAll").classList.toggle("hide",!on);document.body.classList.toggle("sheet",on)}
+
+function showTerm(k){
+  const t=TERMS[k]; if(!t){toast("この語句の説明は準備中です");return}
+  const relB=(t.rel||[]).filter(r=>TERMS[r]).map(r=>`<button class="relb" data-k="${esc(r)}">${esc(r)}</button>`).join("");
+  $("#popBox").innerHTML=`<div class="popin"><span class="chip ${esc(t.c)}">${esc(t.c)}</span><h4>${esc(k)}</h4><p class="rd">${esc(t.r)}${t.y?`　<span class="yy">${esc(t.y)}</span>`:""}</p><p>${esc(t.d)}</p>
+   ${t.ev?`<div class="dl"><b>${t.c==="人物"||t.c==="出来事"?"主なできごと":"くわしく"}</b><ul>${t.ev.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`:""}
+   ${t.more?`<div class="dl more"><b>もっと知りたい</b><p>${esc(t.more)}</p></div>`:""}
+   ${t.tip?`<div class="exam">${esc(t.tip)}</div>`:""}
+   ${relB?`<div class="dl"><b>関連する語句</b><div class="rels">${relB}</div></div>`:""}</div>
+   <div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;
+  $("#pop").classList.add("on"); $("#popBox").scrollTop=0; $("#popBox [data-act=close]").focus({preventScroll:true});
+}
+function closePop(){$("#pop").classList.remove("on")}
+
+document.addEventListener("click",e=>{
+  const el=e.target.closest("[data-era],[data-u],[data-m],[data-ans],[data-act],[data-k],[data-qm],[data-mt],[data-abc]");
+  if(!el)return;
+  const d=el.dataset, u=UNITS[st.u];
+  if(d.era!=null){st.era=+d.era;render();return}
+  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog")st.m="flow";render(true);return}
+  if(d.m){e.preventDefault();st.m=d.m;render(true);return}
+  if(d.abc){const [id,g]=d.abc.split(":");setABC(id,g);render();return}
+  if(d.qm){startQuiz(u,null,d.qm);render();return}
+  if(d.mt!=null){const [k,j]=d.mt.split(":").map(Number),x=mt.items[k];if(x.ans!=null)return;x.ans=x.ch[j];const good=x.ans===ansOf(x.q);const sc=$("#popBox").scrollTop;miniRender(u);$("#popBox").scrollTop=sc;if(good)burst(e.clientX,e.clientY);return}
+  if(d.ans!=null){const [i,k]=d.ans.split(":").map(Number);if(qz.ans[i]!=null)return;qz.ans[i]=qz.ch[i][k];
+    const n=qz.order.indexOf(i)+1;document.getElementById("q"+i).outerHTML=qItem(u,i,n);$("#qhead").innerHTML=qHead(u);$("#qres").innerHTML=qResult(u);return}
+  switch(d.act){
+    case "restart":startQuiz(u,null,qz.mode);render(true);return;
+    case "retryWrong":startQuiz(u,qStat(u).wrong,qz.mode);render(true);return;
+    case "close":closePop();return;
+    case "mini":miniOpen(u,d.sec!=null?+d.sec:null);return;
+    case "voice":voOpen(u,+d.sec);return;
+    case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";const sl=document.querySelector(".ustat");if(sl)sl.outerHTML=uStatLine(u);renderTabs();return}
+    case "zoom":$("#popBox").innerHTML=`<div style="overflow:auto;max-height:72vh;border-radius:10px"><img src="${el.src}" alt="" style="width:200%;max-width:none;display:block"></div><p class="howto">指で動かして見られます。</p><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");return;
+  }
+  if(d.act==="img")return;
+  if(d.k!=null){
+    if(el.classList.contains("rs")&&document.body.classList.contains("sheet")&&!el.classList.contains("open")){el.classList.add("open");return}
+    showTerm(d.k);
+  }
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){if(vo)voClose();else closePop()}if((e.key==="Enter"||e.key===" ")&&e.target.matches(".rs,.gl")){e.preventDefault();e.target.click()}});
+$("#pop").addEventListener("click",e=>{if(e.target.id==="pop")closePop()});
+$("#sheetBtn").addEventListener("click",()=>setSheet(!st.sheet));
+$("#openAll").addEventListener("click",()=>{const all=document.querySelectorAll(".rs");const anyHidden=[...all].some(x=>!x.classList.contains("open"));all.forEach(x=>x.classList.toggle("open",anyHidden));$("#openAll").textContent=anyHidden?"ぜんぶかくす":"ぜんぶめくる"});
+document.addEventListener("change",e=>{
+  if(e.target.dataset.act!=="img"||!e.target.files[0])return;
+  const u=UNITS[st.u], fr=new FileReader();
+  fr.onload=()=>{const im=new Image();im.onload=()=>{const sc=Math.min(1,1400/Math.max(im.width,im.height));const c=document.createElement("canvas");c.width=im.width*sc;c.height=im.height*sc;c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    const url=c.toDataURL("image/jpeg",.82); if(!store.set("img:"+u.id,url))toast("保存できませんでした（容量オーバー）");render()};im.src=fr.result};
+  fr.readAsDataURL(e.target.files[0]);
+});
+window.addEventListener("hashchange",()=>{if(location.hash==="#prog"){if(st.m!=="prog"){st.m="prog";render(true)}return}const m=location.hash.slice(1).match(/^(?:sc|SC)(\d+)(?:-(\w+))?$/);if(!m)return;const i=UNITS.findIndex(u=>u.no==m[1]);if(i>=0&&(i!==st.u||(m[2]&&m[2]!==st.m))){st.u=i;st.era=null;if(m[2])st.m=m[2];render(true)}});
+if(!h){const l=store.get("last",null);if(l&&UNITS[l.u]){st.u=l.u;st.m=MODES.some(x=>x[0]===l.m)?l.m:"flow"}}
+render();
+}
+</script>
+</body>
+</html>

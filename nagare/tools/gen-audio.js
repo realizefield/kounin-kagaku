@@ -8,7 +8,7 @@ eval((fs.readFileSync(root+'/data.js','utf8')+'\n'+ud).replace(/^const /gm,'var 
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
 /* ↓ app.html の sayText / sentences と同じ処理 */
 function sayText(x){return x.replace(/\[\[(.+?)\]\]/g,(m,a)=>{const [t,k]=a.split("=");const key=k||strip(t);return T[key]&&!k&&strip(t)===key?T[key].r:t})
-   .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0]).replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"").replace(/→/g,"、").replace(/[＝=]/g,"は、").replace(/[「」『』（）()]/g," ").replace(/g\/cm³/g,"グラム毎立方センチメートル").replace(/〜/g,"から").replace(/B₁/g,"ビーワン").replace(/kcal/g,"キロカロリー").replace(/3R/g,"スリーアール").replace(/PET/g,"ペット").replace(/No\.1/g,"ナンバーワン").replace(/OK/g,"オーケー")}
+   .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0]).replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"").replace(/→/g,"、").replace(/[＝=]/g,"は、").replace(/[「」『』（）()]/g," ").replace(/g\/cm³/g,"グラム毎立方センチメートル").replace(/〜/g,"から").replace(/B₁/g,"ビーワン").replace(/kcal/g,"キロカロリー").replace(/3R/g,"スリーアール").replace(/PET/g,"ペット").replace(/No\.1/g,"ナンバーワン").replace(/OK/g,"オーケー").replace(/1\/2/g,"2分の1").replace(/([\d何])\s?K/g,"$1ケルビン").replace(/(\d)\s?J/g,"$1ジュール").replace(/(^|[^A-Za-z])K(?![A-Za-z])/g,"$1ケー").replace(/(^|[^A-Za-z])t(?![A-Za-z])/g,"$1ティー").replace(/([0-9A-Za-zー])\s?[−-]\s?(?=[0-9A-Za-zァ-ヶ])/g,"$1ひく").replace(/−/g,"マイナス").replace(/[℃°]/g,"度")}
 function sentences(s){const out=[];const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
   s.p.forEach(p=>push(p,""));if(s.point)push(s.point,"ここが大事");if(s.exam)push(s.exam,"テストに出る");return out}
 const SPK=2, API='http://localhost:50021';

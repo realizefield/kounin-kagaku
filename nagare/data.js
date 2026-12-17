@@ -30,7 +30,6 @@ const SV = {
 };
 /* まだ新しい形になっていない単元（もとのページへリンク）。新しく作ったら units/ に入れ、ここから消す */
 const LEGACY = [
-  [4,"栄養素と炭水化物","SC04_intro.html"],[5,"タンパク質","SC05_intro.html"],[6,"油脂・無機質・ビタミン","SC06_intro.html"],
   [7,"プラスチックの種類と性質","SC07_intro.html"],[8,"リサイクル（3R）","SC08_intro.html"],[9,"天然繊維","SC09_intro.html"],
   [10,"化学繊維","SC10_intro.html"],[11,"界面活性剤","SC11_intro.html"],[12,"光の反射","SC12_intro.html"],[13,"光の屈折","SC13_intro.html"],
   [14,"光の分散・電磁波","SC14_intro.html"],[15,"熱とエネルギー","sc15.html"],[16,"太陽と地球①　天体の運動と暦","SC16_intro.html"],

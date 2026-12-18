@@ -1986,8 +1986,8 @@ SIMS.sc14_prism = {
   <p class="simmsg"></p>`,
   init(el){
     const C=["#e53935","#fb8c00","#fdd835","#43a047","#1e88e5","#3949ab","#8e24aa"];
-    const draw=k=>{let h=`<line x1="20" y1="70" x2="176" y2="88" stroke="${k==="w"?"#999":"#e53935"}" stroke-width="5"/>`;
-      (k==="w"?C:[C[0]]).forEach((c,i)=>{const y2=95+i*4,y3=110+i*9;h+=`<line x1="176" y1="88" x2="225" y2="${y2}" stroke="${c}" stroke-width="2.5"/><line x1="225" y1="${y2}" x2="350" y2="${y3}" stroke="${c}" stroke-width="3"/>`});
+    const draw=k=>{const ex=200-50*58/110;let h=`<line x1="20" y1="70" x2="${ex}" y2="88" stroke="${k==="w"?"#999":"#e53935"}" stroke-width="5"/>`;
+      (k==="w"?C:[C[0]]).forEach((c,i)=>{const y2=93+i*4,x2=200+50*(y2-30)/110,y3=112+i*9;h+=`<line x1="${ex}" y1="88" x2="${x2}" y2="${y2}" stroke="${c}" stroke-width="2.5"/><line x1="${x2}" y1="${y2}" x2="350" y2="${y3}" stroke="${c}" stroke-width="3"/>`});
       SV.q(el,".rays").innerHTML=h;SV.msg(el,k==="w"?"白色光は<b>7色に分かれる</b>（分散）。上が赤（あまり曲がらない）、下が紫（大きく曲がる）。":"赤いレーザー（単色光）は、曲がるけれど<b>色には分かれない</b>。");SV.qa(el,"[data-pr]").forEach(b=>b.classList.toggle("on",b.dataset.pr===k))};
     el.addEventListener("click",ev=>{const b=ev.target.closest("[data-pr]");if(b)draw(b.dataset.pr)});draw("w");
   }

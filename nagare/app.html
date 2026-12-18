@@ -211,11 +211,13 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .toast.on{opacity:1}
 @media(max-width:600px){body{font-size:16.5px}.card{padding:14px}.tl li{grid-template-columns:5.6em minmax(0,1fr);gap:8px}.tl .y{font-size:15px}table{font-size:13.5px}th,td{padding:6px}}
 </style>
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js"></script>
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-ai.js" defer></script>
 </head>
 <body>
 <header><div class="in">
   <h1>高認 科学と人間生活 GAMBA</h1>
-  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="../index.html">もとの単元一覧</a></p>
+  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← 高認メニュー</a></p>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -453,14 +455,14 @@ function uProg(u){const r=store.get("read:"+u.id,[]).filter(i=>i<u.flow.length).
 function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span><span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
 function prog(){
   const ps=UNITS.map(uProg), done=ps.filter(p=>p.pct>=100).length, started=ps.filter(p=>p.pct>0).length, a=ps.filter(p=>p.abc==="a").length;
-  return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです（もとの単元一覧の A/B/C とつながっています）。</p>
+  return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
   <div class="sumtotal"><div><b>${done}</b>完了した単元</div><div><b>${started}</b>始めた単元</div><div><b>${a}</b>A（OK）の単元</div><div><b>${UNITS.length}</b>新しい形の単元（全19）</div></div>`+
   GROUPS.map(([n,f])=>{const us=UNITS.map((u,i)=>[u,i]).filter(([u])=>f(u));
    const lg=(typeof LEGACY!=="undefined"?LEGACY:[]).filter(u=>f(u)&&!UNITS.some(x=>x.id===u.id)), ab=abcAll();
    const rows=[...us.map(x=>[x[0].no,x]),...lg.map(u=>[u.no,u])].sort((a,b)=>a[0]-b[0]).map(r=>r[1]);
    return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">SC-${u.id.slice(2)} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="4" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
     return `<tr><td><button class="ubtn" data-u="${i}">SC-${u.id.slice(2)} ${esc(u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
-  `<p class="howto">A＝OK　B＝要復習　C＝何度も。まだ新しい形になっていない単元は、もとの単元一覧から学習できます。</p>`;
+  `<p class="howto">A＝OK　B＝要復習　C＝何度も。</p>`;
 }
 const VIEWS={flow,quiz,terms,prog};
 function render(scroll){

@@ -1,7 +1,10 @@
-/* node build.js で app.html ＋ data.js ＋ units/*.js から index.html を作る */
+/* node build.js で app.html ＋ data.js ＋ units/*.js から index.html を作る。
+   app.html は「生物基礎」と「科学と人間生活」で同じもの。科目名・色・PDF などのちがいは site.json に書く。
+   画面を直すときは、両方のリポジトリの app.html を同じ内容にする。 */
 const fs=require('fs');
 const ud=fs.readdirSync(__dirname+"/units").filter(f=>f.endsWith(".js")).sort().map(f=>fs.readFileSync(__dirname+"/units/"+f,"utf8")).join("\n");
-const d=fs.readFileSync(__dirname+"/data.js","utf8")+"\n"+ud+"\nUNITS.sort((a,b)=>a.no-b.no);\n",a=fs.readFileSync(__dirname+"/app.html","utf8");
+const d=fs.readFileSync(__dirname+"/data.js","utf8")+"\n"+ud+"\nUNITS.sort((a,b)=>a.no-b.no);\n",site=JSON.parse(fs.readFileSync(__dirname+"/site.json","utf8")),
+  a=fs.readFileSync(__dirname+"/app.html","utf8").replace(/\{\{(\w+)\}\}/g,(m,k)=>{if(!(k in site))throw new Error("site.json に "+k+" がありません");return site[k]});
 const au=fs.existsSync(__dirname+"/audio/manifest.json")?"const AUDIO="+JSON.stringify(Object.keys(JSON.parse(fs.readFileSync(__dirname+"/audio/manifest.json","utf8"))))+";\n":"";
 fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+d));
 /* チェック：説明のない語句、選択肢の重複 */

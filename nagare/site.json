@@ -1,0 +1,11 @@
+{
+ "title": "科学と人間生活",
+ "subject": "科学と人間生活",
+ "green": "light-dark(#2f7d5b,#6fd1a4)",
+ "greenbg": "light-dark(#e6f4ec,#1d3329)",
+ "hd": "light-dark(#1f7a5a,#1d4a3a)",
+ "pdfKakunin": "../pdf/kagaku-kakunin-text.pdf",
+ "pdfEnsyu": "../pdf/kagaku-ensyu-text.pdf",
+ "store": "kagaku",
+ "abcKey": "gamba_sc_status_v1"
+}

@@ -28,7 +28,11 @@ button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 header{background:var(--hd);color:#fff;padding:18px 16px 0}
 header .in{max-width:820px;margin:0 auto}
 h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:900}
-.lead{margin:0 0 14px;font-size:14px;opacity:.92}
+.lead{margin:0 0 8px;font-size:14px;line-height:1.6;opacity:.95}
+.htop{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:4px}.htop h1{margin:0}
+.hpdf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.hbtn{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:2px 12px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;color:#fff;font-weight:700;font-size:13.5px;line-height:1.3;text-decoration:none;white-space:nowrap}
+@media(max-width:600px){.hpdf .hbtn{flex:1 0 auto;justify-content:center;padding:2px 8px;font-size:13px}}
 .units{display:grid;gap:6px;padding-bottom:12px}
 .erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .eratabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}
@@ -141,8 +145,8 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
 .sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
 /* 赤シートボタン */
-.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-.fab button{border:0;border-radius:999px;padding:12px 18px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
+.fab{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:10;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:8px;align-items:center;max-width:calc(100vw - 28px)}
+.fab button{border:0;border-radius:999px;padding:8px 16px;font-weight:900;box-shadow:0 6px 20px rgba(0,0,0,.18);min-height:48px}
 .fab .main{background:var(--sheet);color:#fff;font-size:16px}
 .secmini{border-color:var(--gold);color:var(--gold);min-height:40px;padding:4px 14px;font-size:15px}
 .fab .mini{background:var(--gold);color:#fff;font-size:16px}
@@ -152,6 +156,22 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .fab .sub{background:var(--paper);color:var(--ink);font-size:14px;border:1px solid var(--line)}
 .hide{display:none!important}
 /* さわれる図解 */
+.ofig{margin:10px 0 14px;text-align:center}.ofig img{cursor:zoom-in;display:block;max-width:100%;max-height:520px;margin:0 auto;height:auto;border-radius:10px;border:1px solid var(--line);background:#fff}.hsw{position:relative;display:inline-block;max-width:100%}.hsw img{max-height:none}.hs{position:absolute;transform:translate(-50%,-50%);width:30px;height:30px;border-radius:50%;border:2.5px solid #e5533c;background:rgba(255,255,255,.88);color:#e5533c;font-weight:900;font-size:18px;line-height:1;padding:0;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);animation:hsp 2s infinite}.hs.hq{width:34px;height:34px;background:transparent;box-shadow:none}.hs.on{background:#e5533c;color:#fff;animation:none}.hs.hq.on{background:rgba(229,83,60,.18)}@keyframes hsp{50%{box-shadow:0 0 0 6px rgba(229,83,60,.18)}}.hsl{position:absolute;transform:translate(-50%,calc(-50% - 30px));background:#e5533c;color:#fff;font-size:13px;font-weight:700;padding:2px 7px;border-radius:8px;white-space:nowrap;pointer-events:none;display:none;z-index:2}.hsl.show{display:block}.hsr{position:absolute;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;border:4px solid #e5533c;pointer-events:none;display:none;box-shadow:0 0 0 3px rgba(255,255,255,.8)}
+.hsr.show{display:block;animation:hsr 1.2s ease-out 3}
+@keyframes hsr{0%{transform:translate(-50%,-50%) scale(1.8);opacity:0}40%{transform:translate(-50%,-50%) scale(1);opacity:1}}
+.hstip{font-size:13.5px;color:var(--sub);margin:6px 2px 2px;text-align:left}
+.hschips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:6px 0 2px}
+.hchip{border:2px solid #e5533c;background:#fff;color:#c2412c;border-radius:999px;padding:5px 14px;font-weight:700;font-size:16px;min-height:42px;cursor:pointer}
+.hchip.cq{min-width:52px;font-size:18px}
+.hchip.done{background:#fde9e4}
+.hchip.on{background:#e5533c;color:#fff}
+.hsmsg{display:none}
+.hsmsg.on{display:block;font-size:17px!important}
+.hsans{display:none;list-style:none;text-align:left;font-size:16px;line-height:1.8;background:var(--bg);border-radius:10px;padding:8px 14px;margin:8px 0 0}
+.hsans.show{display:block}
+.hsans b{color:#c2412c}
+.hsmsg{text-align:left;font-size:15px;line-height:1.7;margin:8px 2px 0;min-height:2.6em;background:var(--bg);border-radius:10px;padding:8px 12px}.hsmsg b{color:#e5533c}.ofig .simctl{display:flex;justify-content:center;margin-top:6px}.ofig .simctl button{border:2px solid var(--green);background:var(--paper);color:var(--green);border-radius:999px;padding:4px 14px;font-weight:700;font-size:15px;min-height:40px}.ofig .simctl button.on{background:var(--green);color:#fff}
+.ofig figcaption{font-size:14.5px;color:var(--sub);margin-top:6px;line-height:1.6;text-align:left}
 .sim{margin:10px 0 12px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
 .sim h5{margin:0 0 6px;font-size:15px;color:var(--green)}.sim h5::before{content:"👆 さわってみよう　";font-size:12px}
 .sim svg{display:block;width:100%;height:auto;max-height:340px}
@@ -168,7 +188,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .pbar{display:inline-block;width:64px;height:8px;background:var(--line);border-radius:9px;overflow:hidden;vertical-align:middle;margin-right:4px}.pbar i{display:block;height:100%;background:var(--green)}
 .abc{display:inline-flex;gap:3px}.abc button{border:2px solid var(--line);background:var(--paper);border-radius:8px;width:34px;height:34px;font-weight:900;font-size:14px;padding:0}
 .abc button.a.on{background:#2e7d32;border-color:#2e7d32;color:#fff}.abc button.b.on{background:#f9a825;border-color:#f9a825;color:#fff}.abc button.c.on{background:#e53935;border-color:#e53935;color:#fff}
-.ustat{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;color:var(--sub);font-weight:700}
+.ustat{margin:0 0 12px;line-height:1.6;display:flex;gap:2px 12px;flex-wrap:wrap;align-items:center;justify-content:center;font-size:14px;color:var(--sub);font-weight:700}
 .sumtotal{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px;margin:0 0 14px}.sumtotal div{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--sub);font-weight:700}.sumtotal b{display:block;font-size:26px;color:var(--green);line-height:1.3}
 /* 音声解説 */
 .vo{position:fixed;inset:0;z-index:25;display:none;background:var(--bg);overflow-y:auto}
@@ -192,7 +212,11 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum{margin-top:10px}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
-.secbtns{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end;margin-top:10px}
+.secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
+.secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
+.card>.vobtn{display:block;width:100%;min-height:46px;margin:0 0 12px;background:var(--greenbg)}
+.endbox{text-align:center;border:2px solid var(--gold)}.endbox h3{color:var(--gold)}.endbox .btn{width:100%;margin:0 0 8px;min-height:50px}.endbox .goldbtn{border-color:var(--gold);color:var(--gold)}.endbox .ustat{margin:6px 0 0}
+.qres .btn{min-height:48px}
 .vobtn{border-color:var(--green);color:var(--green);min-height:40px;padding:4px 14px;font-size:15px}
 .kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
 .kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
@@ -216,8 +240,9 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 </head>
 <body>
 <header><div class="in">
-  <h1>科学と人間生活</h1>
-  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="../pdf/kagaku-kakunin-text.pdf" target="_blank" download>📄 確認テキスト（PDF）</a>　<a class="txtlink" href="../pdf/kagaku-ensyu-text.pdf" target="_blank" download>📝 演習テキスト（PDF）</a>　<a class="txtlink" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></p>
+  <div class="htop"><h1>科学と人間生活</h1><a class="hbtn" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></div>
+  <p class="lead">🔊 音声と図で理解 → 赤シート → 4択ですぐ演習</p>
+  <div class="hpdf"><a class="hbtn" href="../pdf/kagaku-kakunin-text.pdf" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="../pdf/kagaku-ensyu-text.pdf" target="_blank" download>📝 演習テキスト PDF</a></div>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -227,7 +252,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <div class="fab" id="fab">
   <button class="sub hide" id="openAll">ぜんぶめくる</button>
   <button class="main" id="sheetBtn">赤シート OFF</button>
-  <button class="mini" data-act="mini">ミニテスト</button>
+  <button class="mini" id="miniBtn" data-act="mini">✏️ ミニテスト</button>
 </div>
 <div class="pop" id="pop" role="dialog" aria-modal="true"><div class="sheetbox" id="popBox"></div></div>
 <div class="toast" id="toast"></div>
@@ -256,6 +281,38 @@ const GROUPS = [
   ["物質の科学", u => u.no <= 11],
   ["光と熱", u => u.no >= 12 && u.no <= 15],
   ["宇宙・地球", u => u.no >= 16]
+];
+/* 読み上げの直し（順番に置きかえる。画面と音声作りの両方で使う） */
+const SAYFIX = [
+  [/→/g,"、"],
+  [/[＝=]/g,"は、"],
+  [/[「」『』（）()]/g," "],
+  [/g\/cm³/g,"グラム毎立方センチメートル"],
+  [/〜/g,"から"],
+  [/B₁/g,"ビーワン"],
+  [/kcal/g,"キロカロリー"],
+  [/3R/g,"スリーアール"],
+  [/PET/g,"ペット"],
+  [/No\.1/g,"ナンバーワン"],
+  [/OK/g,"オーケー"],
+  [/kW\/m²/g,"キロワット毎平方メートル"],
+  [/πR²/g,"パイアール二乗"],
+  [/(\d)\/(\d)/g,"$2分の$1"],
+  [/([\d何])\s?K/g,"$1ケルビン"],
+  [/(\d)\s?J/g,"$1ジュール"],
+  [/(^|[^A-Za-z])K(?![A-Za-z])/g,"$1ケー"],
+  [/(^|[^A-Za-z])t(?![A-Za-z])/g,"$1ティー"],
+  [/([0-9A-Za-zー])\s?[−-]\s?(?=[0-9A-Za-zァ-ヶ])/g,"$1ひく"],
+  [/−/g,"マイナス"],
+  [/[℃°]/g,"度"],
+  [/朔望月/g,"さくぼうげつ"],
+  [/銀鏡/g,"ぎんきょう"],
+  [/太陽日/g,"たいようじつ"],
+  [/恒星日/g,"こうせいじつ"],
+  [/起潮力/g,"きちょうりょく"],
+  [/P波/g,"ピーは"],
+  [/m\/s/g,"メートル毎秒"],
+  [/S波/g,"エスは"]
 ];
 /* さわれる図解の小道具 */
 const SV = {
@@ -2975,29 +3032,42 @@ function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");c
 
 const MODES=[["flow","解説"],["quiz","4択テスト"],["terms","用語"],["prog","進捗"]];
 let st={u:0,m:"flow",sheet:false,era:null};
-const h=(location.hash||"").slice(1).match(/^(?:sc|SC)(\d+)(?:-(\w+))?$|^(prog)$/);
+const h=(location.hash||"").slice(1).match(/^[a-z]+(\d+)(?:-(\w+))?$|^(prog)$/i);
 if(h){if(h[3])st.m="prog";else{const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}}
 
 function renderTabs(){
-  const btn=(u,i)=>{const p=uProg(u);return `<button role="tab" aria-selected="${i==st.u&&st.m!=="prog"}" data-u="${i}" title="SC-${u.id.slice(2)} ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}${p.pct>=100?"<em>✓</em>":p.pct>0?`<em>${p.pct}%</em>`:""}</button>`};
+  const btn=(u,i)=>{const p=uProg(u);return `<button role="tab" aria-selected="${i==st.u&&st.m!=="prog"}" data-u="${i}" title="${esc(codeOf(u))} ${esc(u.title)}"><b>${u.no}</b>${esc(u.short||u.title)}${p.pct>=100?"<em>✓</em>":p.pct>0?`<em>${p.pct}%</em>`:""}</button>`};
   const gs=GROUPS.filter(([n,f])=>UNITS.some(f)), cur=gs.findIndex(([n,f])=>f(UNITS[st.u])), sel=st.era!=null&&st.era<gs.length?st.era:cur;
   $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="分野">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
     `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
   $("#modes").innerHTML=MODES.map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
 }
-function head(u){return `<h2><small style="font-size:.6em;color:var(--green)">SC-${esc(u.id.slice(2))}</small>　${esc(u.title)}</h2><p class="meta">${esc(u.field)}　${"★".repeat(u.lv||1)}${"☆".repeat(3-(u.lv||1))}</p>`}
+const codeOf=u=>u.label||u.id.replace(/(\d+)$/,"-$1"); /* PDFテキストと同じ番号（BL-01・SC-05 など） */
+function head(u){return `<h2><small style="font-size:.6em;color:var(--green)">単元${u.no}</small>　${esc(u.title)}</h2><p class="meta">${esc(codeOf(u))}　${esc(u.field)}　${"★".repeat(u.lv||1)}${"☆".repeat(3-(u.lv||1))}</p>${uStatLine(u)}`}
 
 /* ----- 流れで覚える ----- */
 function band(u){return u.flowSteps&&u.flowSteps.length?`<section class="illus"><div class="steps">${u.flowSteps.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div></section>`:""}
+function figBox(s){return (s.figs||[]).map(f=>{const hs=f.hs||[],q=hs.some(h=>h[4]);const img=`<img data-act="zoom" src="${esc(f.src)}" alt="${esc(f.alt||s.h)}" loading="lazy">`;
+ const key=n=>{const m=String(n).match(/^([①-⑳ア-ンA-Za-z])\s*[：:\s]/);return m?m[1]:"答え"};
+ return `<figure class="ofig">${hs.length?`<div class="hsw">${img}<span class="hsr"></span></div><div class="hstip">${q?"下の記号ボタンを押すと、答えが出ます。":"下の名前ボタンを押すと、図の場所と説明が出ます。"}図をタップすると大きく見られます。</div><div class="hschips">${hs.map((h,i)=>`<button class="hchip${h[4]?" cq":""}" data-hs="${i}">${esc(h[4]?key(h[2]):h[2])}</button>`).join("")}</div><div class="hsmsg"></div>${q?`<div class="simctl"><button class="hsall">答えを全部見る</button></div><ol class="hsans">${hs.filter(h=>h[4]).map(h=>`<li><b>${esc(h[2])}</b>${h[3]?"　"+fmt(h[3]):""}</li>`).join("")}</ol>`:""}<script type="application/json" class="hsd">${JSON.stringify(hs.map(h=>[h[2],h[3]||"",h[0],h[1],h[4]?1:0])).replace(/</g,"\\u003c")}<\/script>`:img}${f.note?`<figcaption>${fmt(f.note)}</figcaption>`:""}</figure>`}).join("")}
+function hsInit(){document.querySelectorAll(".ofig").forEach(fg=>{const d=fg.querySelector(".hsd");if(!d||fg.dataset.hi)return;fg.dataset.hi=1;const H=JSON.parse(d.textContent),msg=fg.querySelector(".hsmsg"),ring=fg.querySelector(".hsr");
+ fg.querySelectorAll(".hchip").forEach(b=>b.addEventListener("click",e=>{e.stopPropagation();const i=+b.dataset.hs,h=H[i];fg.querySelectorAll(".hchip").forEach(x=>x.classList.toggle("on",x===b));
+  if(h[4]){b.classList.add("done");ring.classList.remove("show")}else{ring.style.left=h[2]+"%";ring.style.top=h[3]+"%";ring.classList.remove("show");void ring.offsetWidth;ring.classList.add("show")}
+  msg.innerHTML=`<b>${esc(h[0])}</b>${h[1]?"<br>"+fmt(h[1]):""}`;msg.classList.add("on")}));
+ const all=fg.querySelector(".hsall");if(all)all.addEventListener("click",()=>{const on=all.classList.toggle("on");fg.querySelector(".hsans").classList.toggle("show",on);all.textContent=on?"答えをかくす":"答えを全部見る"})})}
 function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];return S?`<div class="sim" data-sim="${esc(s.sim)}"><h5>${esc(S.title)}</h5>${S.html}</div>`:""}
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
   return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
-  `<p class="howto">🔊を押すと、めたんが読み上げます。赤い字が重要語句。右下の「赤シート」で隠し、タップで1つずつめくれます。読み終えたら「✓ 読んだ」を押そう（進捗に記録されます）。</p>`+
-  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3>${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説</button>${secQs(u,s).length>=2?`<button class="btn secmini" data-act="mini" data-sec="${si}">ミニテスト</button>`:""}<button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  `<p class="howto">「🔊 音声解説」で、めたんが読み上げます（最後まで聞くと「読んだ」になります）。赤い字は右下の「赤シート」で隠し、タップでめくれます。</p>`+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
-  `<div class="row" style="justify-content:center;margin:20px 0 0"><button class="btn" style="border-color:var(--gold);color:var(--gold)" data-act="mini">単元のミニテスト（5問）</button></div>`+nextBtn("quiz","4択テストで仕上げる")+uStatLine(u);
+  endBox(u);
 }
+/* 単元のおわり：どの科目も同じ順（ミニテスト → 4択テスト → 次の単元） */
+function endBox(u){return `<section class="card endbox"><h3>この単元の仕上げ</h3><button class="btn goldbtn" data-act="mini">✏️ ミニテスト（5問）</button><button class="btn fill" data-m="quiz">🏁 4択テスト（全${u.quiz.length}問）</button>${nextUnit()}${uStatLine(u)}</section>`}
+function nextUnit(){const n=UNITS[st.u+1];return n?`<button class="btn ghost" data-u="${st.u+1}" data-to="flow">次の単元へ：${n.no} ${esc(n.short||n.title)} →</button>`:`<button class="btn ghost" data-m="prog">📊 進捗を見る</button>`}
+function miniLabel(u,si){const b=store.get("mini:"+u.id,{})[si];return "✏️ ミニテスト"+(b!=null?` ${b}%`:"")}
 function talk(a){return a?`<div class="talk">${a.map(([w,t])=>`<div class="say ${w==="T"?"t":"s"}"><span class="who2">${w==="T"?"めたん":"ソラ"}</span><p>${fmt(t)}</p></div>`).join("")}</div>`:""}
 /* ----- ミニテスト（単元の問題から5問をいっぺんに） ----- */
 let mt=null;
@@ -3021,6 +3091,10 @@ function secText(s){return strip([].concat(s.p,s.point||"",s.exam||"").join(" ")
 function secQs(u,s){
   const ks=keysIn(s), qs=shuffle(ks).slice(0,5).map(k=>termQ(k,u,ks));
   if(qs.length<5){const tx=secText(s);qs.push(...shuffle(u.quiz.filter(q=>!q.fixed&&tx.includes(ansOf(q))&&!ks.includes(ansOf(q)))).slice(0,5-qs.length))}
+  if(qs.length<3){ /* 重要語句が少ない段は、段の文に近い単元の問題で3問にする */
+    const bg=x=>{const o=new Set();for(let i=0;i<x.length-1;i++)o.add(x.substr(i,2));return o}, S=bg(s.h+secText(s)), used=new Set(qs.map(q=>ansOf(q)));
+    const sc=q=>{const b=[...bg(q.q+ansOf(q)+(q.e||""))];return b.filter(x=>S.has(x)).length/(b.length||1)};
+    u.quiz.filter(q=>!used.has(ansOf(q))).map(q=>[sc(q),q]).sort((a,b)=>b[0]-a[0]).slice(0,3-qs.length).forEach(x=>qs.push(x[1]))}
   return shuffle(qs);
 }
 function miniOpen(u,sec){
@@ -3049,9 +3123,10 @@ function kpTable(s){const r=kpRows(s);if(!r.length)return "";
 /* ----- 音声解説：文を読み上げ、出てきた語句をポップで表に追加 ----- */
 let vo=null;
 const SYN=window.speechSynthesis;
-function sayText(x){ /* 読み上げ用：[[語句]]は語句の読み、{漢字:よみ}はよみに */
-  return x.replace(/\[\[(.+?)\]\]/g,(m,a)=>{const [t,k]=a.split("=");const key=k||strip(t);return TERMS[key]&&!k&&strip(t)===key?TERMS[key].r:t})
-   .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0]).replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"").replace(/→/g,"、").replace(/[＝=]/g,"は、").replace(/[「」『』（）()]/g," ").replace(/g\/cm³/g,"グラム毎立方センチメートル").replace(/〜/g,"から").replace(/B₁/g,"ビーワン").replace(/kcal/g,"キロカロリー").replace(/3R/g,"スリーアール").replace(/PET/g,"ペット").replace(/No\.1/g,"ナンバーワン").replace(/OK/g,"オーケー").replace(/kW\/m²/g,"キロワット毎平方メートル").replace(/πR²/g,"パイアール二乗").replace(/(\d)\/(\d)/g,"$2分の$1").replace(/([\d何])\s?K/g,"$1ケルビン").replace(/(\d)\s?J/g,"$1ジュール").replace(/(^|[^A-Za-z])K(?![A-Za-z])/g,"$1ケー").replace(/(^|[^A-Za-z])t(?![A-Za-z])/g,"$1ティー").replace(/([0-9A-Za-zー])\s?[−-]\s?(?=[0-9A-Za-zァ-ヶ])/g,"$1ひく").replace(/−/g,"マイナス").replace(/[℃°]/g,"度").replace(/朔望月/g,"さくぼうげつ").replace(/銀鏡/g,"ぎんきょう").replace(/太陽日/g,"たいようじつ").replace(/恒星日/g,"こうせいじつ").replace(/起潮力/g,"きちょうりょく").replace(/P波/g,"ピーは").replace(/m\/s/g,"メートル毎秒").replace(/S波/g,"エスは")}
+function sayText(x){ /* 読み上げ用：[[語句]]は語句の読み、{漢字:よみ}はよみに。直しは data.js の SAYFIX */
+  let s=x.replace(/\[\[(.+?)\]\]/g,(m,a)=>{const [t,k]=a.split("=");const key=k||strip(t);return TERMS[key]&&!k&&strip(t)===key?TERMS[key].r:t})
+   .replace(/\(\((.+?)\)\)/g,(m,a)=>a.split("=")[0]).replace(/\{([^:{}]+):([^{}]+)\}/g,"$2").replace(/\*\*/g,"");
+  SAYFIX.forEach(([a,b])=>{s=s.replace(a,b)});return s}
 function sentences(s){const out=[];
   const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
   s.p.forEach(p=>push(p,""));if(s.point)push(s.point,"ここが大事");if(s.exam)push(s.exam,"テストに出る");return out}
@@ -3085,7 +3160,7 @@ function voShowTerm(k){
 }
 function voSpeak(){
   if(!vo||!vo.playing)return;
-  if(vo.i>=vo.list.length){vo.playing=false;markRead(vo.u,vo.si,true);voRender();return}
+  if(vo.i>=vo.list.length){vo.playing=false;markRead(vo.u,vo.si,true);const db=document.querySelector(`.donebtn[data-sec="${vo.si}"]`);if(db){db.classList.add("on");db.textContent="✓ 読んだ"}refreshStat(vo.u);renderTabs();voRender();return}
   voRender();
   const cur=vo.list[vo.i], keys=keysIn({t:cur.t}).filter(k=>!vo.shown.includes(k));
   const txt=(cur.label?cur.label+"。":"")+sayText(cur.t);
@@ -3147,8 +3222,8 @@ function qResult(u){
   const pct=Math.round(s.ok/s.n*100), best=store.get("best:"+u.id,null);
   if(qz.full&&qz.mode==="all"&&(best==null||pct>best))store.set("best:"+u.id,pct);
   const msg=pct==100?"全問正解！すばらしい！":pct>=80?"よくできました！あと少しで満点！":pct>=50?"いい調子！まちがえた所を見直そう。":"大丈夫。説明文を読んでからもう一度やってみよう。";
-  return `<section class="card" style="text-align:center"><div class="score">${s.ok} / ${s.n}</div><p>${msg}</p>
-   <div class="row" style="justify-content:center">${s.wrong.length?`<button class="btn fill" data-act="retryWrong">まちがえた${s.wrong.length}問をやり直す</button>`:""}<button class="btn" data-act="restart">はじめから</button><button class="btn ghost" data-m="flow">説明を読む</button></div></section>`+uStatLine(u);
+  return `<section class="card qres" style="text-align:center"><div class="score">${s.ok} / ${s.n}</div><p>${msg}</p>
+   <div class="row" style="justify-content:center">${s.wrong.length?`<button class="btn fill" data-act="retryWrong">まちがえた${s.wrong.length}問をやり直す</button>`:""}<button class="btn" data-act="restart">はじめから</button><button class="btn ghost" data-m="flow">解説にもどる</button>${nextUnit()}</div></section>`;
 }
 function quiz(u){
   if(!qz||qz.u!==u.id)startQuiz(u);
@@ -3170,20 +3245,22 @@ const ABC_KEY="gamba_sc_status_v1";
 const abcAll=()=>{try{return JSON.parse(localStorage.getItem(ABC_KEY)||"{}")}catch(e){return {}}};
 function setABC(id,g){const a=abcAll();if(a[id]===g)delete a[id];else a[id]=g;try{localStorage.setItem(ABC_KEY,JSON.stringify(a))}catch(e){}}
 function markRead(u,si,on){const r=store.get("read:"+u.id,[]);const i=r.indexOf(si);if(on&&i<0)r.push(si);else if(!on&&i>=0)r.splice(i,1);store.set("read:"+u.id,r)}
-function saveMini(u,sec,ok,n){const k="mini:"+u.id;const m=store.get(k,{});const key=sec==null?"u":String(sec);const pct=Math.round(ok/n*100);if(m[key]==null||pct>m[key]){m[key]=pct;store.set(k,m)}}
+function saveMini(u,sec,ok,n){const k="mini:"+u.id;const m=store.get(k,{});const key=sec==null?"u":String(sec);const pct=Math.round(ok/n*100);if(m[key]==null||pct>m[key]){m[key]=pct;store.set(k,m)}
+  if(sec!=null){const b=document.querySelector(`.secmini[data-sec="${sec}"]`);if(b)b.textContent=miniLabel(u,sec)}refreshStat(u)}
+function refreshStat(u){document.querySelectorAll(".ustat").forEach(e=>e.outerHTML=uStatLine(u))}
 function uProg(u){const r=store.get("read:"+u.id,[]).filter(i=>i<u.flow.length).length, nf=u.flow.length;
   const m=store.get("mini:"+u.id,{}), mv=Object.values(m), mini=mv.length?Math.max(...mv):null, best=store.get("best:"+u.id,null);
-  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,abc:abcAll()[u.id]||""}}
+  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,abc:abcAll()[u.abc||u.id]||""}}
 function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span><span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
 function prog(){
   const ps=UNITS.map(uProg), done=ps.filter(p=>p.pct>=100).length, started=ps.filter(p=>p.pct>0).length, a=ps.filter(p=>p.abc==="a").length;
   return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
-  <div class="sumtotal"><div><b>${done}</b>完了した単元</div><div><b>${started}</b>始めた単元</div><div><b>${a}</b>A（OK）の単元</div><div><b>${UNITS.length}</b>新しい形の単元（全19）</div></div>`+
+  <div class="sumtotal"><div><b>${done}</b>完了した単元</div><div><b>${started}</b>始めた単元</div><div><b>${a}</b>A（OK）の単元</div><div><b>${UNITS.length}</b>全部の単元</div></div>`+
   GROUPS.map(([n,f])=>{const us=UNITS.map((u,i)=>[u,i]).filter(([u])=>f(u));
    const lg=(typeof LEGACY!=="undefined"?LEGACY:[]).filter(u=>f(u)&&!UNITS.some(x=>x.id===u.id)), ab=abcAll();
    const rows=[...us.map(x=>[x[0].no,x]),...lg.map(u=>[u.no,u])].sort((a,b)=>a[0]-b[0]).map(r=>r[1]);
-   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">SC-${u.id.slice(2)} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="4" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
-    return `<tr><td><button class="ubtn" data-u="${i}">SC-${u.id.slice(2)} ${esc(u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
+   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">${esc(codeOf(u))} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="4" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
+    return `<tr><td><button class="ubtn" data-u="${i}" title="${esc(u.title)}" style="min-width:6.5em">${u.no}. ${esc(u.short||u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.abc||u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
   `<p class="howto">A＝OK　B＝要復習　C＝何度も。</p>`;
 }
 const VIEWS={flow,quiz,terms,prog};
@@ -3191,14 +3268,14 @@ function render(scroll){
   const u=UNITS[st.u];
   renderTabs();
   $("#main").innerHTML=VIEWS[st.m](u);
-  document.querySelectorAll("[data-sim]").forEach(el=>{try{SIMS[el.dataset.sim].init(el)}catch(e){console.error(e)}});
-  const sheetOK=st.m==="flow";
+  document.querySelectorAll("[data-sim]").forEach(el=>{try{SIMS[el.dataset.sim].init(el)}catch(e){console.error(e)}});hsInit();
+  const sheetOK=st.m==="flow";$("#miniBtn").classList.toggle("hide",st.m==="quiz"||st.m==="prog");
   $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
   document.body.classList.toggle("sheet",st.sheet&&sheetOK);
   const hs=st.m==="prog"?"prog":u.id.toLowerCase()+"-"+st.m; if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs);
   store.set("last",{u:st.u,m:st.m});
-  if(scroll)window.scrollTo({top:0});
   const sel=document.querySelector(".units [aria-selected=true]");if(sel)sel.scrollIntoView({block:"nearest",inline:"nearest"});
+  if(scroll)window.scrollTo({top:document.querySelector("header").offsetHeight}); /* 単元・タブを選んだら本文の先頭へ */
 }
 function setSheet(on){st.sheet=on;document.querySelectorAll(".rs.open").forEach(e=>e.classList.remove("open"));
   $("#sheetBtn").textContent=on?"赤シート ON":"赤シート OFF";$("#openAll").classList.toggle("hide",!on);document.body.classList.toggle("sheet",on)}
@@ -3221,20 +3298,20 @@ document.addEventListener("click",e=>{
   if(!el)return;
   const d=el.dataset, u=UNITS[st.u];
   if(d.era!=null){st.era=+d.era;render();return}
-  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog")st.m="flow";render(true);return}
+  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog"||d.to)st.m="flow";render(true);return}
   if(d.m){e.preventDefault();st.m=d.m;render(true);return}
   if(d.abc){const [id,g]=d.abc.split(":");setABC(id,g);render();return}
   if(d.qm){startQuiz(u,null,d.qm);render();return}
   if(d.mt!=null){const [k,j]=d.mt.split(":").map(Number),x=mt.items[k];if(x.ans!=null)return;x.ans=x.ch[j];const good=x.ans===ansOf(x.q);const sc=$("#popBox").scrollTop;miniRender(u);$("#popBox").scrollTop=sc;if(good)burst(e.clientX,e.clientY);return}
   if(d.ans!=null){const [i,k]=d.ans.split(":").map(Number);if(qz.ans[i]!=null)return;qz.ans[i]=qz.ch[i][k];
-    const n=qz.order.indexOf(i)+1;document.getElementById("q"+i).outerHTML=qItem(u,i,n);$("#qhead").innerHTML=qHead(u);$("#qres").innerHTML=qResult(u);return}
+    const n=qz.order.indexOf(i)+1;document.getElementById("q"+i).outerHTML=qItem(u,i,n);$("#qhead").innerHTML=qHead(u);$("#qres").innerHTML=qResult(u);refreshStat(u);renderTabs();return}
   switch(d.act){
     case "restart":startQuiz(u,null,qz.mode);render(true);return;
     case "retryWrong":startQuiz(u,qStat(u).wrong,qz.mode);render(true);return;
     case "close":closePop();return;
     case "mini":miniOpen(u,d.sec!=null?+d.sec:null);return;
     case "voice":voOpen(u,+d.sec);return;
-    case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";const sl=document.querySelector(".ustat");if(sl)sl.outerHTML=uStatLine(u);renderTabs();return}
+    case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";refreshStat(u);renderTabs();return}
     case "zoom":$("#popBox").innerHTML=`<div style="overflow:auto;max-height:72vh;border-radius:10px"><img src="${el.src}" alt="" style="width:200%;max-width:none;display:block"></div><p class="howto">指で動かして見られます。</p><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");return;
   }
   if(d.act==="img")return;
@@ -3254,7 +3331,7 @@ document.addEventListener("change",e=>{
     const url=c.toDataURL("image/jpeg",.82); if(!store.set("img:"+u.id,url))toast("保存できませんでした（容量オーバー）");render()};im.src=fr.result};
   fr.readAsDataURL(e.target.files[0]);
 });
-window.addEventListener("hashchange",()=>{if(location.hash==="#prog"){if(st.m!=="prog"){st.m="prog";render(true)}return}const m=location.hash.slice(1).match(/^(?:sc|SC)(\d+)(?:-(\w+))?$/);if(!m)return;const i=UNITS.findIndex(u=>u.no==m[1]);if(i>=0&&(i!==st.u||(m[2]&&m[2]!==st.m))){st.u=i;st.era=null;if(m[2])st.m=m[2];render(true)}});
+window.addEventListener("hashchange",()=>{if(location.hash==="#prog"){if(st.m!=="prog"){st.m="prog";render(true)}return}const m=location.hash.slice(1).match(/^[a-z]+(\d+)(?:-(\w+))?$/i);if(!m)return;const i=UNITS.findIndex(u=>u.no==m[1]);if(i>=0&&(i!==st.u||(m[2]&&m[2]!==st.m))){st.u=i;st.era=null;if(m[2])st.m=m[2];render(true)}});
 if(!h){const l=store.get("last",null);if(l&&UNITS[l.u]){st.u=l.u;st.m=MODES.some(x=>x[0]===l.m)?l.m:"flow"}}
 render();
 }

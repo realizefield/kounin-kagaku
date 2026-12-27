@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>高認 科学と人間生活 GAMBA</title>
-<meta name="claude:search" content="高卒認定試験「科学と人間生活」の学習ページ。四国めたんの音声解説と図解で重要ポイントをつかみ、赤シートで重要語句を隠して覚え、4択のミニテストですぐに演習。単元ごとの進捗がわかる。">
+<title>科学と人間生活</title>
+<meta name="claude:search" content="「科学と人間生活」の学習ページ。四国めたんの音声解説と図解で重要ポイントをつかみ、赤シートで重要語句を隠して覚え、4択のミニテストですぐに演習。単元ごとの進捗がわかる。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -216,8 +216,8 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 </head>
 <body>
 <header><div class="in">
-  <h1>高認 科学と人間生活 GAMBA</h1>
-  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="../pdf/kagaku-kakunin-text.pdf" target="_blank" download>📄 確認テキスト（PDF）</a>　<a class="txtlink" href="../pdf/kagaku-ensyu-text.pdf" target="_blank" download>📝 演習テキスト（PDF）</a>　<a class="txtlink" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← 高認メニュー</a></p>
+  <h1>科学と人間生活</h1>
+  <p class="lead">🔊めたんの音声解説と図でつかむ → 赤シートで覚える → 4択ですぐ演習。わからない言葉はタップ！　<a class="txtlink" href="#prog" data-m="prog">📊 進捗</a>　<a class="txtlink" href="../pdf/kagaku-kakunin-text.pdf" target="_blank" download>📄 確認テキスト（PDF）</a>　<a class="txtlink" href="../pdf/kagaku-ensyu-text.pdf" target="_blank" download>📝 演習テキスト（PDF）</a>　<a class="txtlink" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></p>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -312,7 +312,7 @@ function miniRender(u){
   const done=mt.items.filter(x=>x.ans!=null),ok=done.filter(x=>x.ans===ansOf(x.q)).length,n=mt.items.length;
   $("#popBox").innerHTML=`<span class="chip">ミニテスト</span><h4 style="font-size:21px">${esc(mt.title)}</h4><p class="rd">${n}問をいっぺんに。答えをタップしよう。</p>`+
    mt.items.map((x,k)=>{const q=x.q,A=ansOf(q),d=x.ans!=null;
-    return `<div class="mtq"><p class="q">${k+1}. ${q.t==="n"?`<span class="qtype">高認形式</span> `:""}${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>
+    return `<div class="mtq"><p class="q">${k+1}. ${q.t==="n"?`<span class="qtype">試験形式</span> `:""}${esc(q.q)}</p><div class="choices">${x.ch.map((c,j)=>{let cl="";if(d){if(c===A)cl="ok";else if(c===x.ans)cl="ng"}return `<button class="${cl}" data-mt="${k}:${j}" ${d?"disabled":""}><b>${"アイウエ"[j]}</b>${esc(c)}</button>`}).join("")}</div>
     ${d?`<div class="fb ${x.ans===A?"ok":"ng"}"><strong>${x.ans===A?"⭕ 正解！":"✖ 正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}</div>`:""}</div>`}).join("")+
    (done.length===n?(saveMini(u,mt.sec,ok,n),"")+`<div class="card" style="text-align:center;margin-top:12px"><div class="score">${ok} / ${n}</div><p>${ok===n?"全問正解！すばらしい！":ok>=n*0.6?"いい調子！":"説明をもう一度読んでみよう。"}</p></div>`:"")+
    `<div class="row" style="justify-content:flex-end;margin-top:10px">${done.length===n?`<button class="btn" data-act="mini" ${mt.sec!=null?`data-sec="${mt.sec}"`:""}>別の問題でもう一度</button>`:""}<button class="btn fill" data-act="close">とじる</button></div>`;
@@ -398,7 +398,7 @@ function nextBtn(m,t){return `<div class="row" style="justify-content:center;mar
 let qz=null;
 const ansOf=q=>q.a!=null?q.c[q.a]:q.c[0];
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const QM=[["all","ぜんぶ"],["b","基本の一問一答"],["n","高認形式"]];
+const QM=[["all","ぜんぶ"],["b","基本の一問一答"],["n","試験形式"]];
 /* 全問を1ページに並べる。タップするとその場で○×と解説が出る */
 function startQuiz(u,list,mode){
   mode=mode||(qz&&qz.u===u.id&&qz.mode)||"all";
@@ -409,7 +409,7 @@ function startQuiz(u,list,mode){
 function qItem(u,i,n){
   const q=u.quiz[i],A=ansOf(q),my=qz.ans[i],done=my!=null;
   return `<section class="card" id="q${i}"><div class="qhead"><span>第${n}問</span>${done?`<span>${my===A?"⭕":"✖"}</span>`:""}</div>
-   ${q.t==="n"?`<span class="qtype">高認形式</span>`:""}<p class="q">${esc(q.q)}</p>
+   ${q.t==="n"?`<span class="qtype">試験形式</span>`:""}<p class="q">${esc(q.q)}</p>
    <div class="choices">${qz.ch[i].map((c,k)=>{let cl="";if(done){if(c===A)cl="ok";else if(c===my)cl="ng"}return `<button class="${cl}" data-ans="${i}:${k}" ${done?"disabled":""}><b>${"アイウエ"[k]}</b>${esc(c)}</button>`}).join("")}</div>
    ${done?`<div class="fb ${my===A?"ok":"ng"}"><strong>${my===A?"⭕ 正解！":"✖ ざんねん。正解は「"+esc(A)+"」"}</strong><br>${esc(q.e||"")}${TERMS[A]?` <span class="gl" data-k="${esc(A)}" tabindex="0">くわしく</span>`:""}</div>`:""}
   </section>`;

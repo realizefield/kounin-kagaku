@@ -33,6 +33,10 @@ h1{font-size:clamp(24px,5vw,34px);line-height:1.15;margin:0 0 4px;font-weight:90
 .hpdf{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
 .hbtn{flex:none;display:inline-flex;align-items:center;min-height:40px;padding:2px 12px;border:1.5px solid rgba(255,255,255,.6);border-radius:10px;color:#fff;font-weight:700;font-size:13.5px;line-height:1.3;text-decoration:none;white-space:nowrap}
 @media(max-width:600px){.hpdf .hbtn{flex:1 0 auto;justify-content:center;padding:2px 8px;font-size:13px}}
+.pbox{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0 0}.pbox b{flex:1 0 100%;font-size:14px;line-height:1.4;color:var(--sub)}.pbox small{font-weight:500}
+.pbox>span{flex:1 0 100%;font-size:13.5px;color:var(--sub);text-align:right}.pbox i{font-style:normal}.pbox i a{color:var(--green);font-weight:700;display:inline-block;padding:6px 4px}
+.pbox>a{flex:1 1 0;display:grid;place-items:center;text-align:center;min-height:52px;padding:6px 8px;border:2px solid var(--green);border-radius:12px;background:var(--paper);color:var(--green);font-weight:900;font-size:15px;line-height:1.35;text-decoration:none}.pbox>a.t{background:var(--greenbg)}.pbox>a small{display:block;font-size:12px;color:var(--sub)}
+@media(max-width:600px){.pbox{gap:6px}.pbox>a{font-size:14px;padding:6px 4px}}
 .units{display:grid;gap:6px;padding-bottom:12px}
 .erarow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .eratabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}

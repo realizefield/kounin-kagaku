@@ -12,6 +12,8 @@
    音声：VOICEVOX:四国めたん（tools/gen-audio.js）
    ========================================================= */
 
+/* 単元ごとのプリント（print/ のPDF。tools/print で作る）のボタンを出す */
+const PRINTS = 1;
 const TERMS = {};
 const UNITS = [];
 const SIMS = {};

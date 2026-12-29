@@ -12,6 +12,8 @@ fs.writeFileSync(__dirname+"/index.html",a.replace('/*__DATA__*/',()=>au+d+ru));
 /* チェック：説明のない語句、選択肢の重複 */
 eval(d.replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1");
+/* print/ のPDFがそろっているか（data.js の PRINTS がある科目だけ） */
+if(typeof PRINTS!=="undefined")for(const u of U)for(const k of["text","test","ans"]){const f=`/print/${k}_u${String(u.no).padStart(2,"0")}.pdf`;if(!fs.existsSync(__dirname+f))console.log("PDFがありません",f)}
 const miss=new Set(),strs=[];(function w(o){if(typeof o==="string")strs.push(o);else if(o&&typeof o==="object")Object.values(o).forEach(w)})(U);
 (strs.join("\n").match(/\[\[(.+?)\]\]|\(\((.+?)\)\)/g)||[]).forEach(m=>{const x=m.slice(2,-2).split("=");const k=x[1]||strip(x[0]);if(!T[k])miss.add(k)});
 console.log('missing',[...miss]);

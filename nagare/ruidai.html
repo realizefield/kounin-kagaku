@@ -145,7 +145,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .exam::before{content:"テストに出る！";display:block;font-weight:900;color:var(--gold);font-size:13px}
 .qtype{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;background:light-dark(#fbf1dc,#3a301c);color:var(--gold);margin-bottom:6px}
 .q{white-space:pre-line}
-.qsticky{position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 1px}
+.qsticky{position:sticky;top:64px;z-index:4;pointer-events:none;background:var(--bg);padding:6px 0 1px}
 .fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
 .sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
 /* 赤シートボタン */
@@ -216,6 +216,16 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum{margin-top:10px}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
+/* 動く解説 */
+body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
+.vofig{max-width:600px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:2px solid var(--line);line-height:0}.vofig svg{display:block;width:100%;height:auto}
+.vo.mov .vosub{max-width:600px;margin:0 auto;min-height:5.4em;font-size:18px;line-height:1.75;padding:10px 14px}
+.movbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:0 0 16px;line-height:1.5}
+.movbtn>i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:light-dark(#fff,#24232b);font-style:normal;font-size:22px;padding-left:4px}
+/* 動く図の黒板の行（.kln.pop）が、このページの .pop で消えないようにする */
+.kov .kln.pop{position:static;display:block;z-index:auto;background:none}
+.krmore{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.krmore .btn{font-size:15px;min-height:44px;padding:4px 14px;line-height:1.4}
+.movbtn b{display:block;font-size:19px;color:var(--red)}.movbtn small{display:block;font-size:14px;color:var(--sub)}
 .secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
 .secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
 .card>.vobtn{display:block;width:100%;min-height:46px;margin:0 0 12px;background:var(--greenbg)}
@@ -225,6 +235,50 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
 .kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
 .kp table{margin:4px 0 10px}
+
+/* 練習問題・確認問題・計算トレーニング（mondai/ のある科目だけで使う） */
+:root{--blue:light-dark(#2d6cc0,#8db9f5);--bluebg:light-dark(#e6f0fc,#1c2a3d)}
+.modes button.ext,.modes a.ext{border-color:var(--gold);color:var(--gold)}
+.modes button.ext[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.modes a{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+@media(min-width:700px){.modes{gap:5px}.modes button,.modes a{padding:6px 11px;font-size:14.5px}}
+@media(max-width:699px){body.m-flow #fmlBtn{display:none}}
+.crumb{font-size:14px;color:var(--sub);margin:18px 0 0}.crumb+h2{margin-top:0}
+.lv{color:var(--gold);font-size:.7em;font-weight:500;white-space:nowrap}
+.mhead{color:var(--gold);font-weight:900;font-size:18px;line-height:1.5;margin:0 0 8px}
+.mlead{background:var(--bluebg);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.85;margin:0 0 12px}
+.mfig{margin:0 0 12px;text-align:center}.mfig img{display:block;max-width:100%;max-height:460px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in}.mfig figcaption{font-size:14px;color:var(--sub);line-height:1.6;margin-top:4px}
+.q4{border-top:1px dashed var(--line);padding:14px 0 10px}.q4:first-of-type{border-top:0}
+.q4 .q{font-size:17.5px;margin:0 0 10px}.q4no{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:14px;font-weight:900;line-height:1.5;padding:1px 12px;margin-right:8px;white-space:nowrap}
+.q4 .choices button{font-size:16px;line-height:1.6}
+.wbl{counter-reset:w;list-style:none;margin:0;padding:0}
+.wbl li{counter-increment:w;padding:8px 0 8px 2.4em;position:relative;line-height:2.4;border-top:1px dashed var(--line)}.wbl li:first-child{border-top:0}
+.wbl li::before{content:"("counter(w)")";position:absolute;left:0;color:var(--red);font-weight:900}
+.wbs{min-width:6.5em;min-height:40px;padding:2px 12px;margin:2px 4px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:900;line-height:1.5;vertical-align:middle;max-width:100%}
+.wbs.cur{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluebg)}
+.wbs.ok{border-color:var(--green);background:var(--greenbg);color:var(--green)}.wbs.ng{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.wbbank{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;background:var(--bg);border:2px dashed var(--gold);border-radius:14px;pointer-events:none}/* AIボタンが語群をよけて動かないように、押せるのは語句だけにする */
+.wbc{pointer-events:auto}@media(max-height:640px){.wbbank{position:static}}
+.wbbank::before{content:"語群";flex:none;align-self:center;font-weight:900;color:var(--gold);font-size:14px}
+.wbc{min-height:44px;padding:4px 14px;border:2px solid var(--blue);border-radius:22px;background:var(--bluebg);color:var(--blue);font-weight:900;line-height:1.4}
+.wbc:disabled{opacity:.3;cursor:default}.wb.solved .wbbank{display:none}
+.wbres{font-weight:900;margin:10px 0 0;min-height:1.9em}.wb.solved{border-color:var(--green)}
+.prob{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}.prob.done{border-color:var(--green)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.phead h3{margin:0;font-size:18px}
+.phead .btn{flex:none;border-color:var(--blue);color:var(--blue);min-height:40px;padding:4px 12px;font-size:14px}
+.given{font-size:16px;line-height:1.8;margin:4px 0 8px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.step{border-top:1px dashed var(--line);padding:10px 0 6px}.step.lock{opacity:.4;pointer-events:none}
+.sq{font-weight:700;font-size:16.5px;line-height:1.7}.sq b{color:var(--red)}
+.how{display:none;background:var(--bluebg);border-radius:10px;padding:6px 12px;font-size:15px;line-height:1.7;margin:6px 0}.how.on{display:block}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:18px;margin:8px 0;font-weight:700}
+.eq input{width:4.6em;font:inherit;font-weight:900;text-align:center;border:2px solid var(--ink);border-radius:6px;padding:2px 4px;background:var(--paper);color:var(--ink);min-height:42px}
+.eq input.ok{border-color:var(--green);background:var(--greenbg)}.eq input.ng{border-color:var(--red);background:var(--redbg)}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sbtn .btn{min-height:42px;padding:4px 12px;font-size:15px}
+.ansbadge{display:none;margin-left:auto;font-weight:900;color:var(--green);border:2px solid var(--green);background:var(--greenbg);border-radius:8px;padding:2px 12px}
+.step.solved .ansbadge{display:inline-block}.step.solved .sbtn .btn{display:none}
+.pfoot{display:none;margin-top:8px;font-weight:900;color:var(--green)}.prob.done .pfoot{display:block}
+.fml{background:var(--bluebg);border-radius:12px;padding:10px 14px;margin:0 0 10px}.fml b{display:block;color:var(--blue);font-size:14px}.fml span{font-size:18px;font-weight:900;line-height:1.6}
+.fab .formula{background:light-dark(#2d6cc0,#25568f);color:#fff;font-size:15px}
 
 /* 会話 */
 .talk{display:grid;gap:8px;margin:2px 0 12px}

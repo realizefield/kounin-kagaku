@@ -4,7 +4,9 @@
 const fs=require('fs'),path=require('path'),{execFileSync}=require('child_process');
 const root=path.join(__dirname,'..');
 const ud=fs.readdirSync(root+'/units').filter(f=>f.endsWith('.js')).sort().map(f=>fs.readFileSync(root+'/units/'+f,'utf8')).join('\n');
-eval((fs.readFileSync(root+'/data.js','utf8')+'\n'+ud).replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS');
+/* 動く解説（anime/uNN.js）の文も、いっしょに作る。ファイル名は U11_m_0.mp3 のように m がつく */
+const an=fs.existsSync(root+'/anime')?fs.readdirSync(root+'/anime').filter(f=>f.endsWith('.js')).sort().map(f=>fs.readFileSync(root+'/anime/'+f,'utf8')).join('\n'):'const ANIME={};';
+eval((fs.readFileSync(root+'/data.js','utf8')+'\n'+ud+'\n'+an).replace(/^const /gm,'var ')+';global.T=TERMS;global.U=UNITS;global.AM=ANIME');
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
 /* ↓ app.html の sayText / sentences と同じ処理 */
 function sayText(x){ /* 読み上げ用：[[語句]]は語句の読み、{漢字:よみ}はよみに。直しは data.js の SAYFIX */
@@ -18,6 +20,7 @@ const mfPath=root+'/audio/manifest.json';fs.mkdirSync(root+'/audio',{recursive:t
 const old=fs.existsSync(mfPath)?JSON.parse(fs.readFileSync(mfPath,'utf8')):{};
 const mf={};const jobs=[];
 U.forEach(u=>u.flow.forEach((s,si)=>{sentences(s).forEach((x,i)=>{const txt=(x.label?x.label+"。":"")+sayText(x.t);const f=`${u.id}_${si}_${i}.mp3`;mf[f]=txt;if(old[f]!==txt||!fs.existsSync(root+'/audio/'+f))jobs.push([f,txt])})}));
+U.forEach(u=>((AM[u.no]||{}).lines||[]).forEach((x,i)=>{const txt=sayText(x.say||x.t);const f=`${u.id}_m_${i}.mp3`;mf[f]=txt;if(old[f]!==txt||!fs.existsSync(root+'/audio/'+f))jobs.push([f,txt])}));
 (async()=>{let n=0;const N=jobs.length;console.log('jobs',N);
   const work=async()=>{while(jobs.length){const [f,txt]=jobs.shift();
     const q=await (await fetch(`${API}/audio_query?speaker=${SPK}&text=${encodeURIComponent(txt)}`,{method:'POST'})).json();

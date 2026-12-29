@@ -145,7 +145,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .exam::before{content:"テストに出る！";display:block;font-weight:900;color:var(--gold);font-size:13px}
 .qtype{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:0 8px;background:light-dark(#fbf1dc,#3a301c);color:var(--gold);margin-bottom:6px}
 .q{white-space:pre-line}
-.qsticky{position:sticky;top:64px;z-index:4;background:var(--bg);padding:6px 0 1px}
+.qsticky{position:sticky;top:64px;z-index:4;pointer-events:none;background:var(--bg);padding:6px 0 1px}
 .fig2{margin:12px 0 4px;background:var(--bg);border-radius:12px;padding:10px}.fig2 figcaption{font-weight:900;font-size:15px}.kei{display:block;width:100%;min-width:520px;height:auto}.kei text{cursor:pointer}
 .sumimg{cursor:zoom-in;display:block;width:100%;height:auto;border-radius:12px;margin:4px 0 12px;border:1px solid var(--line)}
 /* 赤シートボタン */
@@ -216,6 +216,16 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .vosum{margin-top:10px}
 .vosum h5{font-size:17px;margin:12px 0 6px}
 @media(prefers-reduced-motion:reduce){.vopop,.votbl tr{animation:none}}
+/* 動く解説 */
+body:has(.vo.mov.on,.kov) #gamba-ai-host{display:none!important} /* 小さい画面で、ボタンに重なるため */
+.vofig{max-width:600px;margin:0 auto 10px;border-radius:16px;overflow:hidden;border:2px solid var(--line);line-height:0}.vofig svg{display:block;width:100%;height:auto}
+.vo.mov .vosub{max-width:600px;margin:0 auto;min-height:5.4em;font-size:18px;line-height:1.75;padding:10px 14px}
+.movbtn{display:flex;align-items:center;gap:14px;width:100%;text-align:left;background:var(--paper);border:3px solid var(--red);border-radius:16px;padding:12px 16px;margin:0 0 16px;line-height:1.5}
+.movbtn>i{flex:none;display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--red);color:light-dark(#fff,#24232b);font-style:normal;font-size:22px;padding-left:4px}
+/* 動く図の黒板の行（.kln.pop）が、このページの .pop で消えないようにする */
+.kov .kln.pop{position:static;display:block;z-index:auto;background:none}
+.krmore{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 12px}.krmore .btn{font-size:15px;min-height:44px;padding:4px 14px;line-height:1.4}
+.movbtn b{display:block;font-size:19px;color:var(--red)}.movbtn small{display:block;font-size:14px;color:var(--sub)}
 .secbtns{display:grid;grid-template-columns:1.5fr 1fr;gap:8px;margin-top:12px}
 .secbtns .btn{min-height:48px;font-size:16px;padding:4px 8px}
 .card>.vobtn{display:block;width:100%;min-height:46px;margin:0 0 12px;background:var(--greenbg)}
@@ -225,6 +235,50 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 .kp{margin-top:10px;border:1px solid var(--line);border-radius:12px;padding:4px 12px}
 .kp summary{cursor:pointer;font-weight:900;color:var(--green);min-height:40px;display:flex;align-items:center}
 .kp table{margin:4px 0 10px}
+
+/* 練習問題・確認問題・計算トレーニング（mondai/ のある科目だけで使う） */
+:root{--blue:light-dark(#2d6cc0,#8db9f5);--bluebg:light-dark(#e6f0fc,#1c2a3d)}
+.modes button.ext,.modes a.ext{border-color:var(--gold);color:var(--gold)}
+.modes button.ext[aria-selected=true]{background:var(--red);border-color:var(--red);color:#fff}
+.modes a{flex:none;border:2px solid var(--line);background:var(--paper);border-radius:999px;padding:6px 14px;font-weight:700;font-size:15px;min-height:44px;text-decoration:none;display:inline-flex;align-items:center}
+@media(min-width:700px){.modes{gap:5px}.modes button,.modes a{padding:6px 11px;font-size:14.5px}}
+@media(max-width:699px){body.m-flow #fmlBtn{display:none}}
+.crumb{font-size:14px;color:var(--sub);margin:18px 0 0}.crumb+h2{margin-top:0}
+.lv{color:var(--gold);font-size:.7em;font-weight:500;white-space:nowrap}
+.mhead{color:var(--gold);font-weight:900;font-size:18px;line-height:1.5;margin:0 0 8px}
+.mlead{background:var(--bluebg);border-radius:12px;padding:10px 14px;font-size:15.5px;line-height:1.85;margin:0 0 12px}
+.mfig{margin:0 0 12px;text-align:center}.mfig img{display:block;max-width:100%;max-height:460px;height:auto;margin:0 auto;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:zoom-in}.mfig figcaption{font-size:14px;color:var(--sub);line-height:1.6;margin-top:4px}
+.q4{border-top:1px dashed var(--line);padding:14px 0 10px}.q4:first-of-type{border-top:0}
+.q4 .q{font-size:17.5px;margin:0 0 10px}.q4no{display:inline-block;background:var(--red);color:#fff;border-radius:999px;font-size:14px;font-weight:900;line-height:1.5;padding:1px 12px;margin-right:8px;white-space:nowrap}
+.q4 .choices button{font-size:16px;line-height:1.6}
+.wbl{counter-reset:w;list-style:none;margin:0;padding:0}
+.wbl li{counter-increment:w;padding:8px 0 8px 2.4em;position:relative;line-height:2.4;border-top:1px dashed var(--line)}.wbl li:first-child{border-top:0}
+.wbl li::before{content:"("counter(w)")";position:absolute;left:0;color:var(--red);font-weight:900}
+.wbs{min-width:6.5em;min-height:40px;padding:2px 12px;margin:2px 4px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);font-weight:900;line-height:1.5;vertical-align:middle;max-width:100%}
+.wbs.cur{border-color:var(--blue);box-shadow:0 0 0 3px var(--bluebg)}
+.wbs.ok{border-color:var(--green);background:var(--greenbg);color:var(--green)}.wbs.ng{border-color:var(--red);background:var(--redbg);color:var(--red)}
+.wbbank{position:sticky;bottom:calc(74px + env(safe-area-inset-bottom));z-index:3;display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;padding:10px;background:var(--bg);border:2px dashed var(--gold);border-radius:14px;pointer-events:none}/* AIボタンが語群をよけて動かないように、押せるのは語句だけにする */
+.wbc{pointer-events:auto}@media(max-height:640px){.wbbank{position:static}}
+.wbbank::before{content:"語群";flex:none;align-self:center;font-weight:900;color:var(--gold);font-size:14px}
+.wbc{min-height:44px;padding:4px 14px;border:2px solid var(--blue);border-radius:22px;background:var(--bluebg);color:var(--blue);font-weight:900;line-height:1.4}
+.wbc:disabled{opacity:.3;cursor:default}.wb.solved .wbbank{display:none}
+.wbres{font-weight:900;margin:10px 0 0;min-height:1.9em}.wb.solved{border-color:var(--green)}
+.prob{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin:0 0 16px}.prob.done{border-color:var(--green)}
+.phead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:4px}.phead h3{margin:0;font-size:18px}
+.phead .btn{flex:none;border-color:var(--blue);color:var(--blue);min-height:40px;padding:4px 12px;font-size:14px}
+.given{font-size:16px;line-height:1.8;margin:4px 0 8px;background:var(--bg);border-radius:10px;padding:8px 12px}
+.step{border-top:1px dashed var(--line);padding:10px 0 6px}.step.lock{opacity:.4;pointer-events:none}
+.sq{font-weight:700;font-size:16.5px;line-height:1.7}.sq b{color:var(--red)}
+.how{display:none;background:var(--bluebg);border-radius:10px;padding:6px 12px;font-size:15px;line-height:1.7;margin:6px 0}.how.on{display:block}
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:18px;margin:8px 0;font-weight:700}
+.eq input{width:4.6em;font:inherit;font-weight:900;text-align:center;border:2px solid var(--ink);border-radius:6px;padding:2px 4px;background:var(--paper);color:var(--ink);min-height:42px}
+.eq input.ok{border-color:var(--green);background:var(--greenbg)}.eq input.ng{border-color:var(--red);background:var(--redbg)}
+.sbtn{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.sbtn .btn{min-height:42px;padding:4px 12px;font-size:15px}
+.ansbadge{display:none;margin-left:auto;font-weight:900;color:var(--green);border:2px solid var(--green);background:var(--greenbg);border-radius:8px;padding:2px 12px}
+.step.solved .ansbadge{display:inline-block}.step.solved .sbtn .btn{display:none}
+.pfoot{display:none;margin-top:8px;font-weight:900;color:var(--green)}.prob.done .pfoot{display:block}
+.fml{background:var(--bluebg);border-radius:12px;padding:10px 14px;margin:0 0 10px}.fml b{display:block;color:var(--blue);font-size:14px}.fml span{font-size:18px;font-weight:900;line-height:1.6}
+.fab .formula{background:light-dark(#2d6cc0,#25568f);color:#fff;font-size:15px}
 
 /* 会話 */
 .talk{display:grid;gap:8px;margin:2px 0 12px}
@@ -246,7 +300,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <header><div class="in">
   <div class="htop"><h1>{{title}}</h1><a class="hbtn" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></div>
   <p class="lead">🔊 音声と図で理解 → 赤シート → 4択ですぐ演習</p>
-  <div class="hpdf"><a class="hbtn" href="{{pdfKakunin}}" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="{{pdfEnsyu}}" target="_blank" download>📝 演習テキスト PDF</a><a class="hbtn hide" id="ruidai" href="ruidai.html">✍️ 過去問類題 400問</a></div>
+  <div class="hpdf"><a class="hbtn" href="{{pdfKakunin}}" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="{{pdfEnsyu}}" target="_blank" download>📝 演習テキスト PDF</a><a class="hbtn hide" id="printAll" href="print/all.pdf" target="_blank">🖨 全単元プリント</a><a class="hbtn hide" id="ruidai" href="ruidai.html">✍️ 過去問類題 400問</a></div>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -256,6 +310,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 </div>
 <div class="fab" id="fab">
   <button class="sub hide" id="openAll">ぜんぶめくる</button>
+  <button class="formula hide" id="fmlBtn" data-act="formula">🧮 計算の公式</button>
   <button class="main" id="sheetBtn">赤シート OFF</button>
   <button class="mini" id="miniBtn" data-act="mini">✏️ ミニテスト</button>
 </div>
@@ -269,7 +324,6 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <script>
 {
 const $=s=>document.querySelector(s);
-if(typeof RUIDAI!=="undefined")$("#ruidai").classList.remove("hide"); /* 年度別の類題：ruidai/ がある科目だけ */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
 const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");
@@ -282,7 +336,11 @@ function fmt(s){
 const store={get(k,d){try{const v=localStorage.getItem("{{store}}:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("{{store}}:"+k,JSON.stringify(v));return true}catch(e){return false}}};
 function toast(t){const el=$("#toast");el.textContent=t;el.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove("on"),1600)}
 
-const MODES=[["flow","解説"],["quiz","4択テスト"],["terms","用語"],["prog","進捗"]];
+/* 練習問題・確認問題・計算トレーニング・プリント：mondai/uNN.js がある科目だけに出る */
+const HASM=typeof MONDAI!=="undefined", mon=u=>HASM&&MONDAI[u.no]||null, hasCalc=u=>!!(mon(u)&&mon(u).calc);
+const MODES=[["flow","解説"],...(HASM?[["calc","計算トレーニング"]]:[]),["quiz","4択テスト"],["terms","用語"],...(HASM?[["practice","📝 練習問題"],["check","📋 確認問題"]]:[]),["prog","進捗"]];
+if(HASM)$("#printAll").classList.remove("hide");
+if(typeof RUIDAI!=="undefined")$("#ruidai").classList.remove("hide"); /* 年度別の類題：ruidai/ がある科目だけ */
 let st={u:0,m:"flow",sheet:false,era:null};
 const h=(location.hash||"").slice(1).match(/^[a-z]+(\d+)(?:-(\w+))?$|^(prog)$/i);
 if(h){if(h[3])st.m="prog";else{const i=UNITS.findIndex(u=>u.no==h[1]);if(i>=0)st.u=i;if(h[2]&&MODES.some(m=>m[0]==h[2]))st.m=h[2]}}
@@ -293,7 +351,7 @@ function renderTabs(){
   const gs=GROUPS.filter(([n,f])=>UNITS.some(f)), cur=gs.findIndex(([n,f])=>f(UNITS[st.u])), sel=st.era!=null&&st.era<gs.length?st.era:cur;
   $("#units").innerHTML=`<div class="eratabs" role="tablist" aria-label="分野">${gs.map(([n],k)=>`<button role="tab" data-era="${k}" aria-selected="${k===sel}">${n}${k===cur&&k!==sel?"<i>●</i>":""}</button>`).join("")}</div>`+
     `<div class="erarow">${UNITS.map((u,i)=>gs[sel][1](u)?btn(u,i):"").join("")}</div>`;
-  $("#modes").innerHTML=MODES.map(([k,n])=>`<button role="tab" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`).join("");
+  $("#modes").innerHTML=MODES.filter(([k])=>k!=="calc"||hasCalc(UNITS[st.u])).map(([k,n])=>`<button role="tab" class="${k==="practice"||k==="check"?"ext":""}" aria-selected="${k==st.m}" data-m="${k}">${n}</button>`+(k==="check"?`<a class="ext" href="print/u${String(UNITS[st.u].no).padStart(2,"0")}.pdf" target="_blank">🖨 プリント</a>`:"")).join("");
 }
 /* 単元ごとのテキストと確認テスト（PDFを開いて、そのまま見たり印刷したりできる）。print/test_uNN.pdf がある科目だけ */
 function printBox(){const el=$("#pbox"),on=typeof PRINTS!=="undefined";el.classList.toggle("hide",!on);if(!on)return;
@@ -302,7 +360,9 @@ function printBox(){const el=$("#pbox"),on=typeof PRINTS!=="undefined";el.classL
   const n=String(UNITS[st.u].no).padStart(2,"0"),a=(k,t,s,c="")=>`<a class="${c}" href="print/${k}_u${n}.pdf" target="_blank" rel="noopener">${t}<small>${s}</small></a>`;
   el.innerHTML=`<b>🖨 単元${UNITS[st.u].no}のプリント <small>（押すと開きます。見るだけでも、印刷もできます）</small></b>`+a("text","📖 テキスト","説明と4択","t")+a("test","📝 確認テスト","10問・A4 1枚","t")+a("ans","✅ 答え","解説つき")+al}
 const codeOf=u=>u.label||u.id.replace(/(\d+)$/,"-$1"); /* PDFテキストと同じ番号（BL-01・SC-05 など） */
-function head(u){return `<h2><small style="font-size:.6em;color:var(--green)">単元${u.no}</small>　${esc(u.title)}</h2><p class="meta">${esc(codeOf(u))}　${esc(u.field)}　${"★".repeat(u.lv||1)}${"☆".repeat(3-(u.lv||1))}</p>${uStatLine(u)}`}
+const lv=u=>"★".repeat(u.lv||1)+"☆".repeat(3-(u.lv||1));
+function head(u){if(HASM)return `<h2>第${u.no}講　${esc(u.title)}</h2><p class="meta">${esc(codeOf(u))}　${esc(u.field)}　${lv(u)}</p>${uStatLine(u)}`;
+  return `<h2><small style="font-size:.6em;color:var(--green)">単元${u.no}</small>　${esc(u.title)}</h2><p class="meta">${esc(codeOf(u))}　${esc(u.field)}　${"★".repeat(u.lv||1)}${"☆".repeat(3-(u.lv||1))}</p>${uStatLine(u)}`}
 
 /* ----- 流れで覚える ----- */
 function band(u){return u.flowSteps&&u.flowSteps.length?`<section class="illus"><div class="steps">${u.flowSteps.map(x=>`<div><span>${esc(x)}</span></div>`).join("")}</div></section>`:""}
@@ -315,16 +375,26 @@ function hsInit(){document.querySelectorAll(".ofig").forEach(fg=>{const d=fg.que
   msg.innerHTML=`<b>${esc(h[0])}</b>${h[1]?"<br>"+fmt(h[1]):""}`;msg.classList.add("on")}));
  const all=fg.querySelector(".hsall");if(all)all.addEventListener("click",()=>{const on=all.classList.toggle("on");fg.querySelector(".hsans").classList.toggle("show",on);all.textContent=on?"答えをかくす":"答えを全部見る"})})}
 function simBox(s,u,si){const S=s.sim&&typeof SIMS!=="undefined"&&SIMS[s.sim];return S?`<div class="sim" data-sim="${esc(s.sim)}"><h5>${esc(S.title)}</h5>${S.html}</div>`:""}
+/* 動く解説（anime/uNN.js）：1回押すと、声と絵が最後まで自動で進む */
+const mov=u=>typeof ANIME!=="undefined"&&ANIME[u.no]||null;
+function movBtn(u){const m=mov(u);return m?`<button class="movbtn" data-act="movie"><i>▶</i><span><small>動く解説（音が出ます・自動で進みます）</small><b>${esc(m.title)}</b><small>${esc(m.sub)}</small></span></button>`:""}
+/* 高校生物プログラム（seibutu）の「動く図でくわしく知る」を、このページの上に開く。ANIME[番号].more で指定 */
+function moreBtn(u,si){const m=(mov(u)||{}).more,a=m&&m.secs[si];return a?`<div class="krmore">${a.map(([c,t])=>`<button class="btn" data-kairo="${esc(m.name)}" data-ch="${c}">🔍 動く図でくわしく：${esc(t)}</button>`).join("")}</div>`:""}
+let krLoad=false;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-kairo]");if(!b||window.KAIRO_KIT||krLoad)return;
+  const m=mov(UNITS[st.u]).more;krLoad=true;
+  ["koe.css","kairo/kairo.css"].forEach(f=>{const l=document.createElement("link");l.rel="stylesheet";l.href=m.base+f;document.head.appendChild(l)});
+  const s=document.createElement("script");s.src=m.base+"kairo/kairo.js";s.onload=()=>{krLoad=false;b.click()};s.onerror=()=>{krLoad=false;location.href=m.page};document.head.appendChild(s)});
 function flow(u){
   const rd=store.get("read:"+u.id,[]);
-  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+
+  return head(u)+`<div class="catch">${fmt(u.catch)}</div>`+band(u)+movBtn(u)+
   `<p class="howto">「🔊 音声解説」で、めたんが読み上げます（最後まで聞くと「読んだ」になります）。赤い字は右下の「赤シート」で隠し、タップでめくれます。</p>`+
-  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
+  u.flow.map((s,si)=>`<section class="card"><h3>${esc(s.h)}</h3><button class="btn vobtn" data-act="voice" data-sec="${si}">🔊 音声解説を聞く</button>${moreBtn(u,si)}${talk(s.talk)}${s.p.map(p=>`<p>${fmt(p)}</p>`).join("")}${s.img?`<img class="sumimg" data-act="zoom" src="${esc(s.img)}" alt="${esc(s.imgAlt||s.h)}" loading="lazy">`:""}${figBox(s)}${simBox(s,u,si)}${talk(s.talk2)}${s.fig?`<figure class="fig2"><figcaption>${esc(s.fig.title)}</figcaption><div class="scroll">${s.fig.svg}</div>${s.fig.note?`<p class="howto">${esc(s.fig.note)}</p>`:""}</figure>`:""}${s.point?`<div class="point">${fmt(s.point)}</div>`:""}${s.exam?`<div class="exam">${fmt(s.exam)}</div>`:""}${kpTable(s)}<div class="secbtns"><button class="btn secmini" data-act="mini" data-sec="${si}">${miniLabel(u,si)}</button><button class="btn donebtn ${rd.includes(si)?"on":""}" data-act="done" data-sec="${si}">${rd.includes(si)?"✓ 読んだ":"□ 読んだ"}</button></div></section>`).join("")+
   (u.tables||[]).map(t=>`<section class="card"><h3>${esc(t.title)}</h3><div class="scroll"><table><thead><tr>${t.head.map(x=>`<th>${esc(x)}</th>`).join("")}</tr></thead><tbody>${t.rows.map(r=>`<tr>${r.map(c=>`<td>${fmt(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div></section>`).join("")+
   endBox(u);
 }
 /* 単元のおわり：どの科目も同じ順（ミニテスト → 4択テスト → 次の単元） */
-function endBox(u){return `<section class="card endbox"><h3>この単元の仕上げ</h3><button class="btn goldbtn" data-act="mini">✏️ ミニテスト（5問）</button><button class="btn fill" data-m="quiz">🏁 4択テスト（全${u.quiz.length}問）</button>${nextUnit()}${uStatLine(u)}</section>`}
+function endBox(u){return `<section class="card endbox"><h3>この単元の仕上げ</h3><button class="btn goldbtn" data-act="mini">✏️ ミニテスト（5問）</button><button class="btn fill" data-m="quiz">🏁 4択テスト（全${u.quiz.length}問）</button>${mon(u)?`${hasCalc(u)?`<button class="btn goldbtn" data-m="calc">🧮 計算トレーニング</button>`:""}<button class="btn goldbtn" data-m="practice">📝 練習問題（語群から選ぶ）</button><button class="btn goldbtn" data-m="check">📋 確認問題（全${checkN(u)}問）</button>`:""}${nextUnit()}${uStatLine(u)}</section>`}
 function nextUnit(){const n=UNITS[st.u+1];return n?`<button class="btn ghost" data-u="${st.u+1}" data-to="flow">次の単元へ：${n.no} ${esc(n.short||n.title)} →</button>`:`<button class="btn ghost" data-m="prog">📊 進捗を見る</button>`}
 function miniLabel(u,si){const b=store.get("mini:"+u.id,{})[si];return "✏️ ミニテスト"+(b!=null?` ${b}%`:"")}
 function talk(a){return a?`<div class="talk">${a.map(([w,t])=>`<div class="say ${w==="T"?"t":"s"}"><span class="who2">${w==="T"?"めたん":"ソラ"}</span><p>${fmt(t)}</p></div>`).join("")}</div>`:""}
@@ -359,7 +429,7 @@ function secQs(u,s){
 function miniOpen(u,sec){
   let qs,title;
   if(sec!=null){const s=u.flow[sec];title=s.h;qs=secQs(u,s)}
-  else{title="単元"+u.no+"　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
+  else{title=(HASM?"第"+u.no+"講":"単元"+u.no)+"　"+u.title;qs=shuffle(u.quiz).slice(0,5)}
   mt={u:u.id,sec,title,items:qs.map(q=>({q,ch:q.fixed?q.c.slice():shuffle(q.c),ans:null}))};
   miniRender(u);$("#pop").classList.add("on");$("#popBox").scrollTop=0;
 }
@@ -390,28 +460,42 @@ function sentences(s){const out=[];
   const push=(txt,label)=>{(txt.match(/[^。！？]+[。！？]?/g)||[]).forEach((x,i)=>{if(x.trim())out.push({t:x.trim(),label:i===0?label:""})})};
   s.p.forEach(p=>push(p,""));if(s.point)push(s.point,"ここが大事");if(s.exam)push(s.exam,"テストに出る");return out}
 function voOpen(u,si){
-  const s=u.flow[si];vo={u,si,s,list:sentences(s),i:0,playing:false,shown:[],rate:store.get("rate",1),timers:[]};
-  $("#vo").classList.add("on");document.body.style.overflow="hidden";voRender();voPlay();
+  const m=si==="m"?mov(u):null,s=m?{h:m.title,p:m.lines.map(x=>x.t)}:u.flow[si];vo={u,si,s,mov:m,at:0,list:m?m.lines:sentences(s),i:0,playing:false,shown:[],rate:store.get("rate",1),timers:[]};
+  $("#vo").classList.add("on");$("#vo").classList.toggle("mov",!!m);document.body.style.overflow="hidden";$("#vo").scrollTop=0;voAwake();voRender();voPlay();if(m)voAnim()
 }
-function voClose(){voStop();vo=null;$("#vo").classList.remove("on");document.body.style.overflow=""}
-function voStop(){if(!vo)return;vo.playing=false;vo.timers.forEach(clearTimeout);vo.timers=[];if(vo.au){vo.au.onended=null;vo.au.pause();vo.au=null}if(SYN)SYN.cancel()}
+function voClose(){voStop();vo=null;voAwake();$("#vo").classList.remove("on");document.body.style.overflow=""}
+function voStop(){if(!vo)return;vo.playing=false;vo.timers.forEach(clearTimeout);vo.timers=[];if(vo.au){vo.au.onended=vo.au.onerror=null;vo.au.pause();vo.au=null}if(SYN)SYN.cancel()}
+/* 音声の再生器は1つを使い回す（文ごとに作ると、スマホで2文目から鳴らないことがある） */
+const VOA=new Audio();
+/* 聞いているあいだ、スマホの画面が消えないようにする */
+let voWake=null;
+async function voAwake(){if(!navigator.wakeLock)return;try{if(vo&&!voWake){const w=await navigator.wakeLock.request("screen");if(!vo||voWake)return w.release();voWake=w;w.onrelease=()=>{if(voWake===w)voWake=null}}else if(!vo&&voWake)voWake.release()}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(vo&&!document.hidden)voAwake()});
+/* 動く解説の絵。時計は音声の位置に合わせ、一時停止で絵も止まる */
+const voPaint=()=>{const x=vo.list[vo.i],still=SV.reduce()?99:vo.at;return `<svg viewBox="0 0 480 340" role="img" aria-label="${esc((x.o&&x.o.cap)||strip(x.t))}">${ANIME_DRAW[x.sc](still,AN.prog(x.k,still),x.o||{})}</svg>`};
+function voAnim(){let last=performance.now();const me=vo;requestAnimationFrame(function f(now){if(vo!==me)return;requestAnimationFrame(f);const dt=(now-last)/1000;if(dt<.03)return;last=now;
+  if(!vo.playing||vo.i>=vo.list.length||SV.reduce())return;
+  if(vo.wait)return; /* 音声の読みこみ待ち */
+  vo.at=vo.au&&!vo.au.ended&&!vo.au.paused?Math.max(vo.at,vo.au.currentTime):vo.at+Math.min(dt,.2)*vo.rate;
+  const b=$("#vofig");if(b)b.innerHTML=voPaint()})}
 function voRender(){
   const {s,list,i}=vo, end=i>=list.length, cur=list[Math.min(i,list.length-1)];
   const rows=vo.shown.map(k=>[k,TERMS[k]]);
   $("#voin").innerHTML=`<div class="vohead"><h4>🔊 ${esc(s.h)}</h4><button class="btn ghost" data-vo="close">とじる</button></div>
    <div class="vobar"><i style="width:${Math.min(i,list.length)/list.length*100}%"></i></div>
+   ${end||!vo.mov?"":`<div class="vofig" id="vofig">${voPaint()}</div>`}
    ${end?"":`<div class="vosub">${cur.label?`<span class="chip">${esc(cur.label)}</span><br>`:""}${fmt(cur.t)}</div>`}
-   <div class="voctl">${end?`<button class="btn fill" data-vo="again">▶ もう一度聞く</button>`:`<button class="btn" data-vo="prev" aria-label="前の文">⏮</button><button class="btn fill" data-vo="toggle">${vo.playing?"⏸ 一時停止":"▶ 再生"}</button><button class="btn" data-vo="next" aria-label="次の文">⏭</button>`}
+   <div class="voctl">${end?`<button class="btn fill" data-vo="again">▶ もう一度聞く</button>`:`<button class="btn" data-vo="prev" aria-label="前の文">⏮</button><button class="btn fill" data-vo="toggle">${vo.playing?"⏸ 一時停止":"▶ 再生"}</button><button class="btn" data-vo="next" aria-label="次の文">⏭</button>${vo.mov?`<button class="btn" data-vo="redo">🔁 もう一度</button>`:""}`}
     <button class="btn ghost" data-vo="rate">速さ ${vo.rate===1?"ふつう":vo.rate<1?"ゆっくり":"はやい"}</button></div>
    ${!SYN&&typeof AUDIO==="undefined"?`<p class="howto">このブラウザでは音声が出ません。文字だけ自動で進みます。</p>`:""}
-   ${end?voSummary():`<div class="vopops" id="vopops">${vo.shown.slice(-4).map(k=>popCard(k,false)).join("")}</div>
+   ${end?voSummary():vo.mov?`<p class="credit">音声：VOICEVOX:四国めたん</p>`:`<div class="vopops" id="vopops">${vo.shown.slice(-4).map(k=>popCard(k,false)).join("")}</div>
    ${rows.length?`<h5 style="margin:6px 0">【表】重要語句</h5><div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody id="votb">${rows.map(([k,t])=>`<tr style="animation:none"><td>${esc(k)}</td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:`<div class="scroll"><table class="votbl hide"><tbody id="votb"></tbody></table></div>`}`}`;
 }
 function popCard(k,anim){const t=TERMS[k];return `<div class="vopop" ${anim?"":'style="animation:none"'}><b>${esc(k)}</b><small>${esc(t.r)}${t.y?"　"+esc(t.y):""}</small><p>${esc(short(t.d))}</p></div>`}
-function voSummary(){const rows=kpRows(vo.s);
+function voSummary(){const rows=vo.mov&&vo.mov.sum?vo.mov.sum.map(([k,d])=>[k,{r:TERMS[k].r,d}]):kpRows(vo.s);
   return `<div class="vosum card"><h3>📋 重要ポイントの整理</h3>${rows.length?`<div class="scroll"><table class="votbl"><thead><tr><th>重要語句</th><th>ポイント</th></tr></thead><tbody>${rows.map(([k,t],n)=>`<tr style="animation-delay:${n*.12}s"><td>${esc(k)}<br><small>${esc(t.r)}</small></td><td>${esc(short(t.d))}</td></tr>`).join("")}</tbody></table></div>`:""}
    ${vo.s.point?`<div class="point">${fmt(vo.s.point)}</div>`:""}${vo.s.exam?`<div class="exam">${fmt(vo.s.exam)}</div>`:""}
-   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn secmini" data-vo="mini">このカードのミニテスト</button><button class="btn ghost" data-vo="close">とじる</button></div></div><p class="credit">音声：VOICEVOX:四国めたん</p>`}
+   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn secmini" data-vo="mini">${vo.mov?"✏️ ミニテスト（5問）":"このカードのミニテスト"}</button><button class="btn ghost" data-vo="close">とじる</button></div></div><p class="credit">音声：VOICEVOX:四国めたん</p>`}
 function voShowTerm(k){
   if(!vo||vo.shown.includes(k))return;vo.shown.push(k);
   const box=$("#vopops");if(box){box.insertAdjacentHTML("beforeend",popCard(k,true));while(box.children.length>4)box.firstElementChild.remove()}
@@ -419,31 +503,36 @@ function voShowTerm(k){
 }
 function voSpeak(){
   if(!vo||!vo.playing)return;
-  if(vo.i>=vo.list.length){vo.playing=false;markRead(vo.u,vo.si,true);const db=document.querySelector(`.donebtn[data-sec="${vo.si}"]`);if(db){db.classList.add("on");db.textContent="✓ 読んだ"}refreshStat(vo.u);renderTabs();voRender();return}
-  voRender();
+  if(vo.i>=vo.list.length){vo.playing=false;if(vo.mov){voRender();return}markRead(vo.u,vo.si,true);const db=document.querySelector(`.donebtn[data-sec="${vo.si}"]`);if(db){db.classList.add("on");db.textContent="✓ 読んだ"}refreshStat(vo.u);renderTabs();voRender();return}
+  vo.at=0;voRender();
   const cur=vo.list[vo.i], keys=keysIn({t:cur.t}).filter(k=>!vo.shown.includes(k));
   const txt=(cur.label?cur.label+"。":"")+sayText(cur.t);
   const dur=Math.max(1500,txt.length*150/vo.rate);
   keys.forEach((k,n)=>vo.timers.push(setTimeout(()=>voShowTerm(k),400+n*Math.min(1400,dur/(keys.length+1)))));
-  const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},350))};
+  const next=()=>{if(!vo||!vo.playing)return;vo.timers.push(setTimeout(()=>{if(!vo||!vo.playing)return;vo.i++;voSpeak()},cur.hold||350))};
   const af=`${vo.u.id}_${vo.si}_${vo.i}.mp3`;
-  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=new Audio("audio/"+af);au.playbackRate=vo.rate;au.onended=next;au.onerror=()=>vo.timers.push(setTimeout(next,dur));vo.au=au;au.play().catch(()=>vo.timers.push(setTimeout(next,dur)));return}
+  if(typeof AUDIO!=="undefined"&&AUDIO.includes(af)){const au=VOA,me=vo,i=vo.i;let ng=false;
+    /* 音が出ないときは、文字と絵だけで進む */
+    const bad=()=>{if(ng||vo!==me||vo.i!==i||vo.au!==au||!vo.playing)return;ng=true;vo.wait=false;vo.au=null;vo.timers.push(setTimeout(next,dur))};
+    vo.wait=true;au.src="audio/"+af;au.defaultPlaybackRate=au.playbackRate=vo.rate;au.onplaying=()=>{if(vo===me)vo.wait=false};au.onended=next;au.onerror=bad;vo.au=au;au.play().catch(e=>{if(e.name!=="AbortError")bad()});return}
+  vo.wait=false;
   if(SYN){const ut=new SpeechSynthesisUtterance(txt);ut.lang="ja-JP";ut.rate=vo.rate;const v=SYN.getVoices().find(v=>/^ja/i.test(v.lang));if(v)ut.voice=v;
     ut.onend=next;ut.onerror=e=>{if(e.error!=="interrupted"&&e.error!=="canceled")next()};vo.ut=ut;SYN.speak(ut)}
   else vo.timers.push(setTimeout(next,dur));
 }
 function voPlay(){if(!vo)return;if(vo.i>=vo.list.length){vo.i=0;vo.shown=[]}voStop();vo.playing=true;voSpeak()}
 function voGo(d){if(!vo)return;const was=vo.playing;voStop();vo.i=Math.max(0,Math.min(vo.list.length-1,vo.i+d));
-  keysIn({t:vo.list.slice(0,vo.i).map(x=>x.t).join("")}).forEach(k=>{if(!vo.shown.includes(k))vo.shown.push(k)});
+  vo.at=0;keysIn({t:vo.list.slice(0,vo.i).map(x=>x.t).join("")}).forEach(k=>{if(!vo.shown.includes(k))vo.shown.push(k)});
   if(was){vo.playing=true;voSpeak()}else voRender()}
 document.addEventListener("click",e=>{const b=e.target.closest("[data-vo]");if(!b||!vo)return;e.stopPropagation();
   const a=b.dataset.vo;
   if(a==="close")voClose();
   else if(a==="toggle"){if(vo.playing){voStop();voRender()}else voPlay()}
   else if(a==="prev")voGo(-1);else if(a==="next")voGo(1);
+  else if(a==="redo"){voStop();voPlay()}
   else if(a==="again"){vo.i=0;vo.shown=[];voPlay()}
   else if(a==="rate"){vo.rate=vo.rate===1?1.25:vo.rate>1?0.8:1;store.set("rate",vo.rate);const was=vo.playing;voStop();if(was){vo.playing=true;voSpeak()}else voRender()}
-  else if(a==="mini"){const u=vo.u,si=vo.si;voClose();miniOpen(u,si)}
+  else if(a==="mini"){const u=vo.u,si=vo.si;voClose();miniOpen(u,si==="m"?null:si)}
 },true);
 if(SYN&&SYN.onvoiceschanged!==undefined)SYN.onvoiceschanged=()=>{};
 
@@ -509,8 +598,8 @@ function saveMini(u,sec,ok,n){const k="mini:"+u.id;const m=store.get(k,{});const
 function refreshStat(u){document.querySelectorAll(".ustat").forEach(e=>e.outerHTML=uStatLine(u))}
 function uProg(u){const r=store.get("read:"+u.id,[]).filter(i=>i<u.flow.length).length, nf=u.flow.length;
   const m=store.get("mini:"+u.id,{}), mv=Object.values(m), mini=mv.length?Math.max(...mv):null, best=store.get("best:"+u.id,null);
-  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,abc:abcAll()[u.abc||u.id]||""}}
-function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span><span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
+  const pct=Math.round((r/nf)*50+(best!=null?best/2:0));return {r,nf,mini,best,pct,chk:store.get("chk:"+u.id,null),abc:abcAll()[u.abc||u.id]||""}}
+function uStatLine(u){const p=uProg(u);return `<p class="ustat"><span>📖 解説 ${p.r}/${p.nf}</span><span>✏️ ミニテスト ${p.mini!=null?p.mini+"%":"—"}</span><span>🏁 4択テスト ${p.best!=null?p.best+"%":"—"}</span>${mon(u)?`<span>📋 確認問題 ${p.chk!=null?p.chk+"%":"—"}</span>`:""}<span>進み具合 <span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</span></p>`}
 function prog(){
   const ps=UNITS.map(uProg), done=ps.filter(p=>p.pct>=100).length, started=ps.filter(p=>p.pct>0).length, a=ps.filter(p=>p.abc==="a").length;
   return `<h2>📊 単元ごとの進捗</h2><p class="howto">この端末に記録されます。「進み具合」は、解説を読んだ割合（半分）と4択テストのベスト（半分）から出しています。A・B・Cは自分の手ごたえです。</p>
@@ -518,22 +607,101 @@ function prog(){
   GROUPS.map(([n,f])=>{const us=UNITS.map((u,i)=>[u,i]).filter(([u])=>f(u));
    const lg=(typeof LEGACY!=="undefined"?LEGACY:[]).filter(u=>f(u)&&!UNITS.some(x=>x.id===u.id)), ab=abcAll();
    const rows=[...us.map(x=>[x[0].no,x]),...lg.map(u=>[u.no,u])].sort((a,b)=>a[0]-b[0]).map(r=>r[1]);
-   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th><th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">${esc(codeOf(u))} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="4" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
-    return `<tr><td><button class="ubtn" data-u="${i}" title="${esc(u.title)}" style="min-width:6.5em">${u.no}. ${esc(u.short||u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td><td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.abc||u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
+   return `<section class="card"><h3>${n}</h3><div class="scroll"><table class="prog"><thead><tr><th>単元</th><th>解説</th><th>ミニ</th><th>4択</th>${HASM?"<th>確認</th>":""}<th>進み具合</th><th>手ごたえ</th></tr></thead><tbody>${rows.map(r=>{if(!Array.isArray(r)){const u=r,g=ab[u.id]||"";return `<tr><td><a href="${esc(u.href)}" style="color:var(--ink);font-weight:700">${esc(codeOf(u))} ${esc(u.title)}</a><br><small style="color:var(--sub)">もとのページ</small></td><td colspan="${HASM?5:4}" style="color:var(--sub);font-size:13px">もとのページで学習できます</td><td><span class="abc">${["a","b","c"].map(x=>`<button class="${x} ${g===x?"on":""}" data-abc="${u.id}:${x}">${x.toUpperCase()}</button>`).join("")}</span></td></tr>`}const [u,i]=r;const p=uProg(u);
+    return `<tr><td><button class="ubtn" data-u="${i}" title="${esc(u.title)}" style="min-width:6.5em">${u.no}. ${esc(u.short||u.title)}</button></td><td>${p.r}/${p.nf}</td><td>${p.mini!=null?p.mini+"%":"—"}</td><td>${p.best!=null?p.best+"%":"—"}</td>${HASM?`<td>${p.chk!=null?p.chk+"%":"—"}</td>`:""}<td style="white-space:nowrap"><span class="pbar"><i style="width:${p.pct}%"></i></span>${p.pct}%</td><td><span class="abc">${["a","b","c"].map(g=>`<button class="${g} ${p.abc===g?"on":""}" data-abc="${u.abc||u.id}:${g}" aria-label="${g.toUpperCase()}">${g.toUpperCase()}</button>`).join("")}</span></td></tr>`}).join("")}</tbody></table></div></section>`}).join("")+
   `<p class="howto">A＝OK　B＝要復習　C＝何度も。</p>`;
 }
-const VIEWS={flow,quiz,terms,prog};
+/* ----- 練習問題・確認問題・計算トレーニング ----- */
+const tx=s=>esc(s).replace(/\*\*(.+?)\*\*/g,"<strong>$1</strong>").replace(/\n/g,"<br>");
+const mhead=(u,name,how)=>`<p class="crumb">第${u.no}講 / ${name}</p><h2>${name}：${esc(u.title)} <span class="lv">${lv(u)}</span></h2><p class="howto">${how}</p>`;
+const mfigs=a=>(a||[]).map(([src,cap])=>`<figure class="mfig"><img data-act="zoom" src="${esc(src)}" alt="${esc(cap||"問題の図")}" loading="lazy">${cap?`<figcaption>${esc(cap)}</figcaption>`:""}</figure>`).join("");
+/* 4択（選択肢の順番は固定。過去問の番号と解説の番号をそろえるため）。ma は答えた記録、kind は practice / check */
+let ma={};
+const mkey=(u,kind)=>u.id+kind, mans=(u,kind)=>ma[mkey(u,kind)]||(ma[mkey(u,kind)]={});
+function q4(u,kind,si,qi){const q=mon(u)[kind][si].q[qi],my=mans(u,kind)[si+":"+qi],d=my!=null;
+  return `<div class="q4" id="m${kind}${si}_${qi}"><p class="q"><span class="q4no">問${qi+1}</span>${tx(q.q)}</p>${mfigs(q.figs)}<div class="choices">${q.c.map((c,k)=>`<button class="${d?k===q.a?"ok":k===my?"ng":"":""}" data-mq="${kind}:${si}:${qi}:${k}" ${d?"disabled":""}><b>${"①②③④"[k]}</b><span>${tx(c)}</span></button>`).join("")}</div>
+  ${d?`<div class="fb ${my===q.a?"ok":"ng"}"><strong>${my===q.a?"⭕ 正解！":"✖ ざんねん。正解は"+"①②③④"[q.a]}</strong><br>${tx(q.e)}</div>`:""}</div>`}
+/* 練習問題：空欄をタップして、語群の語句を入れる */
+function wbHtml(u,si){const s=mon(u).practice[si];
+  const li=s.w.map((w,i)=>{const free=w[0]==="＊";return `<li>${esc(free?w.slice(1):w).replace(/⟦(.+?)⟧/g,(m,a)=>`<button class="wbs" data-a="${a}" ${free?`data-f="${i}"`:""} aria-label="空欄">　</button>`)}</li>`}).join("");
+  const bank=shuffle(s.w.flatMap(w=>[...w.matchAll(/⟦(.+?)⟧/g)].map(m=>m[1])));
+  return `<div class="wb" data-wb="${si}"><ol class="wbl">${li}</ol><div class="wbbank">${bank.map(t=>`<button class="wbc" data-t="${esc(t)}">${esc(t)}</button>`).join("")}</div>
+  <div class="wbres" role="status"></div><div class="row"><button class="btn fill" data-act="wbcheck">✓ 答え合わせ</button><button class="btn" data-act="wbreset">↻ やりなおし</button><button class="btn ghost" data-act="wbshow">答えを見る</button></div></div>`}
+function practice(u){const m=mon(u);if(!m)return head(u);const dn=store.get("wb:"+u.id,[]);
+  return mhead(u,"練習問題","空欄をタップして、下の「語群」から語句を選びます。入れた語句をタップすると、語群にもどせます。")+
+  m.practice.map((s,si)=>`<section class="card"><p class="mhead">✏️ ${esc(s.h)}（${s.w?s.w.length:s.q.length}問）${dn.includes(si)?` <span class="chip">✓ できた</span>`:""}</p>${s.lead?`<div class="mlead">${tx(s.lead)}</div>`:""}${mfigs(s.figs)}${s.w?wbHtml(u,si):s.q.map((q,qi)=>q4(u,"practice",si,qi)).join("")}</section>`).join("")+
+  `<section class="card endbox"><h3>つぎは</h3><button class="btn fill" data-m="check">📋 確認問題へ</button><button class="btn ghost" data-m="flow">解説にもどる</button></section>`}
+const wbSlots=b=>[...b.querySelectorAll(".wbs")];
+function wbCur(b,sl){wbSlots(b).forEach(x=>x.classList.toggle("cur",x===sl))}
+function wbClear(b,sl){if(!sl.dataset.v)return;const c=[...b.querySelectorAll(".wbc")].find(x=>x.disabled&&x.dataset.t===sl.dataset.v);if(c)c.disabled=false;delete sl.dataset.v;sl.textContent="　";sl.classList.remove("ok","ng")}
+function wbPut(b,chip){const S=wbSlots(b),sl=S.find(x=>x.classList.contains("cur")&&!x.dataset.v)||S.find(x=>!x.dataset.v);if(!sl)return;
+  sl.dataset.v=sl.textContent=chip.dataset.t;chip.disabled=true;const i=S.indexOf(sl);wbCur(b,S.slice(i+1).find(x=>!x.dataset.v)||S.find(x=>!x.dataset.v))}
+function wbCheck(b,reveal){const S=wbSlots(b),R=b.querySelector(".wbres");
+  if(!reveal&&S.every(x=>!x.dataset.v)){toast("空欄に語句を入れてみよう");return}
+  if(reveal)S.forEach(x=>{x.dataset.v=x.textContent=x.dataset.a});
+  /* ＊のついた文は、同じ文の中で順番が入れかわっていても正解 */
+  const left={};S.forEach(x=>{if(x.dataset.f)(left[x.dataset.f]=left[x.dataset.f]||[]).push(x.dataset.a)});
+  let ok=0;S.forEach(x=>{let g;if(x.dataset.f){const L=left[x.dataset.f],i=L.indexOf(x.dataset.v);g=i>=0;if(g)L.splice(i,1)}else g=x.dataset.v===x.dataset.a;
+    x.classList.toggle("ok",g);x.classList.toggle("ng",!g&&!!x.dataset.v);if(g)ok++});
+  if(ok===S.length){b.classList.add("solved");S.forEach(x=>x.disabled=true);
+    if(reveal){R.textContent="答えを読んだら「やりなおし」で、もう一度やってみよう。";return}
+    R.textContent="🎉 全部正解！すばらしい！";const u=UNITS[st.u],dn=store.get("wb:"+u.id,[]),si=+b.dataset.wb;if(!dn.includes(si)){dn.push(si);store.set("wb:"+u.id,dn)}const r=R.getBoundingClientRect();burst(r.left+r.width/2,r.top)}
+  else R.textContent=`${ok} / ${S.length} 正解。赤いところをタップして、入れかえてみよう。`}
+function wbReset(b){b.classList.remove("solved");wbSlots(b).forEach(x=>{x.disabled=false;delete x.dataset.v;x.textContent="　";x.classList.remove("ok","ng","cur")});b.querySelectorAll(".wbc").forEach(c=>c.disabled=false);b.querySelector(".wbres").textContent=""}
+/* 確認問題 */
+const checkN=u=>mon(u).check.reduce((n,s)=>n+s.q.length,0);
+function chkStat(u){const A=mans(u,"check"),k=Object.keys(A),n=checkN(u);return {n,done:k.length,ok:k.filter(x=>{const [a,b]=x.split(":");return mon(u).check[a].q[b].a===A[x]}).length}}
+function chkHead(u){const s=chkStat(u),b=store.get("chk:"+u.id,null);return `<div class="qhead"><span>答えた数 ${s.done} / ${s.n}問</span><span>正解 ${s.ok}${b!=null?`　ベスト ${b}%`:""}</span></div><div class="bar"><i style="width:${s.done/s.n*100}%"></i></div>`}
+function chkRes(u){const s=chkStat(u);if(s.done<s.n)return `<p class="howto" style="text-align:center">全部答えると、ここに結果が出ます。1つの問題だけでも大丈夫です。</p>`;
+  const p=Math.round(s.ok/s.n*100);
+  return `<section class="card qres" style="text-align:center"><div class="score">${s.ok} / ${s.n}</div><p>${p===100?"全問正解！すばらしい！":p>=80?"よくできました！あと少しで満点！":p>=50?"いい調子！まちがえた所を見直そう。":"大丈夫。説明を読んでから、もう一度やってみよう。"}</p><div class="row" style="justify-content:center"><button class="btn fill" data-act="chkreset">↻ もう一度</button><button class="btn ghost" data-m="flow">解説にもどる</button>${nextUnit()}</div></section>`}
+function check(u){const m=mon(u);if(!m)return head(u);
+  return mhead(u,"確認問題","答えをタップすると、すぐに○×と解説が出ます。どこから始めても大丈夫です。")+`<div class="qsticky" id="chkhead">${chkHead(u)}</div>`+
+  m.check.map((s,si)=>`<section class="card"><p class="mhead">📋 ${esc(s.h)}（${s.q.length}問）</p>${s.lead?`<div class="mlead">${tx(s.lead)}</div>`:""}${mfigs(s.figs)}${s.q.map((q,qi)=>q4(u,"check",si,qi)).join("")}</section>`).join("")+`<div id="chkres">${chkRes(u)}</div>`}
+/* 計算トレーニング：1段ずつ□に数字を入れる */
+const normNum=s=>String(s).replace(/[０-９．，]/g,c=>c==="．"||c==="，"?".":String.fromCharCode(c.charCodeAt(0)-65248)).replace(/\s+/g,"").replace(/,/g,".");
+const same=(a,b)=>{a=normNum(a);b=normNum(b);return a!==""&&/^\d*\.?\d+$/.test(a)&&Math.abs(a-b)<1e-9};
+function calc(u){const m=mon(u);if(!hasCalc(u))return flow(u);const dn=store.get("calc:"+u.id,[]);
+  return head(u)+`<div class="catch">問題を、<b>1つずつ段階</b>に分けて解きます。□に数字を入れて「判定」。わからないときは「ヒント」、それでもだめなら「答えを見る」で大丈夫です。</div>`+
+  m.calc.map((p,i)=>`<section class="prob${dn.includes(i)?" done":""}" data-p="${i}"><div class="phead"><h3>問${i+1}　${esc(p.t)}</h3><button class="btn" data-act="formula">🧮 公式</button></div>${p.fig?mfigs([[p.fig]]):""}<p class="given">${tx(p.given)}</p>${p.subs.map((s,j)=>`<div class="step${j?" lock":""}"><div class="sq"><b>${j+1})</b> ${esc(s.ask)}</div><div class="how">💡 ${esc(s.how)}</div><div class="eq">${esc(s.line).replace(/\[(.+?)\]/g,(x,a)=>`<input type="text" inputmode="decimal" autocomplete="off" data-a="${a}" aria-label="数字を入れる" ${j?"disabled":""}>`)}</div><div class="sbtn"><button class="btn fill" data-act="chk">判定</button><button class="btn ghost" data-act="hint">ヒント</button><button class="btn ghost" data-act="show">答えを見る</button><span class="ansbadge">✔ できた！</span></div></div>`).join("")}<div class="pfoot">🎉 この問題はクリア！</div></section>`).join("")+
+  `<section class="card endbox"><h3>つぎは</h3><button class="btn fill" data-m="practice">📝 練習問題へ</button><button class="btn ghost" data-m="flow">解説にもどる</button></section>`}
+function stepOk(el,reveal){const I=[...el.querySelectorAll("input")];let all=true;
+  I.forEach(i=>{if(reveal)i.value=i.dataset.a;const ok=same(i.value,i.dataset.a);i.classList.toggle("ok",ok);i.classList.toggle("ng",!ok&&i.value!=="");if(!ok)all=false});
+  if(!all){toast("赤い□を見なおそう。ヒントも使えます");return}
+  I.forEach(i=>i.readOnly=true);el.classList.add("solved");const nx=el.nextElementSibling;
+  if(nx.classList.contains("step")){nx.classList.remove("lock");nx.querySelectorAll("input").forEach((i,k)=>{i.disabled=false;if(!k&&!reveal)i.focus({preventScroll:true})})}
+  else{const u=UNITS[st.u],pr=el.closest(".prob"),dn=store.get("calc:"+u.id,[]),i=+pr.dataset.p;pr.classList.add("done");if(!dn.includes(i)){dn.push(i);store.set("calc:"+u.id,dn)}if(!reveal){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top)}}}
+function openFormula(u){$("#popBox").innerHTML=`<span class="chip">計算の公式</span><h4 style="font-size:21px;margin-bottom:12px">第${u.no}講　${esc(u.title)}</h4>${mon(u).formula.map(([a,b])=>`<div class="fml"><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join("")}<div class="row" style="justify-content:flex-end;margin-top:10px"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");$("#popBox").scrollTop=0}
+if(HASM){
+document.addEventListener("click",e=>{const el=e.target.closest(".wbs,.wbc,[data-mq],[data-act]");if(!el)return;const u=UNITS[st.u],b=el.closest(".wb");
+  if(el.matches(".wbs")){wbClear(b,el);wbCur(b,el);return}
+  if(el.matches(".wbc")){wbPut(b,el);return}
+  if(el.dataset.mq){const [kind,...r]=el.dataset.mq.split(":"),[si,qi,k]=r.map(Number),A=mans(u,kind);if(A[si+":"+qi]!=null)return;A[si+":"+qi]=k;
+    if(k===mon(u)[kind][si].q[qi].a)burst(e.clientX,e.clientY);document.getElementById("m"+kind+si+"_"+qi).outerHTML=q4(u,kind,si,qi);
+    if(kind==="check"){const s=chkStat(u),p=Math.round(s.ok/s.n*100),bst=store.get("chk:"+u.id,null);if(s.done===s.n&&(bst==null||p>bst))store.set("chk:"+u.id,p);$("#chkhead").innerHTML=chkHead(u);$("#chkres").innerHTML=chkRes(u)}return}
+  switch(el.dataset.act){
+    case "wbcheck":wbCheck(b);return;case "wbshow":wbCheck(b,true);return;case "wbreset":wbReset(b);return;
+    case "chkreset":delete ma[mkey(u,"check")];render(true);return;
+    case "formula":openFormula(u);return;
+    case "chk":stepOk(el.closest(".step"));return;case "show":el.closest(".step").querySelector(".how").classList.add("on");stepOk(el.closest(".step"),true);return;
+    case "hint":el.closest(".step").querySelector(".how").classList.toggle("on");return}
+});
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing||!e.target.matches(".eq input"))return;const I=[...e.target.closest(".eq").querySelectorAll("input")],i=I.indexOf(e.target);if(i<I.length-1)I[i+1].focus();else stepOk(e.target.closest(".step"))});
+}
+const VIEWS={flow,quiz,terms,prog,practice,check,calc};
 function render(scroll){
   const u=UNITS[st.u];
+  if(st.m==="calc"&&!hasCalc(u))st.m="flow";
   renderTabs();
   $("#main").innerHTML=VIEWS[st.m](u);
   document.querySelectorAll("[data-sim]").forEach(el=>{try{SIMS[el.dataset.sim].init(el)}catch(e){console.error(e)}});hsInit();
-  const sheetOK=st.m==="flow";$("#miniBtn").classList.toggle("hide",st.m==="quiz"||st.m==="prog");
+  const sheetOK=st.m==="flow";$("#miniBtn").classList.toggle("hide",!["flow","terms"].includes(st.m));$("#fmlBtn").classList.toggle("hide",!(hasCalc(u)&&["flow","calc"].includes(st.m)));
   $("#sheetBtn").classList.toggle("hide",!sheetOK);if(!sheetOK)$("#openAll").classList.add("hide");else $("#openAll").classList.toggle("hide",!st.sheet);
-  document.body.classList.toggle("sheet",st.sheet&&sheetOK);
+  document.body.classList.toggle("sheet",st.sheet&&sheetOK);document.body.classList.toggle("m-flow",st.m==="flow");
   const hs=st.m==="prog"?"prog":u.id.toLowerCase()+"-"+st.m; if(location.hash.slice(1)!==hs)history.replaceState(null,"","#"+hs);
   store.set("last",{u:st.u,m:st.m});
   const sel=document.querySelector(".units [aria-selected=true]");if(sel)sel.scrollIntoView({block:"nearest",inline:"nearest"});
+  const ms=$("#modes"),mb=ms.querySelector("[aria-selected=true]");if(mb)ms.scrollLeft=mb.offsetLeft-ms.offsetLeft-(ms.clientWidth-mb.offsetWidth)/2;
   if(scroll)window.scrollTo({top:document.querySelector("header").offsetHeight}); /* 単元・タブを選んだら本文の先頭へ */
 }
 function setSheet(on){st.sheet=on;document.querySelectorAll(".rs.open").forEach(e=>e.classList.remove("open"));
@@ -557,7 +725,7 @@ document.addEventListener("click",e=>{
   if(!el)return;
   const d=el.dataset, u=UNITS[st.u];
   if(d.era!=null){st.era=+d.era;render();return}
-  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog"||d.to)st.m="flow";render(true);return}
+  if(d.u!=null){st.u=+d.u;st.era=null;if(st.m==="prog"||d.to||(st.m==="calc"&&!hasCalc(UNITS[st.u])))st.m="flow";render(true);return}
   if(d.m){e.preventDefault();st.m=d.m;render(true);return}
   if(d.abc){const [id,g]=d.abc.split(":");setABC(id,g);render();return}
   if(d.qm){startQuiz(u,null,d.qm);render();return}
@@ -570,6 +738,7 @@ document.addEventListener("click",e=>{
     case "close":closePop();return;
     case "mini":miniOpen(u,d.sec!=null?+d.sec:null);return;
     case "voice":voOpen(u,+d.sec);return;
+    case "movie":voOpen(u,"m");return;
     case "done":{const si=+d.sec,on=!store.get("read:"+u.id,[]).includes(si);markRead(u,si,on);el.classList.toggle("on",on);el.textContent=on?"✓ 読んだ":"□ 読んだ";refreshStat(u);renderTabs();return}
     case "zoom":$("#popBox").innerHTML=`<div style="overflow:auto;max-height:72vh;border-radius:10px"><img src="${el.src}" alt="" style="width:200%;max-width:none;display:block"></div><p class="howto">指で動かして見られます。</p><div class="row" style="justify-content:flex-end"><button class="btn fill" data-act="close">とじる</button></div>`;$("#pop").classList.add("on");return;
   }

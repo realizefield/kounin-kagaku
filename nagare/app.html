@@ -242,7 +242,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <header><div class="in">
   <div class="htop"><h1>{{title}}</h1><a class="hbtn" href="https://realizefield.github.io/gamba-kounin-seito/gamba-kounin-seito.html">← メニュー</a></div>
   <p class="lead">🔊 音声と図で理解 → 赤シート → 4択ですぐ演習</p>
-  <div class="hpdf"><a class="hbtn" href="{{pdfKakunin}}" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="{{pdfEnsyu}}" target="_blank" download>📝 演習テキスト PDF</a></div>
+  <div class="hpdf"><a class="hbtn" href="{{pdfKakunin}}" target="_blank" download>📄 確認テキスト PDF</a><a class="hbtn" href="{{pdfEnsyu}}" target="_blank" download>📝 演習テキスト PDF</a><a class="hbtn hide" id="ruidai" href="ruidai.html">✍️ 過去問類題 400問</a></div>
   <nav class="units" id="units" role="tablist"></nav>
 </div></header>
 <div class="wrap">
@@ -264,6 +264,7 @@ th{background:var(--redbg);color:var(--red);font-weight:700}
 <script>
 {
 const $=s=>document.querySelector(s);
+if(typeof RUIDAI!=="undefined")$("#ruidai").classList.remove("hide"); /* 年度別の類題：ruidai/ がある科目だけ */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const strip=s=>s.replace(/\{([^:{}]+):[^{}]+\}/g,"$1").replace(/\*\*/g,"");
 const ruby=s=>s.replace(/\{([^:{}]+):([^{}]+)\}/g,"<ruby>$1<rt>$2</rt></ruby>");

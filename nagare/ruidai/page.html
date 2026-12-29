@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{title}} 過去問類題</title>
+<meta name="description" content="高認「{{subject}}」の過去問類題。令和3〜7年度の10回分の出題に合わせて新しく作った400問。すべて解説つき。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet">
+/*__STYLE__*/
+<style>
+header{padding-bottom:14px}
+.note{font-size:14px;line-height:1.75;color:var(--sub);margin:14px 0}
+.yr{margin:22px 0 8px;font-size:19px;color:var(--ink)}
+.exams{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.exams a{display:block;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:12px 14px;color:var(--ink);text-decoration:none;font-weight:900;line-height:1.5;min-height:72px}
+.exams a small{display:block;font-weight:500;font-size:13.5px;color:var(--sub)}
+.exams a.fin{border-color:var(--green)}.exams a.fin small{color:var(--green);font-weight:700}
+.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 1px}
+.top .bar{margin:4px 0 8px}
+.top .bar i{background:var(--green)}
+.sec{font-size:18px;font-weight:900;margin:26px 0 12px;padding:4px 12px;border-left:6px solid var(--green);background:var(--greenbg);border-radius:0 10px 10px 0;line-height:1.6;color:var(--ink)}
+.pair{margin:30px 0 0;scroll-margin-top:70px}.pair h3{font-size:18px;font-weight:900;margin:0 0 8px;padding:4px 12px;border-left:6px solid var(--green);background:var(--greenbg);border-radius:0 10px 10px 0;line-height:1.6;color:var(--ink)}
+.pick{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.pick button{font:inherit;text-align:left;background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:10px 12px;color:var(--ink);font-weight:900;line-height:1.5;min-height:64px;cursor:pointer}
+.pick button small{display:block;font-weight:700;font-size:13px;color:var(--sub)}
+.pick button[aria-pressed=true]{border-color:var(--green);background:var(--greenbg)}.pick button[aria-pressed=true] small{color:var(--green)}
+.pick button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.scene{border:2px solid var(--gold);scroll-margin-top:70px}
+.qc{scroll-margin-top:70px}
+.no{font-weight:900;color:var(--red);font-size:15px;margin:0 0 4px}
+.q{font-size:18px;margin:10px 0 12px;white-space:normal}
+.mlead{font-size:16.5px;line-height:1.95}
+.bx{display:inline-block;border:1.5px solid currentColor;border-radius:4px;padding:0 .45em;margin:0 .15em;line-height:1.45;font-weight:900}
+.cb{display:inline-block;margin-right:14px}.cb i{font-style:normal;font-size:12.5px;color:var(--sub);background:var(--bg);border-radius:6px;padding:1px 6px;margin-right:5px;font-weight:700}
+.choices button{font-size:16px;line-height:1.6}
+.choices button[disabled]{cursor:default;color:var(--ink);opacity:1}
+.talk{display:grid;gap:8px;margin:8px 0 12px}
+.say{display:flex;gap:8px;align-items:flex-start}
+.say .who2{flex:none;width:58px;height:auto;line-height:1.7;font-size:12px;font-weight:900;text-align:center;border-radius:999px;padding:2px 0;margin-top:7px;background:var(--greenbg);color:var(--green)}
+.say.s .who2{background:var(--greenbg);color:var(--green)}.say.t .who2{background:var(--redbg);color:var(--red)}
+.say p{margin:0;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:16px;line-height:1.85}
+.card figure.fig{margin:12px auto;max-width:480px;background:#fff;color:#24232b;border:1px solid var(--line);border-radius:12px;padding:10px}
+.fig svg{display:block;width:100%;height:auto}.fig svg text{font-family:inherit}
+.fig figcaption{text-align:center;font-size:13.5px;font-weight:700;line-height:1.5;margin-top:4px;color:#24232b}
+.fig.tbl{max-width:100%}.fig.tbl figcaption{margin:0 0 6px}
+.fig.tbl th,.fig.tbl td{border-color:#d9d4ca;font-size:14.5px;padding:6px 8px}
+.fig.tbl th{background:#e6f4ec;color:#24232b}
+.howto{font-size:14px;color:var(--sub)}
+.fb strong{color:var(--red)}
+.fb .rv{display:inline-block;margin-top:8px;font-weight:700;color:var(--green);line-height:1.5;padding:6px 0}
+.end{text-align:center}.end .row{justify-content:center;margin-top:12px}
+.end .per{font-size:15px;text-align:left;max-width:420px;margin:12px auto 0;line-height:1.9}
+.per span{float:right;font-weight:900}
+a.btn{display:inline-flex;align-items:center;text-decoration:none}
+@media(max-width:600px){.card{padding:14px 12px}.exams{gap:8px}.exams a{padding:10px}.say .who2{width:48px;font-size:11px}}
+</style>
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-demo-guard.js"></script>
+<script src="https://realizefield.github.io/gamba-kounin-seito/gamba-ai.js" defer></script>
+</head>
+<body>
+<header><div class="in">
+  <div class="htop"><h1>過去問類題</h1><a class="hbtn" href="index.html">← {{title}}の単元へ</a></div>
+  <p class="lead">高認「{{subject}}」　令和3〜7年度・10回分</p>
+</div></header>
+<main class="wrap" id="main"></main>
+<script>
+/*__DATA__*/
+const $=(s,e=document)=>e.querySelector(s),main=$("#main");
+const store={get(k,d){try{const v=localStorage.getItem("{{store}}:ruidai:"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("{{store}}:ruidai:"+k,JSON.stringify(v))}catch(e){}}};
+const qsOf=x=>x.secs.flatMap(s=>s.it.filter(i=>i.c));
+const nm=x=>`令和${x.y}年度 第${x.n}回`;
+const PAIR=["物理","化学","生物","地学"];
+/* 大問は2つで1組（1と2、3と4、5と6、7と8）。s.pick[組]=0か1（選んだほう）。問の番号は 大問×5＋0〜4 で、1回40問の通し番号。
+   s.ans[問の番号]=選んだ番号。best は、はじめから通して解いたときの最高点。only は「まちがえた問題だけ」のときの番号 */
+const load=x=>Object.assign({ans:{},best:null,only:null,pick:[null,null,null,null]},store.get(x.id,{}));
+function list(){document.title="{{title}} 過去問類題";let h=`<p class="note">過去10回の試験に出た<b>単元と問題の形</b>に合わせて、新しく作った問題です（過去問そのものではありません）。本番と同じく、<b>8つの大問から4つを選んで</b>、20問・100点で答えます。時間のめやすは50分ですが、時間をはからずに、1問ずつゆっくり進めてもだいじょうぶ。途中でやめても、続きからできます。</p><p class="note">問題は1回40問、全部で400問あります。選ばなかった大問も、あとから選びなおして練習できます。選択肢はすべて4つにしました。本番には、選択肢が6〜8つある問題もあります。</p>`;
+  for(const y of [7,6,5,4,3]){h+=`<h2 class="yr">令和${y}年度の類題</h2><div class="exams">`;EX.filter(x=>x.y===y).forEach(x=>{const s=load(x),n=Object.keys(s.ans).filter(j=>s.pick[j/10|0]===(j/5|0)%2).length;
+    h+=`<a href="#${x.id}"${s.best!=null?' class="fin"':""}>第${x.n}回<small>${s.best!=null?"最高 "+s.best+"点":n?n+"問まで答えた":"まだ解いていない"}</small>${s.best!=null&&n&&n<20?"<small>途中 "+n+"問</small>":""}</a>`});h+="</div>"}
+  main.innerHTML=h;scrollTo(0,0)}
+function exam(x){document.title=nm(x)+" 類題";const s=load(x),Q=qsOf(x),save=()=>store.set(x.id,s);let n=0;
+  const on=i=>s.only?s.only.includes(i):s.pick[i/10|0]===(i/5|0)%2,tot=s.only?s.only.length:20;
+  let h=`<div class="top"><div class="qhead"><a href="#" style="color:inherit">← 回をえらぶ</a><span id="pg" aria-live="polite"></span></div><div class="bar"><i id="pb"></i></div></div><h2>${nm(x)}の類題</h2><p class="meta">${s.only?"まちがえた問題のやり直し（"+tot+"問）":"2つの大問から1つずつ、全部で4つ選びます。20問・1問5点・めやす50分。答えを押すと、すぐに解説が出ます。"}</p>`;
+  x.secs.forEach((sc,k)=>{const g=k>>1;if(!s.only&&k%2===0)h+=`<div class="pair" id="p${g}"><h3>${PAIR[g]}　大問${k+1}か${k+2}を選ぶ</h3><div class="pick">${[0,1].map(m=>{const d=[0,1,2,3,4].filter(i=>s.ans[(k+m)*5+i]!=null).length,p=s.pick[g]===m;return `<button data-g="${g}" data-k="${m}" aria-pressed="${p}">${k+m+1}　${x.secs[k+m].h}<small>${p?"✔ 選んでいます":d?d+"問 答えた":"これを選ぶ"}</small></button>`}).join("")}</div></div>`;let b="",sn="";sc.it.forEach(i=>{if(i.s){sn=`<section class="card scene">${i.s}</section>`;return}const j=n++;if(!on(j))return;b+=sn;sn="";
+    b+=`<section class="card qc" id="q${j}"><p class="no">大問${k+1}　問${j%5+1}</p>${i.q}<div class="choices">${i.c.map((c,m)=>`<button data-q="${j}" data-m="${m}"><b>${m+1}</b><span>${c}</span></button>`).join("")}</div><div class="fbx" aria-live="polite"></div></section>`});
+    if(b)h+=(s.only?`<h3 class="sec">${k+1}　${sc.h}</h3>`:"")+b});
+  h+=`<section class="card end" id="end"></section>`;main.innerHTML=h;
+  const show=j=>{const i=Q[j],m=s.ans[j],el=$("#q"+j);el.querySelectorAll(".choices button").forEach((b,k)=>{b.disabled=true;b.classList.toggle("ok",k===i.a);b.classList.toggle("ng",k===m&&m!==i.a)});
+    const ok=m===i.a,bio=String(i.u)[0]==="s",no=bio?i.u.slice(1):i.u,u=String(no).padStart(2,"0");$(".fbx",el).innerHTML=`<div class="fb ${ok?"ok":"ng"}"><b>${ok?"○ 正解！":"× おしい！ 正解は "+(i.a+1)+" 番"}</b><br>${i.e}${i.u?`<br><a class="rv" href="${bio?S_URL:"index.html"}#u${u}-flow">📖 ${bio?"くわしく：生物基礎の 第"+no+"講 "+SN[no]:"復習：第"+no+"講 "+UN[no]}</a>`:""}</div>`};
+  const score=()=>{const did=Q.map((_,j)=>j).filter(j=>on(j)&&s.ans[j]!=null),c=did.filter(j=>s.ans[j]===Q[j].a).length,end=$("#end");
+    $("#pg").textContent=did.length+" / "+tot+"問";$("#pb").style.width=100*did.length/tot+"%";
+    const all=EX.findIndex(e=>e===x),nav=`<div class="row">${all+1<EX.length?`<a class="btn ghost" href="#${EX[all+1].id}">次：${nm(EX[all+1])}</a>`:""}<a class="btn ghost" href="#">回をえらぶ</a></div>`;
+    if(did.length<tot){const np=s.only?-1:s.pick.indexOf(null);end.innerHTML=`<p>${np>=0?`あと <b>${s.pick.filter(p=>p==null).length}</b> つ、大問を選びましょう。`:""}のこり <b>${tot-did.length}</b> 問です。全部答えると、${s.only?"結果":"点数"}が出ます。</p><div class="row"><button class="btn" id="nx">まだ答えていない問題へ</button>${did.length?'<button class="btn ghost" id="re">はじめから</button>':""}</div>`+nav;
+      $("#nx").onclick=()=>{const j=Q.findIndex((_,j)=>on(j)&&s.ans[j]==null);$(j>=0?"#q"+j:"#p"+np).scrollIntoView({behavior:"smooth"})}}
+    else{const p=c*5,miss=did.filter(j=>s.ans[j]!==Q[j].a);if(!s.only&&(s.best==null||p>s.best)){s.best=p;save()}
+      const per=s.only?"":`<div class="per">${s.pick.map((p,g)=>{const k=g*2+p,r=[0,1,2,3,4].filter(i=>s.ans[k*5+i]===Q[k*5+i].a).length;return `<div>${x.secs[k].h}<span>${r} / 5問</span></div>`}).join("")}</div>`;
+      end.innerHTML=`<div class="score">${s.only?c+" / "+tot+"問":p+"点"}</div><p>${c===tot?"全問正解！ すばらしい！":s.only||p>=70?"よくがんばりました！ まちがえた問題を、もう一度やってみよう。":p>=40?"いい調子！ まちがえた問題の解説を読めば、もっとのびます。":"最後まで解けたことが、大きな一歩です。解説と復習の単元を、少しずつ見ていこう。"}</p>${per}<div class="row">${miss.length?`<button class="btn fill" id="ms">まちがえた${miss.length}問をやり直す</button>`:""}<button class="btn" id="re">${s.only?"はじめから":"大問を選んで、はじめから"}</button></div>`+(s.only?"":`<p class="howto">選ばなかった大問も、上のボタンで選びなおすと練習できます。</p>`)+nav;
+      if(miss.length)$("#ms").onclick=()=>{s.only=miss;miss.forEach(j=>delete s.ans[j]);save();exam(x);scrollTo(0,0)}}
+    const re=$("#re");if(re)re.onclick=()=>{s.ans={};s.only=null;s.pick=[null,null,null,null];save();exam(x);scrollTo(0,0)}};
+  Q.forEach((_,j)=>{if(on(j)&&s.ans[j]!=null)show(j)});score();
+  main.onclick=e=>{const pk=e.target.closest(".pick button");if(pk){const g=+pk.dataset.g;s.pick[g]=+pk.dataset.k;save();exam(x);$("#p"+g).scrollIntoView();$("#p"+g+" [aria-pressed=true]").focus({preventScroll:true});return}
+    const b=e.target.closest(".choices button");if(!b||b.disabled)return;const j=+b.dataset.q;s.ans[j]=+b.dataset.m;save();show(j);score()}}
+function go(){const x=EX.find(e=>"#"+e.id===location.hash);main.onclick=null;x?exam(x):list();return x}
+addEventListener("hashchange",()=>{go();scrollTo(0,0)});
+if(go()){const x=EX.find(e=>"#"+e.id===location.hash),s=load(x);const j=qsOf(x).findIndex((_,j)=>s.pick[j/10|0]===(j/5|0)%2&&s.ans[j]==null);if(j>=0&&!s.only&&Object.keys(s.ans).length)$("#q"+j).scrollIntoView()}
+</script>
+</body>
+</html>
